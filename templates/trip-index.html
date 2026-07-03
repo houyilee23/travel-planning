@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<!--
+    樣板:趟次首頁 (trip-index.html)
+    用途:同行者看到的第一頁。展示趟次概覽、每日連結、快速跳轉。
+    複製到 <country>/trips/<YYYY-slug>/index.html 後填入 {{變數}} 並依需要調整區塊。
+
+    需替換的變數:
+      {{country}}         例:japan
+      {{trip_slug}}       例:2026-fujigoko
+      {{trip_title}}      例:2026 富士五湖行
+      {{trip_dates}}      例:2026-04-05 ~ 2026-04-09(5 天 4 夜)
+      {{trip_theme}}      例:賞櫻 × 皮可敏明信片朝聖
+      {{trip_summary}}    數句話介紹本趟旅行
+      {{cover_image}}     封面圖路徑(可選,無圖則整段刪除)
+      {{travelers}}       同行者(可選)
+-->
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{trip_title}} — 旅遊規劃</title>
+    <link rel="stylesheet" href="../../../assets/css/common.css">
+</head>
+<body class="c-{{country}}">
+    <div id="nav" data-root="../../../" data-country="{{country}}" data-trip="{{trip_slug}}" data-title="{{trip_title}}"></div>
+
+    <div class="container">
+        <header class="page-header">
+            <h1>{{trip_title}}</h1>
+            <p class="subtitle">{{trip_dates}} · {{trip_theme}}</p>
+        </header>
+
+        <!-- 封面圖(可選) -->
+        <figure>
+            <img src="{{cover_image}}" alt="{{trip_title}} 封面">
+        </figure>
+
+        <!-- 概覽 -->
+        <section class="card">
+            <h3>本趟簡介</h3>
+            <p>{{trip_summary}}</p>
+            <table class="info-table">
+                <tr><th>期間</th><td>{{trip_dates}}</td></tr>
+                <tr><th>主題</th><td>{{trip_theme}}</td></tr>
+                <tr><th>同行者</th><td>{{travelers}}</td></tr>
+            </table>
+        </section>
+
+        <!-- 快速連結 -->
+        <h2>快速連結</h2>
+        <div class="grid grid-2">
+            <a class="card card-link" href="itinerary.html">
+                <h3>📅 完整行程表</h3>
+                <p class="muted">每日詳細規劃、時間軸、景點細節。</p>
+            </a>
+            <a class="card card-link" href="transport.html">
+                <h3>🚆 交通與路線</h3>
+                <p class="muted">機票、大眾運輸、租車、JR Pass 等資訊。</p>
+            </a>
+            <a class="card card-link" href="map.html">
+                <h3>🗺️ 互動地圖</h3>
+                <p class="muted">所有景點位置與皮可敏明信片標示。</p>
+            </a>
+        </div>
+
+        <!-- 每日行程摘要(建立每個 dayN.html 後於此新增卡片) -->
+        <h2>每日行程</h2>
+        <div class="grid">
+            <a class="card card-link" href="day1.html">
+                <h3>Day 1 — {{day1_date}}</h3>
+                <p class="muted">{{day1_summary}}</p>
+            </a>
+            <!-- 依天數複製上面的區塊 -->
+        </div>
+
+        <!-- 本趟景點清單(全部從景點資料庫引用) -->
+        <h2>本趟景點</h2>
+        <div class="grid">
+            <a class="card card-link" href="../../spots/{{spot_slug}}/index.html">
+                <h3>{{spot_name_zh}}</h3>
+                <p class="muted">{{spot_short}}</p>
+            </a>
+            <!-- 依景點數量複製上面的區塊 -->
+        </div>
+    </div>
+
+    <script src="../../../assets/js/common.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!--
+    樣板:互動地圖 (map.html)
+    用途:一趟旅行涉及的所有景點,自動從 info.json 讀座標,以 Leaflet 呈現。
+    複製到 <country>/trips/<trip>/map.html 後修改 SPOT_LIST 內容即可。
+
+    綠色 marker = 有皮可敏明信片。
+    marker 點開的 popup 有景點頁連結。
+-->
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>地圖 — {{trip_title}} — 旅遊規劃</title>
+    <link rel="stylesheet" href="../../../assets/css/common.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+</head>
+<body class="c-{{country}}">
+    <div id="nav" data-root="../../../" data-country="{{country}}" data-trip="{{trip_slug}}" data-title="地圖"></div>
+
+    <div class="container">
+        <header class="page-header">
+            <h1>互動地圖</h1>
+            <p class="subtitle">
+                {{trip_title}} · 綠色標記代表可拿到皮可敏明信片的地點
+            </p>
+        </header>
+
+        <div id="map" class="map-container"></div>
+
+        <details class="foldable">
+            <summary>景點清單</summary>
+            <div class="foldable-body">
+                <ul id="map-spot-list">
+                    <!-- JS 生成 -->
+                </ul>
+            </div>
+        </details>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="../../../assets/js/common.js"></script>
+    <script>
+        // ⬇ 修改這裡:列出這趟要顯示的所有景點 slug
+        const SPOT_LIST = [
+            'kawaguchiko',
+            'oshino-hakkai',
+            'yamanakako'
+        ];
+        const BASE = '../../spots';
+
+        TripPlanner.renderMap(SPOT_LIST, BASE, {
+            defaultCenter: [35.48, 138.82],
+            defaultZoom: 11
+        });
+
+        // 側邊清單
+        const listEl = document.getElementById('map-spot-list');
+        (async () => {
+            for (const slug of SPOT_LIST) {
+                try {
+                    const info = await (await fetch(`${BASE}/${slug}/info.json`)).json();
+                    const pikmin = info.pikmin_postcards && info.pikmin_postcards.available
+                        ? ` <span class="tag tag-pikmin">🟢 明信片 ${info.pikmin_postcards.count}</span>`
+                        : '';
+                    listEl.insertAdjacentHTML('beforeend',
+                        `<li><a href="${BASE}/${slug}/index.html">${info.name_zh || slug}</a>${pikmin}</li>`);
+                } catch (e) { console.warn(slug, e); }
+            }
+        })();
+    </script>
+</body>
+</html>

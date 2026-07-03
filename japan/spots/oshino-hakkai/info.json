@@ -1,0 +1,52 @@
+{
+    "meta": {
+        "compiled_date": "2026-07",
+        "currency": "JPY",
+        "language_note": "本 spot 為 minimal 版:僅含基礎資料 + 明信片;完整區域指南待後續 agent 依 kawaguchiko 相同格式擴充。",
+        "research_source": "",
+        "sources": [],
+        "verification_pending": [
+            "細分景點清單(八池個別座標、營業時間)。",
+            "詳細交通接駁(周遊巴士站牌、與河口湖/山中湖的往返班次)。",
+            "推薦餐飲、住宿。",
+            "皮可敏 Bloom 是否有此區域專屬 Postcard Walk 活動。"
+        ]
+    },
+
+    "slug": "oshino-hakkai",
+    "name_zh": "忍野八海",
+    "name_en": "Oshino Hakkai",
+    "name_ja": "忍野八海(おしのはっかい)",
+    "country": "japan",
+    "region": "富士五湖",
+    "level": "area",
+    "type": ["nature", "photo-spot", "landmark"],
+    "coordinates": { "lat": 35.4614, "lng": 138.8375 },
+    "address": "山梨県南都留郡忍野村忍草",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.4614,138.8375",
+    "official_url": "",
+    "tags": ["富士山", "湧泉", "世界遺產", "拍照"],
+    "best_seasons": ["spring", "autumn", "winter"],
+    "recommended_duration_hours": 2,
+
+    "description_short": "富士山融雪伏流形成的八個湧泉池,水質透明如鏡,為國家指定天然紀念物,亦列名世界文化遺產。",
+    "description_long": "忍野八海由八個湧泉池組成(出口池、御釜池、底抜池、銚子池、湧池、濁池、鏡池、菖蒲池),分布於忍野村的緩坡上,可徒步走完全部景點。周邊有茅葺屋、水車與土產街,適合半日輕鬆散策。因景色秀麗,遊客眾多,建議清晨或傍晚造訪。",
+
+    "sub_spots": [],
+
+    "pikmin_postcards": {
+        "status": "unconfirmed-official",
+        "official_walk": false,
+        "notes": "此為玩家造訪時可能取得的地標明信片。實際內容請以遊戲最新版本為準。",
+        "recommended_spots_slugs": [],
+        "images": [
+            { "file": "img/pikmin-postcard-01.png", "caption": "皮可敏明信片 01" },
+            { "file": "img/pikmin-postcard-02.png", "caption": "皮可敏明信片 02" },
+            { "file": "img/pikmin-postcard-03.png", "caption": "皮可敏明信片 03" },
+            { "file": "img/pikmin-postcard-04.png", "caption": "皮可敏明信片 04" }
+        ]
+    },
+
+    "nearby_spots": ["kawaguchiko", "yamanakako"],
+    "notes_for_planners": "此景點目前僅有 minimal 資料。請以 kawaguchiko/info.json 為範本,補齊 sub_spots、transportation、viewing_tips、seasonal_calendar、food、lodging、practical_notes、sample_routes 等欄位。原始資料建議先寫入 _research.md 再結構化。"
+}

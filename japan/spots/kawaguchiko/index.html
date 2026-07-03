@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>河口湖 — 旅遊規劃</title>
+    <link rel="stylesheet" href="../../../assets/css/common.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+</head>
+<body class="c-japan">
+    <div id="nav" data-root="../../../" data-country="japan" data-title="河口湖"></div>
+
+    <div class="container">
+        <header class="page-header">
+            <h1 data-field="name_zh">河口湖</h1>
+            <p class="subtitle">
+                <span data-field="name_en"></span>
+                &nbsp;·&nbsp;
+                <span data-field="name_ja" class="muted"></span>
+            </p>
+            <div data-field="tags" style="margin-top:12px;"></div>
+        </header>
+
+        <section id="photos"></section>
+        <div id="quick-nav"></div>
+        <div id="alerts"></div>
+
+        <section class="card">
+            <p data-field="description_short">…</p>
+        </section>
+
+        <h2 id="s-basic">基本資訊</h2>
+        <table class="info-table">
+            <tr><th>地區</th><td data-field="region"></td></tr>
+            <tr><th>地址</th><td data-field="address"></td></tr>
+            <tr><th>座標</th><td data-field="coordinates"></td></tr>
+            <tr><th>Google Maps</th><td><a data-field="google_maps_link" target="_blank" rel="noopener">在 Google Maps 開啟 ↗</a></td></tr>
+            <tr><th>官方網站</th><td><a data-field="official_url" target="_blank" rel="noopener"></a></td></tr>
+            <tr><th>建議停留</th><td><span data-field="recommended_duration_hours"></span> 小時</td></tr>
+        </table>
+
+        <h2 id="s-overview">區域概觀</h2>
+        <section id="overview" class="card"></section>
+
+        <h2 id="s-description">詳細介紹</h2>
+        <section class="card">
+            <p data-field="description_long">…</p>
+        </section>
+
+        <h2 id="s-sub-spots">細分景點</h2>
+        <section id="sub-spots"></section>
+
+        <h2 id="s-transportation">區內交通</h2>
+        <section id="transportation"></section>
+
+        <h2 id="s-access-from">從主要城市前往</h2>
+        <section id="access-from"></section>
+
+        <h2 id="s-viewing-tips">觀景時段建議</h2>
+        <section id="viewing-tips"></section>
+
+        <h2 id="s-seasonal">季節資訊</h2>
+        <section id="seasonal-calendar"></section>
+
+        <h2 id="s-food">餐飲推薦</h2>
+        <section id="food"></section>
+
+        <h2 id="s-lodging">住宿選擇</h2>
+        <section id="lodging"></section>
+
+        <h2 id="s-routes">示範動線</h2>
+        <section id="sample-routes"></section>
+
+        <h2 id="s-pikmin">🟢 這裡可拿到的皮可敏明信片</h2>
+        <section id="pikmin-postcards"></section>
+
+        <h2 id="s-practical">實用注意</h2>
+        <section id="practical-notes"></section>
+
+        <details class="foldable">
+            <summary>📚 資料來源與待驗證清單</summary>
+            <div class="foldable-body">
+                <section id="sources"></section>
+            </div>
+        </details>
+
+        <details class="foldable" id="notes-for-planners">
+            <summary>給規劃者的備註</summary>
+            <div class="foldable-body">
+                <p class="muted"></p>
+            </div>
+        </details>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="../../../assets/js/common.js"></script>
+    <script id="spot-info-inline">
+window.SPOT_INFO = {
+  "meta": {
+    "compiled_date": "2026-07",
+    "currency": "JPY",
+    "language_note": "所有金額為日圓(JPY),除非另註。時間為 24 小時制。",
+    "research_source": "_research.md",
+    "sources": [
+      {
+        "name": "富士河口湖町觀光聯盟",
+        "url": "https://fujisan.ne.jp/"
+      },
+      {
+        "name": "富士河口湖町公式",
+        "url": "https://www.town.fujikawaguchiko.lg.jp/"
+      },
+      {
+        "name": "河口湖観光情報館",
+        "url": "https://kawaguchiko.gr.jp/"
+      },
+      {
+        "name": "富士急行 富士回遊",
+        "url": "https://www.fujikyu-railway.jp/fujikaiyuu/"
+      },
+      {
+        "name": "富士急バス Mt.Fuji Pass",
+        "url": "https://bus.fujikyu.co.jp/mtpass/"
+      },
+      {
+        "name": "富士山パノラマロープウェイ",
+        "url": "https://www.mtfujiropeway.jp/"
+      },
+      {
+        "name": "河口湖 音楽と森の美術館",
+        "url": "https://kawaguchikomusicforest.jp/"
+      },
+      {
+        "name": "久保田一竹美術館",
+        "url": "https://www.itchiku-museum.com/"
+      },
+      {
+        "name": "河口湖木ノ花美術館",
+        "url": "http://www.konohana-muse.com/"
+      },
+      {
+        "name": "富士五湖汽船",
+        "url": "https://www.fujigokokisen.jp/"
+      },
+      {
+        "name": "Highway Buses 新宿→河口湖",
+        "url": "https://highway-buses.jp/course/kawaguchiko.php"
+      },
+      {
+        "name": "Fujigoko.tv ライブカメラ",
+        "url": "https://www.fujigoko.tv/"
+      }
+    ],
+    "verification_pending": [
+      "Pikmin Bloom 是否有山梨/富士專屬 Postcard Walk 官方活動。",
+      "天上山纜車 2026/5/11–7/15 改修期間的登山道替代方案細節。",
+      "河口湖冬花火 2027 年度日程(此稿為 2026)。",
+      "河口浅間神社『天空の鳥居』遙拝所預約制當年度細節。",
+      "河口湖遊覽船『天晴』冬季具體班次時刻。",
+      "熱門旅館當季房價與住宿稅。",
+      "Lawson 河口湖駅前店拍照擋板政策最新狀況。"
+    ]
+  },
+  "slug": "kawaguchiko",
+  "name_zh": "河口湖",
+  "name_en": "Lake Kawaguchi",
+  "name_ja": "河口湖(かわぐちこ)",
+  "country": "japan",
+  "region": "富士五湖",
+  "level": "area",
+  "type": [
+    "lake",
+    "nature",
+    "photo-spot"
+  ],
+  "coordinates": {
+    "lat": 35.5069,
+    "lng": 138.7669
+  },
+  "address": "山梨県南都留郡富士河口湖町",
+  "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.5069,138.7669",
+  "official_url": "https://fujisan.ne.jp/",
+  "tags": [
+    "富士山",
+    "湖景",
+    "自然",
+    "拍照",
+    "美術館",
+    "溫泉"
+  ],
+  "best_seasons": [
+    "spring",
+    "autumn",
+    "winter"
+  ],
+  "recommended_duration_hours": 12,
+  "description_short": "富士五湖之一,湖畔可近距離眺望富士山倒影,交通便利、景點密集,是富士五湖區的觀光核心。",
+  "description_long": "河口湖為富士五湖中海拔最低、開發最完整的湖泊,湖面標高 833 m、面積 5.7 km²、週長約 20 km。湖岸線曲折,擁有多處觀景名所與美術館。春有櫻、夏有薰衣草、秋有紅葉迴廊、冬有雪景與冬花火,一年四季景觀皆有可看性。周邊有富士急行線、河口湖車站,並有多條巴士連往山中湖、忍野八海與富士山五合目。",
+  "overview": {
+    "geography": "湖面標高約 833 m,面積約 5.7 km²,週長約 19–20 km。湖形東西向細長。",
+    "hub": "河口湖駅是富士急行線終點,亦為所有周遊巴士的起訖站。站前廣場常可正面看到富士山。",
+    "sub_areas": [
+      {
+        "name": "南岸",
+        "description": "河口湖車站、大池公園、河口湖ハーブ館、八木崎公園、Fuji-Q Highland(富士吉田市境內同一交通節點)。"
+      },
+      {
+        "name": "東岸",
+        "description": "河口湖大橋、產屋崎、天上山公園(舊カチカチ山)。"
+      },
+      {
+        "name": "北岸",
+        "description": "大石公園、河口湖美術館、久保田一竹美術館、木ノ花美術館、オルゴールの森、円形ホール櫻並木、もみじ回廊。"
+      },
+      {
+        "name": "西端",
+        "description": "西湖方向延伸,西湖蝙蝠洞、西湖癒之里根場。"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "level": "warning",
+      "title": "天上山纜車長期休業:2026/05/11 – 2026/07/15",
+      "date_range": {
+        "start": "2026-05-11",
+        "end": "2026-07-15"
+      },
+      "description": "富士山全景纜車(舊カチカチ山)因設施改修工程長期停駛。此期間需改走登山道步行約 40–60 分鐘上山頂。",
+      "affects_sub_spots": [
+        "kachikachi-ropeway"
+      ]
+    },
+    {
+      "level": "info",
+      "title": "河口湖畔香草祭 2025 年為最後一屆",
+      "description": "自 2026 年起停辦。薰衣草田仍會照常盛開,可正常觀賞。"
+    }
+  ],
+  "sub_spots": [
+    {
+      "slug": "oishi-park",
+      "name_zh": "大石公園",
+      "name_en": "Oishi Park",
+      "coordinates": {
+        "lat": 35.5233,
+        "lng": 138.7314
+      },
+      "address": "山梨縣南都留郡富士河口湖町大石 2525-11",
+      "opening_hours": "全日開放(24 小時)",
+      "admission_fee": "免費",
+      "duration_minutes": 60,
+      "features": [
+        "湖北岸最有名的『富士山+湖+花田』正面拍照點",
+        "沿湖 350 m 花道:春鬱金香、初夏薰衣草(6 月下旬–7 月上旬)、秋掃帚草(コキア)"
+      ],
+      "bus_access": "紅線『河口湖自然生活館』站(紅線終點)",
+      "parking": "免費,約 150 車位,旺季週末上午即滿",
+      "attached_facilities": [
+        "河口湖自然生活館(可用餐/藍莓製品)",
+        "富士大石ハナテラス(咖啡/香氛/雜貨/伴手禮)"
+      ],
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.5233,138.7314",
+      "tags": [
+        "拍照",
+        "花田",
+        "湖景"
+      ],
+      "pikmin_postcard_hint": true
+    },
+    {
+      "slug": "kawaguchiko-ohashi",
+      "name_zh": "河口湖大橋",
+      "name_en": "Kawaguchiko Ohashi",
+      "coordinates": {
+        "lat": 35.514,
+        "lng": 138.7592
+      },
+      "opening_hours": "全日開放(強風時步道可能封閉)",
+      "admission_fee": "免費",
+      "duration_minutes": 20,
+      "features": [
+        "全長 500 m 的湖上橋,連接南北岸",
+        "步道可拍富士山正面 + 湖面"
+      ],
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.5140,138.7592",
+      "tags": [
+        "拍照",
+        "湖景"
+      ],
+      "pikmin_postcard_hint": true
+    },
+    {
+      "slug": "ubuyagasaki",
+      "name_zh": "產屋崎",
+      "name_en": "Ubuyagasaki",
+      "coordinates": {
+        "lat": 35.521,
+        "lng": 138.766
+      },
+      "opening_hours": "全日開放",
+      "admission_fee": "免費",
+      "duration_minutes": 30,
+      "features": [
+        "『富士山 + 河口湖大橋 + 湖面』經典明信片構圖機位",
+        "逆富士(sakasa-fuji)勝率高",
+        "有松尾芭蕉句碑、岡田紅陽紀念碑、中村星湖碑"
+      ],
+      "bus_access": "紅線『湖山亭うぶや前』下車步行 3 分",
+      "parking": "免費小停車場,約 20 輛",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.5210,138.7660",
+      "tags": [
+        "拍照",
+        "逆富士",
+        "湖景"
+      ],
+      "pikmin_postcard_hint": true
+    },
+    {
+      "slug": "kachikachi-ropeway",
+      "name_zh": "天上山公園 / 富士山全景纜車",
+      "name_en": "Mt. Fuji Panorama Ropeway",
+      "name_ja": "富士山パノラマロープウェイ",
+      "coordinates": {
+        "lat": 35.5085,
+        "lng": 138.7643
+      },
+      "address": "山梨縣南都留郡富士河口湖町淺川 1163-1(山下站)",
+      "opening_hours": "3–11 月 9:00–17:00 / 12–2 月 9:30–16:30 / 7/20–8/31 8:30–18:00",
+      "admission_fee": "成人往返 900 円 / 兒童 450 円",
+      "duration_minutes": 90,
+      "features": [
+        "山頂海拔約 1075 m,絕景ブランコ與絕景櫓(9:30–16:00,雨/強風關閉)",
+        "兔子神社(かちかち山主題)、抹茶團子",
+        "從河口湖駅步行約 15 分抵達山下站"
+      ],
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.5085,138.7643",
+      "official_url": "https://www.mtfujiropeway.jp/",
+      "tags": [
+        "展望",
+        "景觀",
+        "打卡"
+      ],
+      "pikmin_postcard_hint": true,
+      "alert_ref": "天上山纜車長期休業:2026/05/11 – 2026/07/15"
+    },
+    {
+      "slug": "music-forest-museum",
+      "name_zh": "河口湖音樂與森之美術館",
+      "name_en": "Kawaguchiko Music Forest",
+      "name_ja": "河口湖 音楽と森の美術館(オルゴールの森)",
+      "coordinates": {
+        "lat": 35.5183,
+        "lng": 138.7357
+      },
+      "address": "山梨縣南都留郡富士河口湖町河口 3077-20",
+      "opening_hours": "10:00–17:30(最終入館 17:00),原則週二、三定休",
+      "admission_fee": "平日大人 1,800 / 六日祝 2,100 / 尖峰(5/2–5/6)2,300",
+      "duration_minutes": 120,
+      "features": [
+        "歐風庭園 + 復古自動樂器 / 音樂盒展示",
+        "每日多場管風琴 / 歌劇 / 戲水噴泉表演",
+        "玫瑰季(5 下–6 中)人氣高"
+      ],
+      "bus_access": "紅線『オルゴールの森美術館』站",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.5183,138.7357",
+      "official_url": "https://kawaguchikomusicforest.jp/",
+      "tags": [
+        "美術館",
+        "庭園",
+        "婚攝"
+      ],
+      "pikmin_postcard_hint": true
+    },
+    {
+      "slug": "kawaguchiko-art-museum",
+      "name_zh": "河口湖美術館",
+      "name_en": "Kawaguchiko Museum of Art",
+      "coordinates": {
+        "lat": 35.5197,
+        "lng": 138.7383
+      },
+      "address": "山梨縣南都留郡富士河口湖町河口 3170",
+      "opening_hours": "9:30–17:00(最終入館 16:30),週二定休",
+      "admission_fee": "成人 800 / 大專高中 500 / 中小學 200",
+      "duration_minutes": 60,
+      "features": [
+        "主打富士山題材的日本畫、版畫、攝影(岡田紅陽等)"
+      ],
+      "bus_access": "紅線『河口湖美術館』站即到",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.5197,138.7383",
+      "tags": [
+        "美術館",
+        "富士山藝術"
+      ]
+    },
+    {
+      "slug": "konohana-museum",
+      "name_zh": "河口湖木ノ花美術館(貓 Dayan)",
+      "name_en": "Konohana Museum",
+      "coordinates": {
+        "lat": 35.5177,
+        "lng": 138.7413
+      },
+      "address": "山梨縣南都留郡富士河口湖町河口 3026-1",
+      "opening_hours": "3–11 月 9:00–17:00 / 12–2 月 10:00–16:00",
+      "admission_fee": "大人 500 / 國高中 400 / 小學 300",
+      "duration_minutes": 45,
+      "features": [
+        "池田晶子繪本『わちふぃーるど』與貓 Dayan 主題",
+        "紅色歐風建物,親子/文青族群"
+      ],
+      "bus_access": "紅線『河口湖美術館』或『久保田一竹美術館』站",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.5177,138.7413",
+      "official_url": "http://www.konohana-muse.com/",
+      "tags": [
+        "美術館",
+        "親子",
+        "繪本"
+      ]
+    },
+    {
+      "slug": "itchiku-kubota-museum",
+      "name_zh": "久保田一竹美術館",
+      "name_en": "Itchiku Kubota Art Museum",
+      "coordinates": {
+        "lat": 35.5192,
+        "lng": 138.748
+      },
+      "address": "山梨縣南都留郡富士河口湖町河口 2255",
+      "opening_hours": "4–11 月 10:00–17:00 / 12–3 月 10:00–16:30",
+      "admission_fee": "大人 1,300 / 大學 1,100 / 專高 900 / 中小學 500",
+      "duration_minutes": 90,
+      "features": [
+        "染色藝術家久保田一竹的『辻が花』和服系列",
+        "琉球石灰岩 + 高第啟發的圓拱空間",
+        "庭園、瀑布、茶屋值得單獨一小時"
+      ],
+      "bus_access": "紅線『久保田一竹美術館』站即到",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.5192,138.7480",
+      "official_url": "https://www.itchiku-museum.com/",
+      "tags": [
+        "美術館",
+        "和服",
+        "庭園"
+      ],
+      "pikmin_postcard_hint": true
+    },
+    {
+      "slug": "yagizaki-park",
+      "name_zh": "八木崎公園",
+      "name_en": "Yagizaki Park",
+      "coordinates": {
+        "lat": 35.5115,
+        "lng": 138.7451
+      },
+      "opening_hours": "24 小時開放",
+      "admission_fee": "免費",
+      "duration_minutes": 45,
+      "features": [
+        "約 3,000 株薰衣草(見頃 6 中–7 中,略早於大石)",
+        "52,000 m² 廣場、4 m 高草丘可拉高地平線拍富士山",
+        "冬花火『畳岩』施放點之一在附近"
+      ],
+      "bus_access": "紅線『八木崎公園』站",
+      "parking": "免費",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.5115,138.7451",
+      "tags": [
+        "公園",
+        "薰衣草",
+        "拍照"
+      ]
+    },
+    {
+      "slug": "herb-hall-oike-park",
+      "name_zh": "河口湖ハーブ館 / 大池公園",
+      "name_en": "Kawaguchiko Herb Hall / Oike Park",
+      "coordinates": {
+        "lat": 35.5107,
+        "lng": 138.7628
+      },
+      "address": "富士河口湖町船津 6713-18",
+      "features": [
+        "Herb 館內販香草雜貨、精油、DIY 花圈體驗",
+        "毗鄰大池公園,冬花火(1–2 月)與湖上祭夏花火(8 月上)主場地"
+      ],
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.5107,138.7628",
+      "tags": [
+        "花火主場",
+        "DIY"
+      ]
+    },
+    {
+      "slug": "asama-shrine-torii",
+      "name_zh": "河口淺間神社 & 天空の鳥居",
+      "name_en": "Asama Shrine & Sky Torii",
+      "coordinates": {
+        "lat": 35.5245,
+        "lng": 138.7495
+      },
+      "address": "山梨縣南都留郡富士河口湖町河口 1",
+      "features": [
+        "865 年創建,富士山七本杉",
+        "上方遙拝所『天空の鳥居』可拍鳥居 + 富士山同框",
+        "旺季有實施預約制(依年度政策)"
+      ],
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.5245,138.7495",
+      "tags": [
+        "神社",
+        "IG 打卡"
+      ],
+      "pikmin_postcard_hint": true,
+      "notes": "遙拝所位於山中,神社步行約 30 分或搭計程車。旺季需線上預約,詳情待驗證。"
+    },
+    {
+      "slug": "kawaguchiko-cruise",
+      "name_zh": "河口湖遊覽船『天晴』",
+      "name_en": "Kawaguchiko Cruise Appare",
+      "coordinates": {
+        "lat": 35.5017,
+        "lng": 138.7595
+      },
+      "opening_hours": "依季節班次不同(2026 各期見官網)",
+      "admission_fee": "大人 1,000 / 兒童 500(小學) / 未就學免費",
+      "duration_minutes": 30,
+      "features": [
+        "湖上周遊約 20 分鐘",
+        "從河口湖駅步行約 10 分抵乘船處"
+      ],
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.5017,138.7595",
+      "official_url": "https://www.fujigokokisen.jp/",
+      "tags": [
+        "遊船",
+        "湖景"
+      ]
+    },
+    {
+      "slug": "circular-hall-cherry",
+      "name_zh": "円形ホール & 北岸櫻並木",
+      "name_en": "Circular Hall & North Shore Cherry Trees",
+      "coordinates": {
+        "lat": 35.5195,
+        "lng": 138.755
+      },
+      "features": [
+        "沿岸約 100 棵吉野櫻步道",
+        "3 月末–4 月中盛開,期間夜間點燈 18:00–21:00"
+      ],
+      "bus_access": "紅線『河口湖円形ホール前』附近",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.5195,138.7550",
+      "tags": [
+        "櫻花",
+        "夜景"
+      ]
+    },
+    {
+      "slug": "momiji-corridor",
+      "name_zh": "もみじ回廊(紅葉走廊)",
+      "name_en": "Momiji Corridor",
+      "coordinates": {
+        "lat": 35.5192,
+        "lng": 138.7477
+      },
+      "features": [
+        "湖北岸『梨川』沿線約 350 m,約 100 棵巨木楓樹",
+        "每年 11/1–11/30『富士河口湖紅葉まつり』,日落–21:30 點燈"
+      ],
+      "admission_fee": "免費",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.5192,138.7477",
+      "tags": [
+        "紅葉",
+        "夜景"
+      ]
+    },
+    {
+      "slug": "fuji-q-highland",
+      "name_zh": "富士急ハイランド",
+      "name_en": "Fuji-Q Highland",
+      "coordinates": {
+        "lat": 35.4877,
+        "lng": 138.7799
+      },
+      "features": [
+        "河口湖前一站『富士急樂園駅』",
+        "雲霄飛車、Thomas Land",
+        "入園免費,設施依項計費;一日通行證 6,000–7,800(季節浮動)"
+      ],
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.4877,138.7799",
+      "tags": [
+        "樂園",
+        "親子"
+      ],
+      "pikmin_postcard_hint": true
+    },
+    {
+      "slug": "saiko-iyashinosato",
+      "name_zh": "西湖癒之里根場",
+      "name_en": "Saiko Iyashi-no-Sato Nenba",
+      "coordinates": {
+        "lat": 35.5039,
+        "lng": 138.6784
+      },
+      "features": [
+        "茅葺屋復原村,可穿和服、體驗傳統工藝",
+        "背景富士山正面"
+      ],
+      "bus_access": "綠線(西湖線)",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.5039,138.6784",
+      "tags": [
+        "文化",
+        "茅葺屋",
+        "體驗"
+      ]
+    }
+  ],
+  "transportation": {
+    "local_bus": {
+      "system_name": "河口湖周遊巴士(観光周遊バス / Retro Bus)",
+      "hub": "河口湖駅",
+      "lines": [
+        {
+          "name": "紅線(河口湖線 Red)",
+          "route": "河口湖駅 → 湖東岸(產屋崎、天上山纜車、円形ホール)→ 湖北岸(オルゴールの森、河口湖美術館、久保田一竹美術館)→ 大石公園",
+          "frequency": "約 15 分一班",
+          "usage": "最常用線"
+        },
+        {
+          "name": "綠線(西湖線 Green)",
+          "route": "河口湖駅 → 湖南岸繞西湖(西湖蝙蝠洞、癒之里根場、樹海方向)",
+          "frequency": "約 30 分一班"
+        },
+        {
+          "name": "藍線(鳴沢/精進湖/本栖湖 Blue)",
+          "route": "往鳴沢冰穴、風穴、精進湖、本栖湖",
+          "frequency": "每 1–2 小時一班,回程需抓好班次"
+        }
+      ],
+      "fare_single_adult": 1500,
+      "passes": [
+        {
+          "name": "河口湖・西湖・本栖湖 Omni Bus 2 日券",
+          "price_adult": 2000,
+          "notes": "推薦"
+        },
+        {
+          "name": "一日券",
+          "price_adult": 1500,
+          "notes": "跳一次即划算,可上車購買"
+        }
+      ],
+      "ic_card_supported": false,
+      "notes": "周遊觀光巴士不能用 Suica/PASMO,需現金或紙本一日券。"
+    },
+    "bike": {
+      "rental_price_start_regular": 1500,
+      "rental_price_start_electric": 2500,
+      "loop_distance_km": 20,
+      "loop_duration_hours_relaxed": 3,
+      "loop_duration_hours_with_stops": 6,
+      "recommended_half_day_route": "河口湖駅 → 大池公園/ハーブ館 → 河口湖大橋 → 產屋崎 → 河口湖美術館 → 大石公園折返(約 13 km)",
+      "cautions": "大石公園以西風強;冬天湖面東北風冷冽,建議手套面罩。"
+    },
+    "walk_estimates": [
+      {
+        "from": "河口湖駅",
+        "to": "天上山纜車山下站",
+        "minutes": 15
+      },
+      {
+        "from": "河口湖駅",
+        "to": "大池公園/ハーブ館",
+        "minutes": 15
+      },
+      {
+        "from": "河口湖駅",
+        "to": "遊覽船『天晴』乘船處",
+        "minutes": 10
+      },
+      {
+        "from": "產屋崎",
+        "to": "河口湖大橋橋中央",
+        "minutes": 5
+      }
+    ],
+    "taxi": {
+      "starting_fare": 750,
+      "typical_full_loop_fare": "4,000–6,000",
+      "guided_charter_2h": "12,000–15,000 起",
+      "notes": "冬天積雪期(1–2 月)建議搭巴士/包車,避免自駕滑倒。"
+    }
+  },
+  "access_from_major_cities": [
+    {
+      "origin": "東京(新宿)",
+      "options": [
+        {
+          "mode": "特急『富士回遊』(JR/富士急直通)",
+          "duration": "1h53m",
+          "cost_total": 4200,
+          "cost_breakdown": "乘車券 2,580 + 特急券 1,620",
+          "frequency": "一天 3 往返",
+          "notes": "全車指定席(可自由 5 號車)。適合準時、行李少、能提前訂票。",
+          "booking_url": "https://www.fujikyu-railway.jp/fujikaiyuu/"
+        },
+        {
+          "mode": "高速巴士(Bus)",
+          "route": "新宿高速巴士總站(Basta Shinjuku)→ 河口湖駅",
+          "duration": "2h00m–2h35m",
+          "cost": "2,200(2026/7 起漲至 2,300;線上預約約 2,000)",
+          "frequency": "早上 6:45 起 10–15 分一班到中午,午後每小時 1–2 班,末班約 21 點",
+          "notes": "CP 最高。其他起點:澀谷、東京駅、羽田、成田、橫濱、大宮、池袋。",
+          "booking_url": "https://highway-buses.jp/course/kawaguchiko.php"
+        },
+        {
+          "mode": "包車 / 私人接送",
+          "duration": "約 2h",
+          "cost": "廂型車 6 座 40,000–55,000 円(單程含高速費)",
+          "notes": "適合多人分攤、老幼、大件行李。週末下午回程易塞在中央道大月付近,建議 16:00 前上車。"
+        },
+        {
+          "mode": "自駕(中央道)",
+          "route": "首都高 → 中央自動車道 → 河口湖 IC(約 100 km)",
+          "duration": "1h30m–2h(黃金週/紅葉週末塞 4h+)",
+          "cost": "過路費約 3,000 円 ETC + 油",
+          "notes": "河口湖町內停車場多為免費,但旺季一位難求。"
+        }
+      ]
+    }
+  ],
+  "viewing_tips": [
+    {
+      "title": "逆富士(逆さ富士 / Sakasa-Fuji)",
+      "icon": "📷",
+      "rows": [
+        {
+          "type": "list",
+          "label": "成立條件",
+          "items": [
+            "風速 ≤ 2 m/s、湖面平靜(清晨最好)",
+            "前一天沒下雨、無雲遮富士山山頂",
+            "冬季(11–2 月)機率明顯高於夏季"
+          ]
+        },
+        {
+          "label": "最佳時段",
+          "value": "早上日出後 30 分內為黃金時段"
+        },
+        {
+          "type": "spots",
+          "label": "拍照名點",
+          "tags": [
+            "大石公園",
+            "產屋崎",
+            "八木崎公園",
+            "長崎公園"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "日出 / 日落",
+      "icon": "🌅",
+      "rows": [
+        {
+          "label": "日出",
+          "value": "陽光從東側打上山頂,染成金/紅色『赤富士/紅富士』;最佳點:大石公園、長崎公園。"
+        },
+        {
+          "label": "日落",
+          "value": "傍晚富士山逆光,山影變剪影,晚霞染湖;最佳點:大石公園、木ノ花美術館、河口湖大橋北岸。"
+        }
+      ]
+    },
+    {
+      "title": "鑽石富士",
+      "icon": "💎",
+      "rows": [
+        {
+          "type": "note",
+          "value": "『鑽石富士』(太陽剛好通過山頂)於西湖、田貫湖較常見;河口湖角度較少。"
+        }
+      ]
+    },
+    {
+      "title": "富士山可見度",
+      "icon": "👀",
+      "rows": [
+        {
+          "type": "bar-chart",
+          "label": "年平均",
+          "percent": 30
+        },
+        {
+          "type": "bar-chart",
+          "label": "冬季 (11–2 月)",
+          "percent": 60
+        },
+        {
+          "type": "bar-chart",
+          "label": "夏季 (6–8 月)",
+          "percent": 17
+        }
+      ],
+      "footnote": "早上見到機率遠高於下午;下午容易起雲遮頂。出發前查『河口湖ライブカメラ』(fujigoko.tv)。"
+    }
+  ],
+  "seasonal_calendar": [
+    {
+      "month": 1,
+      "themes": [
+        "冬花火 週末 20:00–20:20",
+        "晴天率最高"
+      ],
+      "highlights": "逆富士機率高、須耐 -5°C"
+    },
+    {
+      "month": 2,
+      "themes": [
+        "冬花火續",
+        "雪富士"
+      ],
+      "highlights": "湖面偶結冰;夜攝銀河"
+    },
+    {
+      "month": 3,
+      "themes": [
+        "櫻花初期"
+      ],
+      "highlights": "円形ホール、產屋崎"
+    },
+    {
+      "month": 4,
+      "themes": [
+        "河口湖桜まつり(2026: 3/28–4/12)"
+      ],
+      "highlights": "北岸夜櫻點燈 18:00–21:00"
+    },
+    {
+      "month": 5,
+      "themes": [
+        "富士芝櫻祭(本栖湖旁,搭藍線)",
+        "新綠"
+      ],
+      "highlights": "大石公園鬱金香、玫瑰"
+    },
+    {
+      "month": 6,
+      "themes": [
+        "薰衣草見頃(6 中–7 中)"
+      ],
+      "highlights": "八木崎(先)、大石(後)"
+    },
+    {
+      "month": 7,
+      "themes": [
+        "富士登山開放(吉田口 7/20–8/31)"
+      ],
+      "highlights": "河口湖為登山起點"
+    },
+    {
+      "month": 8,
+      "themes": [
+        "河口湖湖上祭(花火 8/4–8/5)"
+      ],
+      "highlights": "大池公園主場,萬人"
+    },
+    {
+      "month": 9,
+      "themes": [
+        "稻穗",
+        "コキア轉紅初"
+      ],
+      "highlights": "大石公園掃帚草變粉紅"
+    },
+    {
+      "month": 10,
+      "themes": [
+        "コキア紅葉",
+        "初秋"
+      ],
+      "highlights": "湖畔雲海機率高"
+    },
+    {
+      "month": 11,
+      "themes": [
+        "河口湖紅葉まつり 11/1–11/30"
+      ],
+      "highlights": "もみじ回廊點燈日落–21:30"
+    },
+    {
+      "month": 12,
+      "themes": [
+        "積雪",
+        "耶誕燈飾"
+      ],
+      "highlights": "オルゴールの森耶誕特別展"
+    }
+  ],
+  "food": {
+    "specialties": [
+      {
+        "name": "餺飥麵(ほうとう / Hoto)",
+        "description": "寬扁生麵 + 味噌湯底 + 南瓜、山芋、蘿蔔、菇。武田信玄軍糧起源說。冬天必吃。"
+      },
+      {
+        "name": "吉田うどん",
+        "description": "富士吉田名物,超硬 Q 粗麵、味噌+醬油合わせ汁、澆入馬肉與燙高麗菜。午餐 800–1,200 CP 高。"
+      },
+      {
+        "name": "烤糰子(焼だんご)",
+        "description": "天上山『兔子茶屋』的味噌焦香烤糰子最著名。"
+      },
+      {
+        "name": "富士山名水豆腐、信玄餅、富士山カレーパン、FUJISAN SHOKUPAN",
+        "description": "區域限定伴手禮。"
+      }
+    ],
+    "restaurants": [
+      {
+        "name": "ほうとう不動 東戀路店",
+        "type": "餺飥麵",
+        "signature": "不動ほうとう 約 1,210 円",
+        "notes": "建築師保坂猛設計、白色曲面『雲之家』;多間分店(河口湖駅前、湖畔、東戀路、北本店)。"
+      },
+      {
+        "name": "甲州ほうとう小作 河口湖店",
+        "type": "餺飥麵",
+        "signature": "豬肉/鴨肉/熊肉/豬もつ、あわびきのこ 1,300–1,900",
+        "address": "富士河口湖町船津 1638-1(河口湖駅步行 5 分)"
+      },
+      {
+        "name": "山麓園",
+        "type": "圍爐里燒",
+        "signature": "魚串 + ほうとう 套餐"
+      },
+      {
+        "name": "Happy Days Cafe",
+        "type": "咖啡",
+        "notes": "大石公園近,湖景+富士。"
+      },
+      {
+        "name": "Lake Bake",
+        "type": "麵包 / 咖啡",
+        "notes": "湖北岸,オルゴールの森附近,窯烤麵包 + 湖景露臺。"
+      },
+      {
+        "name": "Sunnyside Cafe",
+        "type": "早午餐",
+        "notes": "河口湖大橋附近,面湖。"
+      },
+      {
+        "name": "音楽と森の美術館 レストラン カフェ・ラーロ",
+        "type": "美術館內",
+        "notes": "庭園觀富士山用餐。"
+      },
+      {
+        "name": "Kawaguchiko Cheese Cake Garden",
+        "type": "起司蛋糕",
+        "notes": "湖畔專門店。"
+      }
+    ],
+    "convenience_note": "Lawson 河口湖駅前店紅色屋簷 + 富士山構圖為熱門機位(2024 起因遊客過多曾裝黑布擋拍,現況會變動)。"
+  },
+  "lodging": {
+    "areas": [
+      {
+        "area": "河口湖車站週邊",
+        "pros": [
+          "交通方便",
+          "餐飲便利店多",
+          "行李進出方便"
+        ],
+        "cons": [
+          "多為商務型/中價位",
+          "難有窗景直對富士山"
+        ],
+        "recommendations": [
+          {
+            "name": "K's House Mt. Fuji",
+            "category": "hostel",
+            "notes": "背包客首選,免費借腳踏車"
+          },
+          {
+            "name": "Fuji Lake Hotel",
+            "category": "hotel",
+            "notes": "南岸老字號,湖景富士可見"
+          },
+          {
+            "name": "Kagelow Mt. Fuji Hostel",
+            "category": "hostel",
+            "notes": "便宜、乾淨"
+          },
+          {
+            "name": "東橫 Inn 富士河口湖駅前",
+            "category": "business hotel",
+            "notes": "標準商務、CP 高"
+          }
+        ]
+      },
+      {
+        "area": "湖畔溫泉旅館(南/東岸)",
+        "pros": [
+          "房間 & 露天風呂正對富士山",
+          "含會席料理",
+          "儀式感高"
+        ],
+        "cons": [
+          "單價高(每人每晚 25,000+ 円)",
+          "遠離車站需接駁"
+        ],
+        "recommendations": [
+          {
+            "name": "秀峰閣 湖月",
+            "category": "onsen ryokan",
+            "notes": "全客房 & 露天皆可望富士山;2023 改裝『富士山眺望足湯露臺 水月』"
+          },
+          {
+            "name": "湖山亭うぶや",
+            "category": "onsen ryokan",
+            "notes": "老牌,湖景正面,離產屋崎極近"
+          },
+          {
+            "name": "風のテラス KUKUNA",
+            "category": "onsen hotel",
+            "notes": "頂樓露天『星の湯/月の湯』,浮空感十足"
+          },
+          {
+            "name": "Hoshinoya Fuji / 星のや富士",
+            "category": "luxury glamping",
+            "notes": "北岸山上,豪華 Glamping"
+          }
+        ]
+      }
+    ]
+  },
+  "sample_routes": [
+    {
+      "name": "A. 經典正面富士 + 湖景 + 美術館(公共交通)",
+      "duration": "1 day",
+      "style": "photo-tour",
+      "stops": [
+        {
+          "time": "07:00",
+          "activity": "河口湖駅出發",
+          "note": "搭紅線第一班"
+        },
+        {
+          "time": "07:30",
+          "activity": "大石公園拍逆富士 + 日出色調"
+        },
+        {
+          "time": "09:00",
+          "activity": "河口湖自然生活館早餐/咖啡"
+        },
+        {
+          "time": "09:30",
+          "activity": "久保田一竹美術館",
+          "note": "約 2 小時"
+        },
+        {
+          "time": "11:30",
+          "activity": "オルゴールの森",
+          "note": "含午餐約 2 小時"
+        },
+        {
+          "time": "14:00",
+          "activity": "河口湖美術館",
+          "note": "約 1 小時"
+        },
+        {
+          "time": "15:30",
+          "activity": "產屋崎 + 河口湖大橋步行"
+        },
+        {
+          "time": "17:00",
+          "activity": "天上山纜車(黃昏)"
+        },
+        {
+          "time": "18:30",
+          "activity": "河口湖駅晚餐(ほうとう不動)"
+        },
+        {
+          "time": "20:00",
+          "activity": "冬花火(1–2 月週末追加)",
+          "note": "大池公園"
+        }
+      ]
+    },
+    {
+      "name": "B. 環湖單車半日",
+      "duration": "half day",
+      "style": "cycling",
+      "stops": [
+        {
+          "time": "09:00",
+          "activity": "河口湖駅取電動輔助車"
+        },
+        {
+          "time": "09:15",
+          "activity": "大池公園 / ハーブ館"
+        },
+        {
+          "time": "09:45",
+          "activity": "河口湖大橋、產屋崎"
+        },
+        {
+          "time": "10:30",
+          "activity": "湖北岸沿途景色(依季節)"
+        },
+        {
+          "time": "12:00",
+          "activity": "大石公園午餐"
+        },
+        {
+          "time": "13:30",
+          "activity": "折返或續北岸往長崎公園"
+        },
+        {
+          "time": "15:00",
+          "activity": "還車、車站買伴手禮"
+        }
+      ]
+    },
+    {
+      "name": "C. 溫泉旅館放鬆型",
+      "duration": "1 night",
+      "style": "onsen",
+      "stops": [
+        {
+          "time": "早班",
+          "activity": "巴士抵達,寄放行李"
+        },
+        {
+          "time": "上午",
+          "activity": "天上山纜車 + 烤糰子"
+        },
+        {
+          "time": "下午",
+          "activity": "湖畔散步 / 單車"
+        },
+        {
+          "time": "15:00",
+          "activity": "check-in 溫泉旅館(早入住)"
+        },
+        {
+          "time": "傍晚",
+          "activity": "露天風呂 + 晚宴會席料理"
+        },
+        {
+          "time": "隔日晨",
+          "activity": "房間內看富士山日出"
+        },
+        {
+          "time": "隔日上午",
+          "activity": "產屋崎 → 大石公園 → 返程"
+        }
+      ]
+    }
+  ],
+  "practical_notes": {
+    "peak_seasons": [
+      "黃金週 4/29–5/6",
+      "盂蘭盆 8/13–8/16",
+      "紅葉週末(11 月週末)",
+      "新年 12/29–1/3",
+      "櫻花期(4 月第一週週末)",
+      "薰衣草期(7 月第 1–2 週週末)"
+    ],
+    "peak_hour_note": "週末產屋崎、河口湖大橋、大石公園、Lawson 河口湖駅前店 上午 8–10 點人潮最擁。觀光巴士紅線黃金週/紅葉週末可能滿員無法上車;建議早班次(7–8 點)出發。旺季停車推薦『大池公園停車場』或『八木崎公園停車場』再轉巴士。",
+    "payment": "車站、大型旅館、美術館多可用信用卡(VISA/Master/JCB/AMEX);部分小店只收現金。Suica/PASMO/ICOCA 可搭富士急行線,但周遊觀光巴士不能用 IC 卡。ATM 於車站內、便利店 7-11/Lawson 可用海外卡提日圓。",
+    "wifi": "車站、觀光案内所、部分咖啡有『Fuji Kawaguchiko Free Wi-Fi』。4G/5G 湖區主線滿格,山區(西湖蝙蝠洞、樹海、天上山頂、富士登山道)可能弱訊。eSIM 建議 Ubigi/Airalo/Sakura Mobile。",
+    "weather_clothing": "冬季 -5°C 到 5°C、山區偶降雪,需準備羽絨、防滑鞋、手套;夏季 15–28°C,早晚湖畔涼。花粉季(2 月末–4 月初)過敏族群留意杉花粉。",
+    "misc": [
+      "行李寄物櫃 300–700 円;觀光案内所可協助寄放。",
+      "公園、停車場、便利店都有免費乾淨廁所;冬天大石公園廁所有暖氣。",
+      "熊、猴子於湖西森林出沒,勿餵食;登山道日暮後避免單人。",
+      "Lawson 河口湖駅前店 對面斑馬線禁止站在馬路上拍照,請走人行道。",
+      "主要景點有中/英/韓文案內;小餐廳可能只有日文菜單。",
+      "公園多無垃圾桶,自備小袋帶回。",
+      "淺間神社、遙拝所屬宗教場所,勿嬉鬧、脫帽敬禮。"
+    ]
+  },
+  "pikmin_postcards": {
+    "status": "unconfirmed-official",
+    "official_walk": false,
+    "notes": "目前未發現『山梨/富士』官方 Postcard Walk 活動。以下明信片為玩家造訪時可能取得的『地標明信片』(在該地點種植大花即可獲得該座標對應明信片)。實際明信片內容與遊戲內位置請以遊戲最新版本為準,並於行前上 pikoohiong.com / Reddit r/PikminBloom 交叉驗證。",
+    "recommended_spots_slugs": [
+      "kawaguchiko-station",
+      "oishi-park",
+      "kawaguchiko-ohashi",
+      "ubuyagasaki",
+      "kachikachi-ropeway",
+      "music-forest-museum",
+      "itchiku-kubota-museum",
+      "asama-shrine-torii",
+      "fuji-q-highland"
+    ],
+    "images": [
+      {
+        "file": "img/pikmin-postcard-01.png",
+        "caption": "皮可敏明信片 01"
+      },
+      {
+        "file": "img/pikmin-postcard-02.png",
+        "caption": "皮可敏明信片 02"
+      },
+      {
+        "file": "img/pikmin-postcard-03.png",
+        "caption": "皮可敏明信片 03"
+      },
+      {
+        "file": "img/pikmin-postcard-04.png",
+        "caption": "皮可敏明信片 04"
+      },
+      {
+        "file": "img/pikmin-postcard-05.png",
+        "caption": "皮可敏明信片 05"
+      },
+      {
+        "file": "img/pikmin-postcard-06.png",
+        "caption": "皮可敏明信片 06"
+      },
+      {
+        "file": "img/pikmin-postcard-07.png",
+        "caption": "皮可敏明信片 07"
+      },
+      {
+        "file": "img/pikmin-postcard-08.png",
+        "caption": "皮可敏明信片 08"
+      },
+      {
+        "file": "img/pikmin-postcard-09.png",
+        "caption": "皮可敏明信片 09"
+      }
+    ]
+  },
+  "nearby_spots": [
+    "oshino-hakkai",
+    "yamanakako"
+  ],
+  "notes_for_planners": "河口湖為 area 級景點,內含 16 個細分景點。建議趟次規劃時挑選 5–8 個機位,依主題(拍照/美術館/自然)分組。看規劃 dump 請參考 _research.md。"
+};
+</script>
+    <script>TripPlanner.hydrateSpot('info.json');</script>
+</body>
+</html>

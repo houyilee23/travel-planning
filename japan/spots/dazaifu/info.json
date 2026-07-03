@@ -1,0 +1,606 @@
+{
+    "meta": {
+        "compiled_date": "2026-07",
+        "currency": "JPY",
+        "language_note": "所有金額為日圓(JPY),除非另註。時間為 24 小時制。",
+        "research_source": "_research.md",
+        "sources": [
+            { "name": "太宰府天満宮 公式", "url": "https://www.dazaifutenmangu.or.jp/" },
+            { "name": "太宰府観光協会", "url": "https://dazaifu.org/" },
+            { "name": "太宰府市 公式", "url": "https://www.city.dazaifu.lg.jp/" },
+            { "name": "九州国立博物館", "url": "https://www.kyuhaku.jp/" },
+            { "name": "宝満宮竈門神社", "url": "https://kamadojinja.or.jp/" },
+            { "name": "太宰府ライナーバス 旅人", "url": "https://www.nishitetsu.jp/bus/rosen/dazaihu_liner/" },
+            { "name": "大宰府展示館", "url": "https://www.kotodazaifu.net/pavilion" },
+            { "name": "Wikipedia Dazaifu Tenmangū", "url": "https://en.wikipedia.org/wiki/Dazaifu_Tenmang%C5%AB" }
+        ],
+        "verification_pending": [
+            "2026 年 5 月本殿改修完工後的参拝動線細節。",
+            "光明禪寺 2026 年拝観再開情況(2018 起長期休止,現況需電話確認)。",
+            "大宰府展示館 2026/4/1 起實際新料金。",
+            "竈門神社 2026 秋紅葉夜間點燈日程與時段。",
+            "Pikmin Bloom 太宰府地區明信片實際內容。",
+            "旅人ライナー 2026 年冬季時刻表可能微調。",
+            "神幸式大祭 2026/9/21–25 具體儀式時間表。"
+        ]
+    },
+
+    "slug": "dazaifu",
+    "name_zh": "太宰府",
+    "name_en": "Dazaifu",
+    "name_ja": "太宰府(だざいふ)",
+    "country": "japan",
+    "region": "福岡",
+    "level": "area",
+    "type": ["shrine", "temple", "museum", "landmark", "photo-spot"],
+    "coordinates": { "lat": 33.5211, "lng": 130.5347 },
+    "address": "福岡県太宰府市",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.5211,130.5347",
+    "official_url": "https://dazaifu.org/",
+    "tags": ["天満宮", "菅原道真", "九州國立博物館", "鬼滅之刃", "紅葉", "梅花", "隈研吾", "門前町"],
+    "best_seasons": ["spring", "autumn"],
+    "recommended_duration_hours": 6,
+
+    "description_short": "福岡近郊最重要的觀光聖地,坐擁日本三大天満宮之一「太宰府天満宮」、九州國立博物館、鬼滅之刃聖地「竈門神社」與古代大宰府政廳跡。",
+    "description_long": "太宰府市位於福岡縣中部,福岡市東南約 15 km,是古代九州行政中樞「大宰府」所在地。因學問之神菅原道真葬於此,發展成日本最重要的天満宮之一。境內有 6,000 株梅樹,春季梅花與 11 月紅葉為兩大季節主題。徒步 5 分即達 2005 年開館的九州國立博物館(菊竹清訓設計、玻璃山型建築),館藏九州對外交流史文物。北側山中的宝満宮竈門神社因與鬼滅之刃主角同姓而爆紅,亦是福岡代表性紅葉名所。西側 1.7 km 有廣大的政庁跡草地遺跡與大宰府展示館。整區以西鉄太宰府站為徒步/巴士轉運中心,福岡市直達車不到 1 小時。",
+
+    "photos": [
+        { "file": "img/tenmangu-honden.jpg", "caption": "太宰府天満宮 本殿", "credit": "Wikimedia Commons — 20100719 Dazaifu Tenmangu Shrine (CC BY-SA)" },
+        { "file": "img/tenmangu-taikobashi.jpg", "caption": "太鼓橋 & 心字池", "credit": "Wikimedia Commons — Shinjiike Pond and Taikobashi Bridge (CC BY-SA)" },
+        { "file": "img/sando-starbucks.jpg", "caption": "参道の隈研吾星巴克(表参道店)", "credit": "Wikimedia Commons — Starbucks Coffee on sando of Dazaifu Temman Shrine (CC BY-SA)" },
+        { "file": "img/kyuhaku-exterior.jpg", "caption": "九州國立博物館 玻璃曲面外觀", "credit": "Wikimedia Commons — Kyushu National Museum from south side (CC BY-SA)" },
+        { "file": "img/kamado-shrine.jpg", "caption": "竈門神社 境内秋景", "credit": "Wikimedia Commons — Kamado shrine 01 (CC BY-SA)" }
+    ],
+
+    "overview": {
+        "geography": "內陸山谷小城,御笠川與寶滿山周邊。太宰府站為西鉄太宰府線終點站,同時也是主要觀光徒步起點。",
+        "hub": "西鉄太宰府駅——徒步到天満宮 5 分,到九博 15 分,搭まほろば号往竈門神社 10 分。",
+        "sub_areas": [
+            { "name": "天満宮周辺", "description": "太宰府天満宮、表参道、光明禪寺、九州國立博物館(徒步 5–10 分內串連)" },
+            { "name": "内山地区(北山)", "description": "宝満宮竈門神社。往北 3 km、搭まほろば号 100 円/10 分" },
+            { "name": "政庁跡地区(西)", "description": "大宰府政庁跡、大宰府展示館、觀世音寺、戒壇院。往西 1.7 km,徒步 25 分或搭まほろば号" }
+        ]
+    },
+
+    "alerts": [
+        {
+            "level": "info",
+            "title": "太宰府天満宮 本殿大改修 2026/5 完工",
+            "date_range": { "start": "2023-05-01", "end": "2026-05-31" },
+            "description": "124 年來首次本殿改修。改修期間搭建藤本壯介設計的仮殿,2026/5 完工後回歸本殿参拝,但現場可能仍有部分工事殘留與紀念展示。",
+            "affects_sub_spots": ["tenmangu"]
+        },
+        {
+            "level": "warning",
+            "title": "光明禪寺長期休止拝観中(2018 起)",
+            "description": "境内整備工事,2026 年 7 月仍未再開。若要造訪需先電話確認(092-922-4053)。因此推薦動線暫時不含此景點。",
+            "affects_sub_spots": ["komyo-zenji"]
+        },
+        {
+            "level": "info",
+            "title": "大宰府展示館入館料 2026/4/1 起可能調整",
+            "description": "太宰府市條例改正,實際新料金以現場公告為準。原料金 大人 200 円。",
+            "affects_sub_spots": ["seicho-ato"]
+        }
+    ],
+
+    "sub_spots": [
+        {
+            "slug": "tenmangu",
+            "name_zh": "太宰府天満宮",
+            "name_en": "Dazaifu Tenmangū",
+            "coordinates": { "lat": 33.5211, "lng": 130.5347 },
+            "address": "福岡県太宰府市宰府 4-7-1",
+            "opening_hours": "春分–秋分前日 6:00 開門;其他 6:30。閉門:6-8 月 19:30、9-11 月 19:00、12-3 月 18:30、4-5 月 19:00",
+            "admission_fee": "境内免費;宝物殿 大人 500 円、大高生 200 円、小中生 100 円(9:00–16:30、週一休);菅公歴史館 大人 200 円、大高生 150 円、小中生 100 円(9:00–16:00、週二三休)",
+            "duration_minutes": 90,
+            "features": [
+                "日本三大天満宮之一,學問之神菅原道真(845–903)埋葬地與神格化中心",
+                "6,000 株梅樹(167 品種),見頃 2 月上–3 月上;傳說中的『飛梅』位於本殿右側",
+                "心字池 + 太鼓橋(過去/現在/未來三橋),楼門、麒麟像為經典拍照點"
+            ],
+            "bus_access": "西鉄太宰府駅徒步 5 分(300 m)",
+            "parking": "町営駐車場 500 円/次;民間 300–800 円;旺季難停",
+            "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.5211,130.5347",
+            "official_url": "https://www.dazaifutenmangu.or.jp/",
+            "tags": ["神社", "梅", "紅葉", "本殿改修 2026/5 完工"],
+            "pikmin_postcard_hint": true,
+            "alert_ref": "本殿改修 2026/5 完工",
+            "gallery": [
+                { "file": "https://picsum.photos/seed/tenmangu-honden/900/700", "caption": "本殿正面(2026/5 改修完工)" },
+                { "file": "https://picsum.photos/seed/tenmangu-tobiume/900/700", "caption": "御神木『飛梅』" },
+                { "file": "https://picsum.photos/seed/tenmangu-taiko/900/700", "caption": "太鼓橋 & 心字池" },
+                { "file": "https://picsum.photos/seed/tenmangu-roumon/900/700", "caption": "楼門" },
+                { "file": "https://picsum.photos/seed/tenmangu-kirin/900/700", "caption": "麒麟像" }
+            ],
+            "detailed_description": "太宰府天満宮創建於延喜五年(905 年),為學問之神菅原道真的墓所與主祀地。本殿建於天正 19 年(1591 年),被指定為國家重要文化財。2023 年 5 月起進行 124 年來首次本殿大改修,期間搭建藤本壯介設計的仮殿,2026 年 5 月完工。\n\n最著名的『飛梅』傳說:道真被貶太宰府時,吟詠『東風吹かば にほひをこせよ 梅の花 主なしとて 春を忘るな』,其庭中梅樹一夜飛越至太宰府陪伴主人。此梅樹據傳仍存於本殿右側,是境內第一株開花的早梅。\n\n每年 1–3 月是梅花季,境內約 200 種、6,000 株梅樹。1 月 25 日為『初天神』祭,2/25 有『梅花祭』(天満宮例大祭),3 月上有『曲水之宴』再現平安雅事。9/21–25 神幸式大祭是年度最大祭典。",
+            "own_food_recommendations": [
+                { "name": "境內茶屋 お石茶屋 抹茶+梅ヶ枝餅", "notes": "本殿參拜完的必訪。坐下享用約 700 円。" },
+                { "name": "宝物殿旁『延壽軒』", "notes": "季節限定甘味" }
+            ]
+        },
+        {
+            "slug": "seisando",
+            "name_zh": "太宰府天満宮 表参道",
+            "name_en": "Dazaifu Tenmangū Sandō",
+            "coordinates": { "lat": 33.5195, "lng": 130.5340 },
+            "address": "福岡県太宰府市宰府 2 丁目周辺",
+            "opening_hours": "店家多為 9:00–17:30(各店不同)",
+            "admission_fee": "免費散步",
+            "duration_minutes": 45,
+            "features": [
+                "西鉄太宰府駅到天満宮 300 m 步行街,梅ヶ枝餅老舖 30+ 家",
+                "隈研吾設計 Starbucks 太宰府天満宮表参道店(2011),伝統木組 × 玻璃現代建築",
+                "老舖名店:かさの家(大正 11 年創業)、茶房きくち(名店級)、蘭館(咖啡老舖)"
+            ],
+            "bus_access": "西鉄太宰府駅前直達",
+            "parking": "町営/民間駐車場多",
+            "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.5195,130.5340",
+            "tags": ["表参道", "梅ヶ枝餅", "隈研吾", "老舖"],
+            "pikmin_postcard_hint": true
+        },
+        {
+            "slug": "kyuhaku",
+            "name_zh": "九州國立博物館",
+            "name_en": "Kyushu National Museum",
+            "coordinates": { "lat": 33.5188, "lng": 130.5388 },
+            "address": "福岡県太宰府市石坂 4-7-2",
+            "opening_hours": "9:30–17:00(入館至 16:30);特別展期金・土 9:30–20:00(入館至 19:30)",
+            "admission_fee": "文化交流展(常設) 大人 700 円、大学生 350 円、高校生以下+70 歳以上+障害者及介護者 免費;特別展別途",
+            "duration_minutes": 120,
+            "features": [
+                "菊竹清訓設計、玻璃山型建築,反射山影與天空,融入山林",
+                "常設展主題「海の道、アジアの道」,展示九州對外交流史(陶瓷、佛教工藝、南島文物)",
+                "透過『うめ~ちか!』動く歩道 + 電扶梯與天満宮境內直通,徒步 5–10 分"
+            ],
+            "bus_access": "天満宮境內東側,徒步 5–10 分",
+            "parking": "館內駐車場 500 円/次",
+            "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.5188,130.5388",
+            "official_url": "https://www.kyuhaku.jp/",
+            "tags": ["博物館", "菊竹清訓", "常設展", "特別展", "週一休"],
+            "pikmin_postcard_hint": true
+        },
+        {
+            "slug": "kamado-jinja",
+            "name_zh": "宝満宮 竈門神社",
+            "name_en": "Kamado Jinja",
+            "coordinates": { "lat": 33.5480, "lng": 130.5561 },
+            "address": "福岡県太宰府市内山 883",
+            "opening_hours": "自由参拝(24 小時);授与所 8:30–18:00",
+            "admission_fee": "免費;駐車 400 円/次(約 100 台)",
+            "duration_minutes": 60,
+            "features": [
+                "楓約 300 本、11 月中–下旬紅葉見頃、夜間點燈,福岡代表性紅葉名所",
+                "『恋守り むすびの糸』(1,500 円)、『再會的木』傳說,人氣戀愛聖地",
+                "2013 授與所建築由 Wonderwall(片山正通)重新設計,白色極簡與傳統神社形成對比,獲 Good Design 賞",
+                "鬼滅之刃粉絲聖地(主角同姓,無官方關聯)"
+            ],
+            "bus_access": "西鉄太宰府駅搭まほろば号內山線,『內山[竈門神社]』下車即到,100 円/約 10 分。徒步約 40 分(2.5 km 上坡)",
+            "parking": "約 100 台、400 円/次",
+            "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.5480,130.5561",
+            "official_url": "https://kamadojinja.or.jp/",
+            "tags": ["神社", "紅葉", "戀愛", "鬼滅之刃", "隱藏建築"],
+            "pikmin_postcard_hint": true,
+            "gallery": [
+                { "file": "https://picsum.photos/seed/kamado-torii/900/700", "caption": "参道鳥居" },
+                { "file": "https://picsum.photos/seed/kamado-honden/900/700", "caption": "本殿" },
+                { "file": "https://picsum.photos/seed/kamado-juyosho/900/700", "caption": "授與所(Wonderwall 設計)" },
+                { "file": "https://picsum.photos/seed/kamado-momiji/900/700", "caption": "紅葉夜間點燈" },
+                { "file": "https://picsum.photos/seed/kamado-omamori/900/700", "caption": "戀守 『むすびの糸』" }
+            ],
+            "detailed_description": "宝満宮竈門神社為福岡代表性紅葉名所,主祀玉依姫命,傳承 1350 年古老信仰。宝満山(標高 829 m)是九州靈山之一,古代大宰府鬼門(東北)鎮護。\n\n近年因『鬼滅之刃』主角『竈門炭治郎/禰豆子』與此社同姓爆紅,湧入大量粉絲。神社官方無鬼滅授權,但週邊有粉絲自製祈願板。神社境內保持嚴肅氛圍,拍照請避開祈禱者。\n\n2013 年重建的『授與所』由 Wonderwall(片山正通)設計,白色極簡與傳統神社形成對比,獲 Good Design 賞。\n\n11 月中–下旬約 300 棵楓樹紅葉見頃,週末夜間點燈為福岡代表冬季景觀。境內另有『再會之木』與『恋守り むすびの糸』(1,500 円),是女性參拜熱門項目。"
+        },
+        {
+            "slug": "komyo-zenji",
+            "name_zh": "光明禪寺",
+            "name_en": "Kōmyō Zenji",
+            "coordinates": { "lat": 33.5205, "lng": 130.5342 },
+            "address": "福岡県太宰府市宰府 2-16-1",
+            "opening_hours": "長期休止拝観中(2018 起)",
+            "admission_fee": "原為 200 円",
+            "duration_minutes": 30,
+            "features": [
+                "重森三玲作庭的枯山水『佛光石庭』+『一滴海庭』+ 苔庭,號稱『太宰府苔寺』",
+                "⚠ 2018 年起因境内整備工事長期休止拝観,2026/7 尚未再開,造訪需電話確認 092-922-4053"
+            ],
+            "bus_access": "天満宮境内周邊、徒步 3 分",
+            "parking": "無專用停車場",
+            "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.5205,130.5342",
+            "tags": ["禪寺", "枯山水", "重森三玲", "長期休止"],
+            "alert_ref": "光明禪寺長期休止拝観中"
+        },
+        {
+            "slug": "seicho-ato",
+            "name_zh": "大宰府政庁跡 & 展示館",
+            "name_en": "Dazaifu Government Ruins",
+            "coordinates": { "lat": 33.5162, "lng": 130.5171 },
+            "address": "福岡県太宰府市観世音寺 4-6-1",
+            "opening_hours": "遺跡全日開放;展示館 9:00–16:30、週一休、年末年始(12/28–1/4)休",
+            "admission_fee": "遺跡免費;展示館大人 200 円、大高生 100 円、小中生免費(2026/4/1 起可能調整)",
+            "duration_minutes": 60,
+            "features": [
+                "古代九州行政中樞遺跡,廣大草地上僅存礎石",
+                "春櫻、秋紅葉、野餐感,遊客少、幽靜",
+                "展示館內有古代大宰府官衙 1/50 模型與遺物"
+            ],
+            "bus_access": "太宰府駅徒步 25 分(1.7 km);或搭まほろば号観世音寺・太宰府政庁跡線",
+            "parking": "免費",
+            "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.5162,130.5171",
+            "official_url": "https://www.kotodazaifu.net/pavilion",
+            "tags": ["史跡", "草地", "櫻花", "免費"],
+            "alert_ref": "大宰府展示館入館料 2026/4/1 起可能調整"
+        },
+        {
+            "slug": "kanzeon-ji",
+            "name_zh": "觀世音寺 & 戒壇院",
+            "name_en": "Kanzeon-ji Temple",
+            "coordinates": { "lat": 33.5188, "lng": 130.5203 },
+            "address": "福岡県太宰府市観世音寺 5-6-1",
+            "opening_hours": "9:00–17:00(寶藏殿)",
+            "admission_fee": "寶藏殿 大人 500 円、大学生 300 円、小中高生 150 円",
+            "duration_minutes": 45,
+            "features": [
+                "747 年創建,古代九州第一大寺",
+                "現存日本最古的梵鐘(國寶)",
+                "平安時代木造佛像群(重要文化財)保存於寶藏殿",
+                "戒壇院為鑑真和尚設立的日本三戒壇之一"
+            ],
+            "bus_access": "政庁跡東北 400 m,徒步 5 分",
+            "parking": "無專用,可停政庁跡",
+            "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.5188,130.5203",
+            "tags": ["古寺", "國寶梵鐘", "鑑真", "戒壇院"]
+        }
+    ],
+
+    "transportation": {
+        "local_bus": {
+            "system_name": "まほろば号(太宰府市コミュニティバス)",
+            "hub": "西鉄太宰府駅",
+            "fare_single_adult": 100,
+            "ic_card_supported": true,
+            "lines": [
+                {
+                    "name": "內山線",
+                    "route": "西鉄太宰府駅 ⇔ 竈門神社",
+                    "frequency": "每 30–60 分一班",
+                    "usage": "前往竈門神社唯一大眾交通"
+                },
+                {
+                    "name": "観世音寺・太宰府政庁跡線",
+                    "route": "太宰府駅 ⇔ 政庁跡 ⇔ 都府樓前駅",
+                    "frequency": "每 60 分左右",
+                    "usage": "前往政庁跡、觀世音寺"
+                }
+            ],
+            "notes": "支援 nimoca/Suica/PASMO IC。旺季內山線可能滿員,週末紅葉季建議早班"
+        },
+        "walk_estimates": [
+            { "from": "西鉄太宰府駅", "to": "太宰府天満宮楼門", "minutes": 5 },
+            { "from": "太宰府天満宮", "to": "九州國立博物館", "minutes": 8 },
+            { "from": "太宰府天満宮", "to": "光明禪寺", "minutes": 3 },
+            { "from": "西鉄太宰府駅", "to": "竈門神社", "minutes": 40 },
+            { "from": "西鉄太宰府駅", "to": "政庁跡", "minutes": 25 }
+        ],
+        "taxi": {
+            "starting_fare": 690,
+            "typical_full_loop_fare": "1,200–1,500(太宰府駅 → 竈門神社)",
+            "notes": "太宰府駅前有站,大型行李或多人建議計程車。竈門神社山路班次少時可搭"
+        }
+    },
+
+    "access_from_major_cities": [
+        {
+            "origin": "福岡(博多)",
+            "options": [
+                {
+                    "mode": "太宰府ライナーバス『旅人』(直達巴士)",
+                    "route": "博多バスターミナル → 西鉄太宰府駅",
+                    "duration": "約 42 分",
+                    "cost_total": 800,
+                    "frequency": "一天約 20 班以上",
+                    "notes": "直達、行李少最省心。IC 優先",
+                    "booking_url": "https://www.nishitetsu.jp/bus/rosen/dazaihu_liner/"
+                },
+                {
+                    "mode": "西鉄電車(換乘)",
+                    "route": "博多 → 地下鉄空港線 → 天神 → 西鉄天神大牟田線(西鉄福岡)→ 西鉄二日市 → 西鉄太宰府",
+                    "duration": "約 45–50 分",
+                    "cost_total": 630,
+                    "cost_breakdown": "地下鉄 210 + 西鉄 420",
+                    "frequency": "特急/急行 15 分一班 + 太宰府線 15 分一班",
+                    "notes": "班次多、廉價,但需拉行李換車"
+                },
+                {
+                    "mode": "JR + 西鉄(最省)",
+                    "route": "博多 → JR 鹿児島本線快速 → JR 二日市 → 徒步 8 分 → 西鉄二日市 → 西鉄太宰府",
+                    "duration": "約 30 分",
+                    "cost_total": 450,
+                    "cost_breakdown": "JR 290 + 西鉄 160",
+                    "notes": "CP 最高,但要換兩次車"
+                }
+            ]
+        },
+        {
+            "origin": "福岡機場",
+            "options": [
+                {
+                    "mode": "太宰府ライナー(國際線第 4 航廈直達)",
+                    "duration": "約 25 分",
+                    "cost_total": 800,
+                    "notes": "適合抵日直接前往",
+                    "booking_url": "https://www.nishitetsu.jp/bus/rosen/dazaihu_liner/"
+                },
+                {
+                    "mode": "地下鉄 + 西鉄",
+                    "route": "福岡空港 → 空港線 → 天神 → 西鉄轉車",
+                    "duration": "約 50 分",
+                    "cost_total": 680
+                }
+            ]
+        },
+        {
+            "origin": "自駕",
+            "options": [
+                {
+                    "mode": "九州自動車道",
+                    "route": "太宰府 IC 下 → 市中心約 2 km",
+                    "duration": "從福岡市 30 分",
+                    "cost": "過路費 + 停車 300–800 円",
+                    "notes": "天満宮周邊旺季一位難求;推薦停九博駐車場 500 円/次"
+                }
+            ]
+        }
+    ],
+
+    "viewing_tips": [
+        {
+            "title": "拍照重點時段與位置",
+            "icon": "📷",
+            "rows": [
+                { "label": "最佳時段", "value": "早上 8–10 點(遊客少、逆光柔和)" },
+                { "type": "spots", "label": "推薦機位", "tags": ["太鼓橋+心字池", "楼門", "本殿", "隈研吾スタバ", "竈門神社紅葉"] },
+                { "label": "服裝提醒", "value": "境內腹地大,建議穿好走的鞋;冬天竈門神社山側明顯較涼。" }
+            ]
+        },
+        {
+            "title": "季節見頃",
+            "icon": "🌸",
+            "rows": [
+                {
+                    "type": "list",
+                    "label": "梅花(2 月上–3 月上)",
+                    "items": [
+                        "飛梅早開:2 月上旬(本殿右側)",
+                        "境內 6,000 株見頃:2 月末–3 月上",
+                        "曲水之宴:3 月上週日再現平安雅事"
+                    ]
+                },
+                { "label": "櫻花(3 月末–4 月初)", "value": "政庁跡草地為主,境內為輔;野餐感佳" },
+                { "label": "紅葉(11 月中–下)", "value": "竈門神社為主、天満宮境內為輔;週末有夜間點燈" }
+            ]
+        },
+        {
+            "title": "季節人潮指數",
+            "icon": "👥",
+            "rows": [
+                { "type": "bar-chart", "label": "12/29–1/3 初詣", "percent": 100 },
+                { "type": "bar-chart", "label": "11 月紅葉週末", "percent": 90 },
+                { "type": "bar-chart", "label": "2–3 月 梅花見頃", "percent": 80 },
+                { "type": "bar-chart", "label": "9 月 神幸祭", "percent": 75 },
+                { "type": "bar-chart", "label": "5 月 GW", "percent": 70 },
+                { "type": "bar-chart", "label": "平常週末", "percent": 45 },
+                { "type": "bar-chart", "label": "平常平日", "percent": 20 }
+            ],
+            "footnote": "1/1–1/3 初詣約 200 萬人;11 月紅葉週末竈門神社山路易塞。"
+        },
+        {
+            "title": "拍照禁忌",
+            "icon": "⚠️",
+            "rows": [
+                { "type": "note", "value": "本殿內部禁止拍攝;竈門神社授與所僅可外觀拍照;三腳架請避免堵住太鼓橋動線;鬼滅相關 cosplay 需保持神社莊重氛圍。" }
+            ]
+        }
+    ],
+
+    "seasonal_calendar": [
+        { "month": 1, "themes": ["初詣"], "highlights": "12/31–1/3 楼門通宵開,約 200 萬參拝者" },
+        { "month": 2, "themes": ["梅祭"], "highlights": "飛梅早開;2/25 梅花祭(天満宮例大祭)" },
+        { "month": 3, "themes": ["梅盛開 → 櫻花初"], "highlights": "3 月上梅盛,3 月末櫻開" },
+        { "month": 4, "themes": ["櫻花"], "highlights": "政庁跡草地 + 櫻花,野餐感" },
+        { "month": 5, "themes": ["曲水の宴"], "highlights": "春の大祭、王朝儀式重現;本殿改修完工月" },
+        { "month": 6, "themes": ["梅雨・青紅葉"], "highlights": "竈門神社青紅葉美" },
+        { "month": 7, "themes": ["夏詣・七夕"], "highlights": "涼感風鈴" },
+        { "month": 8, "themes": ["お盆・夏"], "highlights": "遊客較少,酷熱注意" },
+        { "month": 9, "themes": ["神幸式大祭"], "highlights": "每年 9/21–25,神轎巡行" },
+        { "month": 10, "themes": ["秋深"], "highlights": "涼しく散策季" },
+        { "month": 11, "themes": ["紅葉"], "highlights": "竈門神社夜間點燈為年度重點" },
+        { "month": 12, "themes": ["初詣準備"], "highlights": "12/25 煤払い" }
+    ],
+
+    "food": {
+        "specialties": [
+            { "name": "梅ヶ枝餅(Umegae Mochi)", "description": "米粉皮包紅豆餡的燒餅,一個 150 円。傳說起源於流放中的道真獲老婦人隔窗奉送。參道 30+ 家販售,現烤最好吃。" },
+            { "name": "柚こしょう / 明太子", "description": "太宰府各家伴手禮店販售,福岡代表性調味料/珍味" },
+            { "name": "抹茶パフェ / 甘味", "description": "山口 SUZUKAKE、蘭館等甘味処的季節限定人氣品" }
+        ],
+        "restaurants": [
+            { "id": "kasa-no-ya", "name": "かさの家", "type": "梅ヶ枝餅老舖", "signature": "梅ヶ枝餅 150 円", "address": "参道中段,スタバ對面", "notes": "大正 11 年(1922)創業,參道最老字號,常排隊" },
+            { "id": "kikuchi", "name": "茶房きくち", "type": "梅ヶ枝餅精品", "signature": "北海道十勝『雅』小豆自家餡", "notes": "生地カリッ+モチッ,鹽/黒糖等季節限定款" },
+            { "id": "rankan", "name": "蘭館 珈琲", "type": "咖啡老舖", "signature": "自家焙煎コーヒー", "notes": "參道靜謐 2 樓咖啡" },
+            { "id": "suzukake", "name": "山口 SUZUKAKE", "type": "甘味処", "signature": "抹茶パフェ、和菓子", "notes": "参道人氣店" },
+            { "id": "den", "name": "傳(でん)", "type": "季節割烹", "signature": "旬懐石", "notes": "預約制,適合正式一頓" },
+            { "id": "umenohana", "name": "梅の花 太宰府別邸", "type": "豆腐懐石", "signature": "湯葉豆腐会席", "notes": "落ち着いた個室,女性喜好" },
+            { "id": "starbucks-kuma", "name": "Starbucks 太宰府天満宮表参道店", "type": "咖啡", "notes": "2011 開業、隈研吾建築,拱形木結構隧道感,拍照必訪" }
+        ],
+        "convenience_note": "太宰府駅前有 Lawson、參道口有 Family Mart。梅ヶ枝餅可外帶但當日食用最佳。"
+    },
+
+    "lodging": {
+        "areas": [
+            {
+                "area": "太宰府市內(住宿選擇少)",
+                "pros": ["清晨/傍晚可享受少人的天満宮", "住宿即體驗"],
+                "cons": ["選項極少", "夜生活無"],
+                "recommendations": [
+                    { "name": "Hotel Cultia 太宰府", "category": "hotel", "notes": "古民家改裝精品旅館,參道入口 10 房,1 泊 30,000+ 円,體驗深" },
+                    { "name": "東橫 Inn 太宰府政庁跡前", "category": "business hotel", "notes": "標準商務,單人 7,000 円起,離市中心 1.5 km" }
+                ]
+            },
+            {
+                "area": "福岡市住宿 + 太宰府日歸",
+                "pros": ["選擇多、餐飲夜生活豐富", "交通轉運方便"],
+                "cons": ["需早班巴士/電車避開人潮"],
+                "recommendations": [
+                    { "name": "博多站/天神周邊各連鎖", "category": "business hotel", "notes": "主流方案,早班旅人ライナー 45 分抵達" }
+                ]
+            }
+        ]
+    },
+
+    "sample_routes": [
+        {
+            "name": "A. 半日經典(福岡出發)",
+            "duration": "half day",
+            "style": "classic",
+            "stops": [
+                { "time": "09:00", "activity": "博多バスターミナル發旅人ライナー" },
+                {
+                    "time": "09:45",
+                    "activity": "太宰府駅到達,上表参道",
+                    "refs": { "sub_spots": ["seisando"] }
+                },
+                {
+                    "time": "10:00",
+                    "activity": "太宰府天満宮参拝",
+                    "note": "約 1.5 小時",
+                    "refs": { "sub_spots": ["tenmangu"] }
+                },
+                {
+                    "time": "11:30",
+                    "activity": "参道午餐 + 梅ヶ枝餅",
+                    "refs": { "sub_spots": ["seisando"], "restaurants": ["kasa-no-ya"] }
+                },
+                {
+                    "time": "12:30",
+                    "activity": "九州國立博物館常設展",
+                    "note": "約 1.5 小時",
+                    "refs": { "sub_spots": ["kyuhaku"] }
+                },
+                { "time": "14:00", "activity": "返博多" }
+            ]
+        },
+        {
+            "name": "B. 全日充實",
+            "duration": "1 day",
+            "style": "explore",
+            "stops": [
+                { "time": "08:30", "activity": "博多発早班旅人ライナー" },
+                {
+                    "time": "09:15",
+                    "activity": "太宰府着,人少時拍楼門 & 太鼓橋",
+                    "refs": { "sub_spots": ["tenmangu"] }
+                },
+                {
+                    "time": "10:30",
+                    "activity": "表参道咖啡 / 隈研吾スタバ",
+                    "refs": { "sub_spots": ["seisando"], "restaurants": ["starbucks-kuma"] }
+                },
+                {
+                    "time": "11:00",
+                    "activity": "九博常設展",
+                    "note": "2 小時",
+                    "refs": { "sub_spots": ["kyuhaku"] }
+                },
+                {
+                    "time": "13:00",
+                    "activity": "参道午餐(梅の花 / 傳)",
+                    "refs": { "sub_spots": ["seisando"], "restaurants": ["umenohana", "den"] }
+                },
+                { "time": "14:30", "activity": "まほろば号往竈門神社" },
+                {
+                    "time": "15:00",
+                    "activity": "竈門神社境内散策",
+                    "note": "1 小時",
+                    "refs": { "sub_spots": ["kamado-jinja"] }
+                },
+                {
+                    "time": "16:30",
+                    "activity": "返太宰府駅,政庁跡 30 分",
+                    "refs": { "sub_spots": ["seicho-ato"] }
+                },
+                { "time": "17:30", "activity": "返福岡" }
+            ]
+        },
+        {
+            "name": "C. 紅葉季特化(11 月中下)",
+            "duration": "1 day",
+            "style": "photo-tour",
+            "stops": [
+                { "time": "07:30", "activity": "博多発早班" },
+                { "time": "08:30", "activity": "太宰府駅、直奔竈門神社(まほろば号/計程車)" },
+                {
+                    "time": "09:00",
+                    "activity": "竈門神社紅葉拍攝",
+                    "note": "2 小時,人少時段",
+                    "refs": { "sub_spots": ["kamado-jinja"] }
+                },
+                {
+                    "time": "11:30",
+                    "activity": "返天満宮、参道午餐",
+                    "refs": { "sub_spots": ["seisando"], "restaurants": ["kikuchi", "kasa-no-ya"] }
+                },
+                {
+                    "time": "13:00",
+                    "activity": "天満宮境内梅樹紅葉",
+                    "refs": { "sub_spots": ["tenmangu"] }
+                },
+                {
+                    "time": "14:30",
+                    "activity": "九博休憩",
+                    "refs": { "sub_spots": ["kyuhaku"] }
+                },
+                {
+                    "time": "17:00",
+                    "activity": "竈門神社夜間點燈(週末有辦時)",
+                    "refs": { "sub_spots": ["kamado-jinja"] }
+                },
+                { "time": "20:00", "activity": "返福岡" }
+            ]
+        }
+    ],
+
+    "pikmin_postcards": {
+        "status": "unconfirmed-official",
+        "official_walk": false,
+        "notes": "太宰府為福岡代表性觀光地,天満宮、九博、竈門神社為主要地標,玩家造訪時可能取得地標明信片。目前未發現官方 Postcard Walk 活動。實際明信片內容以遊戲最新版本為準。",
+        "recommended_spots_slugs": ["tenmangu", "seisando", "kyuhaku", "kamado-jinja"],
+        "images": []
+    },
+
+    "practical_notes": {
+        "peak_seasons": [
+            "正月 12/29–1/3(200 萬人初詣)",
+            "梅祭 2 月下週末",
+            "櫻花 3 月末–4 月初",
+            "黃金週 4/29–5/6",
+            "神幸式大祭 9/21–25",
+            "紅葉週末 11 月中–下(竈門神社)"
+        ],
+        "peak_hour_note": "週末表参道與天満宮境内 10–15 點人潮最擁擠;竈門神社紅葉季週末上午 9 點後即塞。建議早上 8–10 點或閉門前 1 小時進場。まほろば号內山線紅葉週末易滿員,建議搭計程車。",
+        "payment": "大商店可用信用卡(VISA/Master/JCB/AMEX);參道小店多為現金。まほろば号可用 nimoca/Suica/PASMO/ICOCA。ATM 於太宰府駅內、便利店可用海外卡。",
+        "wifi": "太宰府駅、天満宮境内、九博館內有免費 Wi-Fi。市內 4G/5G 主線滿格,竈門神社山區訊號略弱。",
+        "weather_clothing": "夏季 30°C+ 悶熱,參道曝曬需防曬;冬季 5–10°C,竈門神社山上更冷需外套。神社需莊重服裝,無強制但避免暴露。",
+        "misc": [
+            "行李寄物櫃於西鉄太宰府駅內、300–700 円",
+            "太宰府駅前有觀光案內所,提供中英文地圖",
+            "境內廁所多、乾淨;竈門神社山上有,但空間小",
+            "鬼滅粉絲請注意竈門神社無官方鬼滅商品,尊重宗教場所",
+            "光明禪寺 2018 起長期休止,別特地前往確認",
+            "参道禁煙,吸煙者請找指定區"
+        ]
+    },
+
+    "nearby_spots": ["hakata", "tenjin-nakasu"],
+
+    "notes_for_planners": "太宰府為 area 級景點,含 7 個 sub_spots。核心動線為『天満宮 → 表参道 → 九博』3 小時,可再加竈門神社(北)或政庁跡(西)2 小時。從福岡市半日/全日皆可。2026 年 5 月本殿改修完工是重要時間點,7 月造訪應可看到全新本殿。紅葉季 11 月中–下為年度熱潮,住宿與交通需提早規劃。"
+}

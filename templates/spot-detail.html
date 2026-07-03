@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<!--
+    樣板 v2:景點詳頁(area 或 spot 皆用同一份)
+    - 所有內容區塊有資料才顯示,無資料由 JS 自動隱藏。
+    - 需要 Leaflet(給 sub_spots 迷你地圖)。
+    - 使用方式:複製此檔至 <country>/spots/<slug>/index.html,只需修改:
+        - <title> 中的 {{name_zh}}(或讓 JS 動態替換)
+        - <body class="c-{{country}}">
+        - data-country 值
+        - data-title 值
+-->
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{name_zh}} — 旅遊規劃</title>
+    <link rel="stylesheet" href="../../../assets/css/common.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+</head>
+<body class="c-{{country}}">
+    <div id="nav" data-root="../../../" data-country="{{country}}" data-title="{{name_zh}}"></div>
+
+    <div class="container">
+        <!-- 頁首 -->
+        <header class="page-header">
+            <h1 data-field="name_zh">…</h1>
+            <p class="subtitle">
+                <span data-field="name_en"></span>
+                &nbsp;·&nbsp;
+                <span data-field="name_ja" class="muted"></span>
+            </p>
+            <div data-field="tags" style="margin-top:12px;"></div>
+        </header>
+
+        <!-- Area 級照片 hero(v3 新增) -->
+        <section id="photos"></section>
+
+        <!-- 快速導航(JS 自動生成) -->
+        <div id="quick-nav"></div>
+
+        <!-- Alerts(景點提醒 — 置頂顯眼) -->
+        <div id="alerts"></div>
+
+        <!-- 一句話簡介 -->
+        <section class="card">
+            <p data-field="description_short">…</p>
+        </section>
+
+        <!-- 基本資訊 -->
+        <h2 id="s-basic">基本資訊</h2>
+        <table class="info-table">
+            <tr><th>地區</th><td data-field="region"></td></tr>
+            <tr><th>地址</th><td data-field="address"></td></tr>
+            <tr><th>座標</th><td data-field="coordinates"></td></tr>
+            <tr><th>Google Maps</th><td><a data-field="google_maps_link" target="_blank" rel="noopener">在 Google Maps 開啟 ↗</a></td></tr>
+            <tr><th>官方網站</th><td><a data-field="official_url" target="_blank" rel="noopener"></a></td></tr>
+            <tr><th>建議停留</th><td><span data-field="recommended_duration_hours"></span> 小時</td></tr>
+        </table>
+
+        <!-- 區域概觀(area 級) -->
+        <h2 id="s-overview">區域概觀</h2>
+        <section id="overview" class="card"></section>
+
+        <!-- 詳細介紹 -->
+        <h2 id="s-description">詳細介紹</h2>
+        <section class="card">
+            <p data-field="description_long">…</p>
+        </section>
+
+        <!-- 細分景點 + 迷你地圖 -->
+        <h2 id="s-sub-spots">細分景點</h2>
+        <section id="sub-spots"></section>
+
+        <!-- 區內交通 -->
+        <h2 id="s-transportation">區內交通</h2>
+        <section id="transportation"></section>
+
+        <!-- 從主要城市前往 -->
+        <h2 id="s-access-from">從主要城市前往</h2>
+        <section id="access-from"></section>
+
+        <!-- 觀景時段 -->
+        <h2 id="s-viewing-tips">觀景時段建議</h2>
+        <section id="viewing-tips"></section>
+
+        <!-- 季節資訊 -->
+        <h2 id="s-seasonal">季節資訊</h2>
+        <section id="seasonal-calendar"></section>
+
+        <!-- 餐飲推薦 -->
+        <h2 id="s-food">餐飲推薦</h2>
+        <section id="food"></section>
+
+        <!-- 住宿選擇 -->
+        <h2 id="s-lodging">住宿選擇</h2>
+        <section id="lodging"></section>
+
+        <!-- 示範動線 -->
+        <h2 id="s-routes">示範動線</h2>
+        <section id="sample-routes"></section>
+
+        <!-- 皮可敏明信片 -->
+        <h2 id="s-pikmin">🟢 這裡可拿到的皮可敏明信片</h2>
+        <section id="pikmin-postcards"></section>
+
+        <!-- 實用注意 -->
+        <h2 id="s-practical">實用注意</h2>
+        <section id="practical-notes"></section>
+
+        <!-- 資料來源 & 待驗證 -->
+        <details class="foldable">
+            <summary>📚 資料來源與待驗證清單</summary>
+            <div class="foldable-body">
+                <section id="sources"></section>
+            </div>
+        </details>
+
+        <!-- 給規劃者的備註 -->
+        <details class="foldable" id="notes-for-planners">
+            <summary>給規劃者的備註</summary>
+            <div class="foldable-body">
+                <p class="muted"></p>
+            </div>
+        </details>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="../../../assets/js/common.js"></script>
+    <script>
+        TripPlanner.hydrateSpot('info.json');
+    </script>
+</body>
+</html>

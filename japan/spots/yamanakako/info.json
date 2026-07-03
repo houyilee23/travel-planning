@@ -1,0 +1,53 @@
+{
+    "meta": {
+        "compiled_date": "2026-07",
+        "currency": "JPY",
+        "language_note": "本 spot 為 minimal 版:僅含基礎資料 + 明信片;完整區域指南待後續 agent 依 kawaguchiko 相同格式擴充。",
+        "research_source": "",
+        "sources": [],
+        "verification_pending": [
+            "細分景點清單(花之都公園、パノラマ台展望台、平野浜、忍野富士溫泉等)。",
+            "自行車道詳細路線與租車店。",
+            "冬季白鳥觀察最佳時段與地點。",
+            "推薦餐飲、住宿。",
+            "皮可敏 Bloom 是否有此區域專屬 Postcard Walk 活動。"
+        ]
+    },
+
+    "slug": "yamanakako",
+    "name_zh": "山中湖",
+    "name_en": "Lake Yamanaka",
+    "name_ja": "山中湖(やまなかこ)",
+    "country": "japan",
+    "region": "富士五湖",
+    "level": "area",
+    "type": ["lake", "nature", "photo-spot"],
+    "coordinates": { "lat": 35.4133, "lng": 138.8778 },
+    "address": "山梨県南都留郡山中湖村",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.4133,138.8778",
+    "official_url": "",
+    "tags": ["富士山", "湖景", "自然", "拍照", "騎車"],
+    "best_seasons": ["autumn", "winter"],
+    "recommended_duration_hours": 3,
+
+    "description_short": "富士五湖中面積最大、海拔最高的湖泊,以「逆富士」與冬季白鳥著稱,湖畔騎車、露營、看星皆宜。",
+    "description_long": "山中湖海拔約 980 公尺,水面遼闊、氣氛較河口湖恬靜。湖畔有全長 14 公里的自行車道,可租單車環湖。冬季有數千隻大天鵝棲息。周邊景點包括花之都公園、パノラマ台展望台(可俯瞰富士山與湖景)、忍野富士溫泉等。",
+
+    "sub_spots": [],
+
+    "pikmin_postcards": {
+        "status": "unconfirmed-official",
+        "official_walk": false,
+        "notes": "此為玩家造訪時可能取得的地標明信片。實際內容請以遊戲最新版本為準。",
+        "recommended_spots_slugs": [],
+        "images": [
+            { "file": "img/pikmin-postcard-01.png", "caption": "皮可敏明信片 01" },
+            { "file": "img/pikmin-postcard-02.png", "caption": "皮可敏明信片 02" },
+            { "file": "img/pikmin-postcard-03.png", "caption": "皮可敏明信片 03" },
+            { "file": "img/pikmin-postcard-04.png", "caption": "皮可敏明信片 04" }
+        ]
+    },
+
+    "nearby_spots": ["kawaguchiko", "oshino-hakkai"],
+    "notes_for_planners": "此景點目前僅有 minimal 資料。請以 kawaguchiko/info.json 為範本,補齊 sub_spots、transportation、viewing_tips、seasonal_calendar、food、lodging、practical_notes、sample_routes 等欄位。原始資料建議先寫入 _research.md 再結構化。"
+}

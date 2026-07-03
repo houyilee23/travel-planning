@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!--
+    樣板:交通與路線 (transport.html)
+    用途:整趟的機票、大眾運輸、租車、JR Pass、票券等資訊集中。
+    複製到 <country>/trips/<trip>/transport.html 後填入。
+-->
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>交通與路線 — {{trip_title}} — 旅遊規劃</title>
+    <link rel="stylesheet" href="../../../assets/css/common.css">
+</head>
+<body class="c-{{country}}">
+    <div id="nav" data-root="../../../" data-country="{{country}}" data-trip="{{trip_slug}}" data-title="交通"></div>
+
+    <div class="container">
+        <header class="page-header">
+            <h1>交通與路線</h1>
+            <p class="subtitle">{{trip_title}} · {{trip_dates}}</p>
+        </header>
+
+        <!-- 出發前 -->
+        <details class="foldable" open>
+            <summary>✈️ 機票 / 出發前</summary>
+            <div class="foldable-body">
+                <table class="info-table">
+                    <tr><th>去程</th><td>{{outbound_flight}}</td></tr>
+                    <tr><th>回程</th><td>{{return_flight}}</td></tr>
+                    <tr><th>航空公司</th><td>{{airline}}</td></tr>
+                    <tr><th>訂位代號</th><td>{{booking_code}}</td></tr>
+                </table>
+            </div>
+        </details>
+
+        <!-- 當地大眾運輸 -->
+        <details class="foldable" open>
+            <summary>🚆 當地大眾運輸</summary>
+            <div class="foldable-body">
+                <p>{{public_transit_summary}}</p>
+                <h4>常用路線</h4>
+                <div class="route-step">
+                    <div class="step-index">1</div>
+                    <div class="step-body">
+                        <span class="step-mode">{{mode}}</span>
+                        <strong>{{from}} → {{to}}</strong>
+                        <p class="muted">{{notes}}(車程 {{duration}} / {{fare}})</p>
+                    </div>
+                </div>
+                <!-- 依需要複製 route-step -->
+            </div>
+        </details>
+
+        <!-- 租車(如適用) -->
+        <details class="foldable">
+            <summary>🚗 租車</summary>
+            <div class="foldable-body">
+                <table class="info-table">
+                    <tr><th>租車公司</th><td>{{rental_company}}</td></tr>
+                    <tr><th>取車地點</th><td>{{pickup}}</td></tr>
+                    <tr><th>還車地點</th><td>{{dropoff}}</td></tr>
+                    <tr><th>車型</th><td>{{car_type}}</td></tr>
+                    <tr><th>費用</th><td>{{rental_cost}}</td></tr>
+                    <tr><th>備註</th><td>{{rental_notes}}</td></tr>
+                </table>
+            </div>
+        </details>
+
+        <!-- 票券/Pass -->
+        <details class="foldable">
+            <summary>🎫 票券 / Pass</summary>
+            <div class="foldable-body">
+                <table class="info-table">
+                    <tr><th>票券名稱</th><td>{{pass_name}}</td></tr>
+                    <tr><th>使用範圍</th><td>{{pass_coverage}}</td></tr>
+                    <tr><th>費用</th><td>{{pass_cost}}</td></tr>
+                    <tr><th>購買方式</th><td>{{pass_purchase}}</td></tr>
+                </table>
+            </div>
+        </details>
+
+        <!-- 路線圖(可選) -->
+        <details class="foldable">
+            <summary>🗺️ 路線圖</summary>
+            <div class="foldable-body">
+                <figure>
+                    <img src="{{route_map_image}}" alt="路線圖">
+                    <figcaption>{{route_map_caption}}</figcaption>
+                </figure>
+            </div>
+        </details>
+    </div>
+
+    <script src="../../../assets/js/common.js"></script>
+</body>
+</html>

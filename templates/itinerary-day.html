@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!--
+    樣板:單日行程 (itinerary-day.html)
+    用途:某一天的詳細行程,以時間軸呈現。
+    複製到 <country>/trips/<trip>/dayN.html 後填入。
+
+    每個時段(timeline-item)可以:
+      - 純景點連結:<a href="../../spots/<slug>/index.html">景點名</a>
+      - 交通說明:用 .route-step 呈現
+      - 餐廳/購物/備註:直接寫段落
+-->
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Day {{n}} · {{date}} — {{trip_title}} — 旅遊規劃</title>
+    <link rel="stylesheet" href="../../../assets/css/common.css">
+</head>
+<body class="c-{{country}}">
+    <div id="nav" data-root="../../../" data-country="{{country}}" data-trip="{{trip_slug}}" data-title="Day {{n}}"></div>
+
+    <div class="container">
+        <header class="page-header">
+            <h1>Day {{n}} — {{day_theme}}</h1>
+            <p class="subtitle">{{date}} · {{day_summary}}</p>
+        </header>
+
+        <!-- 一日概要 -->
+        <section class="card">
+            <table class="info-table">
+                <tr><th>天氣預估</th><td>{{weather}}</td></tr>
+                <tr><th>住宿</th><td>{{lodging}}</td></tr>
+                <tr><th>預算</th><td>{{budget}}</td></tr>
+                <tr><th>備註</th><td>{{notes}}</td></tr>
+            </table>
+        </section>
+
+        <!-- 時間軸 -->
+        <h2>行程時間軸</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-time">09:00</div>
+                <h3><a href="../../spots/{{spot_slug}}/index.html">{{spot_name}}</a></h3>
+                <p>{{description}}</p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-time">11:30</div>
+                <h3>交通:{{from}} → {{to}}</h3>
+                <div class="route-step">
+                    <div class="step-index">1</div>
+                    <div class="step-body">
+                        <span class="step-mode">{{mode}}</span>
+                        <strong>{{route_summary}}</strong>
+                        <p class="muted">{{route_notes}}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 依需要複製 timeline-item -->
+        </div>
+
+        <!-- 當日景點的皮可敏明信片(可選) -->
+        <details class="foldable">
+            <summary>🟢 今日可拿到的皮可敏明信片</summary>
+            <div class="foldable-body">
+                <p>今日順路景點:<a href="../../spots/{{spot_slug}}/index.html#pikmin-postcards">{{spot_name}}</a></p>
+            </div>
+        </details>
+
+        <!-- 底部連結 -->
+        <hr>
+        <p>
+            <a href="day{{prev_n}}.html">← Day {{prev_n}}</a> ·
+            <a href="itinerary.html">回總行程表</a> ·
+            <a href="day{{next_n}}.html">Day {{next_n}} →</a>
+        </p>
+    </div>
+
+    <script src="../../../assets/js/common.js"></script>
+</body>
+</html>
