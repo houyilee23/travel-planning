@@ -16,3 +16,6 @@ desktop.ini
 # Python (build.py 的產物快取)
 __pycache__/
 *.pyc
+
+# 圖片原始檔備份(壓縮前的大檔)
+**/.originals/
