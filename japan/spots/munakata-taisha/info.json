@@ -1,0 +1,394 @@
+{
+    "meta": {
+        "compiled_date": "2026-07",
+        "currency": "JPY",
+        "language_note": "所有金額為日圓(JPY),除非另註。時間為 24 小時制。",
+        "research_source": "_research.md",
+        "sources": [
+            { "name": "宗像大社 公式", "url": "https://munakata-taisha.or.jp/" },
+            { "name": "沖ノ島遺產", "url": "https://www.okinoshima-heritage.jp/" },
+            { "name": "宗像市觀光", "url": "https://www.city.munakata.lg.jp/" },
+            { "name": "Wikipedia Munakata Taisha", "url": "https://en.wikipedia.org/wiki/Munakata_Taisha" }
+        ],
+        "verification_pending": [
+            "2026 年秋季大祭具體日程(通常 10/1–3)。",
+            "5/27 沖津宮現地大祭 2026 抽選開放。",
+            "大島渡輪 2026 年冬季班次。",
+            "Pikmin Bloom 宗像地區明信片實際圖像。",
+            "むなかたライナー 2026 年運行狀況。"
+        ]
+    },
+
+    "slug": "munakata-taisha",
+    "name_zh": "宗像大社",
+    "name_en": "Munakata Taisha",
+    "name_ja": "宗像大社(むなかたたいしゃ)",
+    "country": "japan",
+    "region": "福岡(宗像)",
+    "level": "area",
+    "type": ["shrine", "landmark", "museum"],
+    "coordinates": { "lat": 33.8283, "lng": 130.5136 },
+    "address": "福岡県宗像市田島 2331",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.8283,130.5136",
+    "official_url": "https://munakata-taisha.or.jp/",
+    "tags": ["世界遺產", "宗像三女神", "重要文化財", "沖ノ島", "8 萬國寶", "1500 年古社"],
+    "best_seasons": ["spring", "autumn"],
+    "recommended_duration_hours": 4,
+
+    "description_short": "**2017 世界文化遺產登錄**——『神宿る島』宗像・沖ノ島關聯遺產群。祭祀『宗像三女神』的日本最古神社之一,神宝館收藏 8 萬點國寶。3 宮組成(辺津宮/中津宮/沖津宮)。",
+    "description_long": "**宗像大社(Munakata Taisha)** 位於福岡縣宗像市,是**日本最古神社之一**(《日本書紀》720 年記錄),祭祀『**宗像三女神**』:市杵島姫命、田心姫命、湍津姫命。\n\n**2017 年 7 月世界文化遺產登錄** ——『**神宿る島』宗像・沖ノ島と関連遺産群**——為構成 3 宮:\n- **辺津宮**(本土宗像市、一般参拝、本殿+拝殿為 1578/1590 重要文化財)\n- **中津宮**(大島、渡輪 25 分、天の川傳說七夕發源)\n- **沖津宮**(沖ノ島、**女性禁足、男性亦一般禁止入島**,僅 5/27 現地大祭抽選 200 名男性)\n\n**神宝館**(9:00–16:30、¥800/人)為必訪——收藏**沖ノ島神宝 8 萬點國寶**(5-9 世紀朝鮮/中國唐朝來的青銅鏡、金製具、鐵劍),**日本唯一 8 萬件全國寶指定**設施。\n\n**辺津宮境內另有『高宮祭場』**(古代祭祀遺構、宗像三女神最初降臨地傳承、世界遺產核心構成資產)。\n\n**交通**:JR 東郷駅巴士 12 分/自駕『若宮 IC』10 分/**むなかたライナー高速巴士**(天神/博多 → 宗像大社前直達 45 分、¥600 CP 最高)。",
+
+    "photos": [
+        { "file": "img/hetsu-honden.jpg", "caption": "辺津宮 本殿(1578 重要文化財)", "credit": "Wikimedia Commons CC BY-SA" },
+        { "file": "img/hetsu-haiden.jpg", "caption": "辺津宮 拝殿(1590 重要文化財)", "credit": "Wikimedia Commons CC BY-SA" },
+        { "file": "img/hetsu-shimmon.jpg", "caption": "辺津宮 神門(第 2 鳥居)", "credit": "Wikimedia Commons CC BY-SA" },
+        { "file": "img/nakatsu-haiden.jpg", "caption": "中津宮 拝殿(大島)", "credit": "Wikimedia Commons CC BY-SA" }
+    ],
+
+    "overview": {
+        "geography": "福岡県宗像市,福岡市與北九州市之間。辺津宮位於本土田島,中津宮位於大島(渡輪 25 分),沖津宮位於沖ノ島(禁足)。",
+        "hub": "**むなかたライナー高速巴士**(天神/博多 → 宗像大社前直達 45 分、¥600、CP 最高)。或 JR 東郷駅 + 西鉄巴士 12 分。",
+        "sub_areas": [
+            { "name": "辺津宮(本土)", "description": "一般参拝、神宝館 8 萬點國寶、高宮祭場、境内散步" },
+            { "name": "中津宮(大島)", "description": "渡輪 25 分、七夕發源、沖津宮遥拝所" },
+            { "name": "沖津宮(沖ノ島)", "description": "世界遺產核心、女性禁足、男性 5/27 抽選限定" }
+        ]
+    },
+
+    "alerts": [
+        {
+            "level": "info",
+            "title": "沖津宮沖ノ島女性禁足",
+            "description": "**沖ノ島為女性禁足之島**(古代神職以外女性禁止入島的宗教習俗延續至今)。男性亦一般禁止,僅每年 5/27 現地大祭時抽選 200 名入島。女性可於大島**沖津宮遥拝所**遠眺。"
+        },
+        {
+            "level": "info",
+            "title": "秋季大祭 10/1–3(みあれ祭)",
+            "description": "宗像大社年度最大祭典。10/1『みあれ祭』三女神海上還御,約 100 隻漁船隊護送神船從大島到神湊。10/2–3 秋季大祭神事。此期間辺津宮境內遊客最多。"
+        }
+    ],
+
+    "sub_spots": [
+        {
+            "slug": "hetsumiya",
+            "name_zh": "辺津宮",
+            "name_en": "Hetsumiya",
+            "coordinates": { "lat": 33.8283, "lng": 130.5136 },
+            "address": "福岡県宗像市田島 2331",
+            "opening_hours": "境内自由参拝;社務所 9:00–17:00",
+            "admission_fee": "免費",
+            "duration_minutes": 90,
+            "features": [
+                "**日本最古神社之一**(《日本書紀》720 年記錄)、祭祀市杵島姫命",
+                "**本殿(1578)& 拝殿(1590)為國家重要文化財**、宗像造建築",
+                "神門、高宮祭場(古代祭祀遺構、世界遺產核心)"
+            ],
+            "bus_access": "JR 東郷駅巴士 12 分『宗像大社前』下車徒步 5 分",
+            "parking": "免費、300 台",
+            "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.8283,130.5136",
+            "official_url": "https://munakata-taisha.or.jp/about_hetsu.html",
+            "tags": ["神社", "世界遺產", "重要文化財", "1578"],
+            "pikmin_postcard_hint": true,
+            "thumbnail": "img/hetsu-honden.jpg",
+            "gallery": [
+                { "file": "img/hetsu-honden.jpg", "caption": "本殿(1578 重要文化財)", "credit": "Wikimedia Commons CC BY-SA" },
+                { "file": "img/hetsu-haiden.jpg", "caption": "拝殿(1590 重要文化財)", "credit": "Wikimedia Commons CC BY-SA" },
+                { "file": "img/hetsu-shimmon.jpg", "caption": "神門(第 2 鳥居)", "credit": "Wikimedia Commons CC BY-SA" }
+            ],
+            "detailed_description": "辺津宮是宗像大社的本殿所在,位於本土宗像市田島,一般参拝的中心。祭祀『宗像三女神』中的市杵島姫命(市杵島=嚴島、與廣島宮島為姊妹關係)。\n\n**歷史**:《日本書紀》720 年記錄為日本最古神社之一,古代大和朝廷派遣朝鮮的『大陸海之道』守護神;隋唐時期使節、遣唐使的航海祈願中心。\n\n**建築**:\n- **本殿**(1578 年再建、國家重要文化財):宗像造樣式、五間社流造、正面 5 間\n- **拝殿**(1590 年再建、國家重要文化財)\n- **神門**(第 2 鳥居):楠木造大門\n- **高宮祭場**:御嶽山山頂旁的古代祭祀遺構,巨石陣露天祭場,傳為宗像三女神最初降臨地(徒步 15 分登山可達,是**世界遺產核心構成資產**)\n\n**參拜時段**:早上 9:00–10:00 遊客少、莊嚴氛圍;下午常有旅行團。境内免費参拝,御朱印 500 円。神宝館(必訪、8 萬點國寶)於境內東側,¥800。"
+        },
+        {
+            "slug": "shinpokan",
+            "name_zh": "神宝館",
+            "name_en": "Shinpokan Treasure House",
+            "coordinates": { "lat": 33.8286, "lng": 130.5142 },
+            "address": "辺津宮内",
+            "opening_hours": "9:00–16:30(最終入館 16:00);無休",
+            "admission_fee": "一般 800 円、大高生 500 円、小中生 400 円;65 歲+及 20+ 團體 -200 円",
+            "duration_minutes": 60,
+            "features": [
+                "**沖ノ島神宝 8 萬點國寶**(古代祭祀奉獻品、5-9 世紀朝鮮/中國唐朝來的青銅鏡、金製具、鐵劍)",
+                "**日本唯一 8 萬件全部國寶指定**設施",
+                "特別展定期開催、宗像三女神信仰歷史展示"
+            ],
+            "bus_access": "辺津宮境内徒步 3 分",
+            "parking": "共用辺津宮 P",
+            "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.8286,130.5142",
+            "official_url": "https://munakata-taisha.or.jp/shinpoukan.html",
+            "tags": ["博物館", "8 萬國寶", "沖ノ島神寶", "世界遺產"],
+            "pikmin_postcard_hint": true
+        },
+        {
+            "slug": "nakatsu-gu",
+            "name_zh": "中津宮",
+            "name_en": "Nakatsu-gu",
+            "coordinates": { "lat": 33.9033, "lng": 130.4300 },
+            "address": "福岡県宗像市大島",
+            "opening_hours": "境內自由参拝",
+            "admission_fee": "免費;渡輪 ¥590",
+            "duration_minutes": 60,
+            "features": [
+                "大島上的神社,祭祀湍津姫命",
+                "**本殿 & 拝殿(重要文化財)**",
+                "**天の川傳說七夕發源地**(織姬與彦星之社在大島兩處相對)、沖津宮遥拝所"
+            ],
+            "bus_access": "神湊港渡輪 25 分至大島港,徒步 8 分",
+            "parking": "神湊港付費 P",
+            "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.9033,130.4300",
+            "tags": ["大島", "重要文化財", "七夕", "沖津宮遥拝"],
+            "thumbnail": "img/nakatsu-haiden.jpg",
+            "gallery": [
+                { "file": "img/nakatsu-haiden.jpg", "caption": "中津宮 拝殿", "credit": "Wikimedia Commons CC BY-SA" }
+            ]
+        },
+        {
+            "slug": "okitsu-gu",
+            "name_zh": "沖津宮 & 沖ノ島(禁足)",
+            "name_en": "Okitsu-gu & Okinoshima",
+            "coordinates": { "lat": 34.2444, "lng": 130.1069 },
+            "address": "福岡県宗像市大島 沖ノ島",
+            "opening_hours": "**女性禁足、男性一般禁止**",
+            "admission_fee": "**5/27 現地大祭抽選限定**",
+            "duration_minutes": 0,
+            "features": [
+                "**世界遺產核心、女性禁足之島**",
+                "5-9 世紀古代祭祀遺跡(80,000 點國寶已移至神宝館)",
+                "每年 5/27 現地大祭抽選 200 名男性限定入島"
+            ],
+            "bus_access": "一般不可上島;大島有沖津宮遥拝所可遠眺",
+            "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.2444,130.1069",
+            "tags": ["世界遺產", "禁足", "抽選限定", "沖ノ島"]
+        }
+    ],
+
+    "transportation": {
+        "local_bus": {
+            "system_name": "西鉄バス + 高速バス",
+            "hub": "JR 東郷駅 / 天神バスセンター",
+            "fare_single_adult": 360,
+            "ic_card_supported": true,
+            "lines": [
+                {
+                    "name": "西鉄巴士 神湊波止場行",
+                    "route": "JR 東郷駅 → 宗像大社前(12 分)→ 神湊波止場",
+                    "frequency": "每 30 分–1 小時一班",
+                    "usage": "從 JR 到辺津宮"
+                },
+                {
+                    "name": "**むなかたライナー(高速巴士)**",
+                    "route": "天神/博多 → 宗像大社前 直達",
+                    "frequency": "1 日 4-6 班",
+                    "usage": "**推薦、CP 最高**、45 分 ¥600"
+                }
+            ],
+            "notes": "IC 卡(nimoca/Suica)通用"
+        },
+        "walk_estimates": [
+            { "from": "宗像大社前 バス停", "to": "辺津宮", "minutes": 5 },
+            { "from": "辺津宮", "to": "神宝館", "minutes": 3 },
+            { "from": "辺津宮", "to": "高宮祭場", "minutes": 15 },
+            { "from": "大島港", "to": "中津宮", "minutes": 8 },
+            { "from": "大島港", "to": "沖津宮遥拝所", "minutes": 60 }
+        ],
+        "taxi": {
+            "starting_fare": 690,
+            "typical_full_loop_fare": "1,500(JR 東郷 → 辺津宮)",
+            "notes": "JR 東郷駅前 & 神湊港有計程車"
+        }
+    },
+
+    "access_from_major_cities": [
+        {
+            "origin": "博多站/天神",
+            "options": [
+                {
+                    "mode": "**むなかたライナー(高速巴士)**",
+                    "route": "天神/博多 → 宗像大社前 直達",
+                    "duration": "45 分",
+                    "cost_total": 600,
+                    "notes": "**推薦、CP 最高、直達辺津宮**"
+                },
+                {
+                    "mode": "JR 快速 + 巴士",
+                    "route": "博多 → JR 東郷(40 分)→ 巴士(12 分)",
+                    "duration": "55 分",
+                    "cost_total": 1080,
+                    "cost_breakdown": "JR 720 + 巴士 360"
+                }
+            ]
+        },
+        {
+            "origin": "福岡機場",
+            "options": [
+                {
+                    "mode": "地鐵 + JR + 巴士",
+                    "route": "福岡機場 → 博多 → JR 東郷 → 巴士",
+                    "duration": "1 小時",
+                    "cost_total": 1320
+                }
+            ]
+        },
+        {
+            "origin": "自駕",
+            "options": [
+                {
+                    "mode": "九州自動車道",
+                    "route": "福岡市 → 若宮 IC → 辺津宮",
+                    "duration": "40 分",
+                    "cost": "過路費 + 免費停車 300 台",
+                    "notes": "自駕最方便,大島渡輪車輛需預約"
+                }
+            ]
+        }
+    ],
+
+    "viewing_tips": [
+        {
+            "title": "拍照重點時段",
+            "icon": "📷",
+            "rows": [
+                { "label": "辺津宮", "value": "早上 9:00–10:00 遊客少、莊嚴氛圍" },
+                { "label": "高宮祭場登山", "value": "上午光線最柔" },
+                { "label": "中津宮", "value": "上午 10:00–12:00 渡輪班次配合" },
+                { "type": "spots", "label": "推薦機位", "tags": ["辺津宮 本殿", "神門", "高宮祭場", "中津宮拝殿", "沖津宮遥拝所"] }
+            ]
+        },
+        {
+            "title": "季節祭典",
+            "icon": "🎊",
+            "rows": [
+                { "label": "**5/27 沖津宮現地大祭**", "value": "**男性抽選 200 名限定入島**;女性可於大島遥拝" },
+                { "label": "7 月 七夕祭", "value": "中津宮天の川傳說發源地" },
+                { "label": "**10/1–3 秋季大祭・みあれ祭**", "value": "**年度最大祭典**、10/1 三女神海上還御" },
+                { "label": "紅葉 11 月中–下", "value": "境內散步" }
+            ]
+        }
+    ],
+
+    "seasonal_calendar": [
+        { "month": 1, "themes": ["初詣"], "highlights": "" },
+        { "month": 2, "themes": ["節分祭"], "highlights": "" },
+        { "month": 3, "themes": ["桜初"], "highlights": "" },
+        { "month": 4, "themes": ["桜見頃"], "highlights": "境內櫻" },
+        { "month": 5, "themes": ["**沖津宮現地大祭 5/27**"], "highlights": "男性限定抽選、女性禁足" },
+        { "month": 6, "themes": ["紫陽花"], "highlights": "" },
+        { "month": 7, "themes": ["七夕祭"], "highlights": "中津宮天の川傳說" },
+        { "month": 8, "themes": ["お盆"], "highlights": "" },
+        { "month": 9, "themes": ["秋季大祭準備"], "highlights": "" },
+        { "month": 10, "themes": ["**秋季大祭 10/1–3、みあれ祭**"], "highlights": "年度最大祭典、三女神海上還御" },
+        { "month": 11, "themes": ["紅葉"], "highlights": "" },
+        { "month": 12, "themes": ["除夜"], "highlights": "" }
+    ],
+
+    "food": {
+        "specialties": [
+            { "name": "玄海海鮮", "description": "烏賊、鯛、鰤、河豚(冬季)" },
+            { "name": "宗像鶏", "description": "地產土雞" }
+        ],
+        "restaurants": [
+            { "id": "michi-no-eki", "name": "道の駅 むなかた", "type": "產物直銷", "signature": "定食 ¥1,200", "notes": "當地產物豐富" },
+            { "id": "daiho-shokudo", "name": "大寶食堂", "type": "定食", "signature": "鶏定食 ¥1,200", "address": "近辺津宮", "notes": "" },
+            { "id": "kohu-gyoko-shokudo", "name": "神湊漁港食堂", "type": "海鮮定食", "signature": "海鮮定食 ¥1,800", "address": "神湊港旁", "notes": "" }
+        ],
+        "convenience_note": "宗像大社前有小賣店;道の駅むなかた為當地產物豐富。"
+    },
+
+    "lodging": {
+        "areas": [
+            {
+                "area": "宗像市內",
+                "pros": ["清晨/傍晚無人辺津宮", "神事氛圍"],
+                "cons": ["選項少", "多數遊客當日往返"],
+                "recommendations": [
+                    { "name": "宗像 グランドホテル", "category": "hotel", "notes": "辺津宮附近、¥10,000+ 円" }
+                ]
+            },
+            {
+                "area": "福岡市內(日歸推薦)",
+                "pros": ["むなかたライナー 45 分直達", "選擇豐富"],
+                "cons": [],
+                "recommendations": [
+                    { "name": "見博多/天神景點頁", "category": "hotel", "notes": "推薦福岡為住宿據點" }
+                ]
+            }
+        ]
+    },
+
+    "sample_routes": [
+        {
+            "name": "A. 辺津宮半日(從福岡)",
+            "duration": "half day",
+            "style": "shrine",
+            "stops": [
+                { "time": "09:00", "activity": "博多発 むなかたライナー" },
+                { "time": "09:45", "activity": "宗像大社前抵達" },
+                { "time": "10:00", "activity": "辺津宮参拝", "note": "1 小時", "refs": { "sub_spots": ["hetsumiya"] } },
+                { "time": "11:00", "activity": "高宮祭場登山", "note": "45 分", "refs": { "sub_spots": ["hetsumiya"] } },
+                { "time": "11:45", "activity": "神宝館", "note": "1 小時", "refs": { "sub_spots": ["shinpokan"] } },
+                { "time": "12:45", "activity": "大寶食堂午餐", "refs": { "restaurants": ["daiho-shokudo"] } },
+                { "time": "14:00", "activity": "返程" }
+            ]
+        },
+        {
+            "name": "B. 中津宮加碼全日",
+            "duration": "1 day",
+            "style": "explore",
+            "stops": [
+                { "time": "09:00", "activity": "博多発" },
+                { "time": "09:45", "activity": "神湊港" },
+                { "time": "10:15", "activity": "渡輪至大島" },
+                { "time": "10:40", "activity": "大島港,徒步至中津宮" },
+                { "time": "11:00", "activity": "中津宮参拝", "note": "1 小時", "refs": { "sub_spots": ["nakatsu-gu"] } },
+                { "time": "12:00", "activity": "沖津宮遥拝所徒步", "note": "1 小時", "refs": { "sub_spots": ["okitsu-gu"] } },
+                { "time": "13:00", "activity": "大島港附近午餐" },
+                { "time": "14:00", "activity": "渡輪返神湊" },
+                { "time": "14:30", "activity": "辺津宮 + 神宝館", "refs": { "sub_spots": ["hetsumiya", "shinpokan"] } },
+                { "time": "16:30", "activity": "返程" }
+            ]
+        },
+        {
+            "name": "C. 秋季大祭 10/1–3 觀祭",
+            "duration": "1 day",
+            "style": "festival",
+            "stops": [
+                { "time": "07:00", "activity": "博多発早班" },
+                { "time": "08:00", "activity": "神湊港見送みあれ祭", "note": "10/1 特色" },
+                { "time": "10:00", "activity": "辺津宮 + 神事觀覽", "refs": { "sub_spots": ["hetsumiya"] } },
+                { "time": "13:00", "activity": "午餐 + 神宝館", "refs": { "restaurants": ["kohu-gyoko-shokudo"], "sub_spots": ["shinpokan"] } },
+                { "time": "17:00", "activity": "返程" }
+            ]
+        }
+    ],
+
+    "pikmin_postcards": {
+        "status": "unconfirmed-official",
+        "official_walk": false,
+        "notes": "宗像大社為福岡代表世界遺產,辺津宮、中津宮、沖津宮遥拝所為主要地標,玩家造訪時可能取得地標明信片。",
+        "recommended_spots_slugs": ["hetsumiya", "shinpokan", "nakatsu-gu"],
+        "images": []
+    },
+
+    "practical_notes": {
+        "peak_seasons": [
+            "**5/27 沖津宮現地大祭**(男性抽選、女性禁足)",
+            "**秋季大祭 10/1–3**(年度最大)",
+            "初詣 12/31–1/3",
+            "GW 4/29–5/6"
+        ],
+        "peak_hour_note": "秋季大祭 10/1 みあれ祭需 07:00 神湊港見送;辺津宮週末 10:00–15:00 人多。むなかたライナー 1 日 4-6 班,注意時刻表。大島渡輪 1 日 7 班。",
+        "payment": "辺津宮現金為主;神宝館可信用卡;渡輪 IC 卡通用。",
+        "wifi": "辺津宮境内 & 神宝館有 Wi-Fi;大島訊號較弱。",
+        "weather_clothing": "境內平地徒步舒適;高宮祭場登山 15 分需好走的鞋;大島海邊風大備防風。",
+        "misc": [
+            "**沖ノ島女性禁足**——即使 5/27 大祭亦僅男性抽選,女性可於大島遥拝",
+            "**神宝館必訪**——8 萬點國寶、日本唯一",
+            "**むなかたライナー ¥600 CP 最高**——直達辺津宮",
+            "大島渡輪 1 日 7 班、需查時刻表",
+            "廁所:辺津宮境内、神宝館、大島港皆有"
+        ]
+    },
+
+    "nearby_spots": ["hakata", "kokura", "uminonakamichi"],
+
+    "notes_for_planners": "宗像大社為 area 級景點,含 4 個 sub_spots。核心動線為『辺津宮 + 神宝館』半天(3-4 小時)。若加中津宮(大島)則需渡輪、全日行程。**神宝館 8 萬點國寶為日本唯一,必訪**。**むなかたライナー ¥600 直達 45 分**是 CP 最高交通方式。與福岡市內任何景點皆可搭配一日,或作單日世界遺產深度巡禮。"
+}

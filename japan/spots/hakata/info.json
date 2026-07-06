@@ -1,0 +1,592 @@
+{
+    "meta": {
+        "compiled_date": "2026-07",
+        "currency": "JPY",
+        "language_note": "所有金額為日圓(JPY),除非另註。時間為 24 小時制。",
+        "research_source": "_research.md",
+        "sources": [
+            { "name": "櫛田神社/博多祇園山笠", "url": "https://www.hakatayamakasa.com/" },
+            { "name": "聖福寺 公式", "url": "http://shofukuji.or.jp/wp/" },
+            { "name": "住吉神社 公式(日本第一)", "url": "https://www.nihondaiichisumiyoshigu.jp/" },
+            { "name": "Canal City 博多", "url": "https://canalcity.co.jp/" },
+            { "name": "博多町家 ふるさと館", "url": "https://hakatamachiya.com/" },
+            { "name": "JR 博多城", "url": "https://www.jrhakatacity.com/" },
+            { "name": "福岡市觀光公式 よかなび", "url": "https://yokanavi.com/" },
+            { "name": "クロスロードふくおか", "url": "https://www.crossroadfukuoka.jp/" },
+            { "name": "Wikipedia Kushida Shrine", "url": "https://en.wikipedia.org/wiki/Kushida_Shrine" },
+            { "name": "Wikipedia Sumiyoshi Shrine (Fukuoka)", "url": "https://en.wikipedia.org/wiki/Sumiyoshi_Shrine_(Fukuoka)" }
+        ],
+        "verification_pending": [
+            "2026 年 5/3–4 博多どんたく確切日程與遊行路線。",
+            "2026 年 7/1–15 博多祇園山笠追い山具體時刻(04:59 基本固定)。",
+            "博多町家 ふるさと館 2026 年是否有特別展示。",
+            "Canal City 2026 年新店家開幕與 Aqua Panorama 節目。",
+            "Pikmin Bloom 博多地區明信片實際圖像。",
+            "都心 100 円巴士 2026 年路線變更。",
+            "七隈線延伸後票價與班次微調。"
+        ]
+    },
+
+    "slug": "hakata",
+    "name_zh": "博多",
+    "name_en": "Hakata",
+    "name_ja": "博多(はかた)",
+    "country": "japan",
+    "region": "福岡",
+    "level": "area",
+    "type": ["shrine", "temple", "shopping", "landmark", "food", "photo-spot"],
+    "coordinates": { "lat": 33.5904, "lng": 130.4123 },
+    "address": "福岡県福岡市博多區",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.5904,130.4123",
+    "official_url": "https://yokanavi.com/",
+    "tags": ["博多站", "櫛田神社", "山笠", "Canal City", "福岡大仏", "門前町", "老商店街", "拉麵"],
+    "best_seasons": ["spring", "summer", "autumn", "winter"],
+    "recommended_duration_hours": 8,
+
+    "description_short": "福岡市歷史文化與交通樞紐,坐擁 JR 博多站、博多總鎮守櫛田神社、日本最大木造座佛福岡大仏、日本最古禪寺聖福寺、日本第一住吉神社、與大型複合商城 Canal City。",
+    "description_long": "「博多」是福岡市東半部的舊城區,西元 7 世紀就以貿易港聞名,是日本最早接觸大陸文化的門戶。江戶時代福岡城建成後,城下町福岡(西)與商業町博多(東)以那珂川分隔,1889 年合併為福岡市。本區以 JR 博多站為核心,徒步圈內涵蓋 8 大景點:博多站複合設施、櫛田神社(博多祇園山笠祭發源、UNESCO 無形文化遺產)、東長寺(16.1 m 日本最大木造座佛)、聖福寺(1195 年榮西創建、日本最早禪寺)、住吉神社(1800+ 年、日本第一住吉)、Canal City 博多(1996 年開業複合商城)、博多町家 ふるさと館(明治町家博物館)、川端商店街(400 年老商店街)。整區可徒步 3–4 小時串連,是福岡趟次的核心動線。",
+
+    "photos": [
+        { "file": "img/kushida-haiden.jpg", "caption": "櫛田神社 拝殿(博多總鎮守)", "credit": "Wikimedia Commons CC BY-SA" },
+        { "file": "img/canal-fountains.jpg", "caption": "Canal City 博多 水舞秀", "credit": "Wikimedia Commons CC BY-SA" },
+        { "file": "img/tochoji.jpg", "caption": "東長寺 本堂 & 五重塔", "credit": "Wikimedia Commons CC BY-SA" },
+        { "file": "img/sumiyoshi-honden.jpg", "caption": "住吉神社 本殿(1623 年、重要文化財)", "credit": "Wikimedia Commons CC BY-SA" },
+        { "file": "img/hakata-station.jpg", "caption": "JR 博多站(JR 博多城)", "credit": "Wikimedia Commons CC BY-SA" }
+    ],
+
+    "overview": {
+        "geography": "福岡市博多區,平地,那珂川與博多川夾出的中洲區以東。徒步範圍 1–2 km 可串連 8 大景點。",
+        "hub": "JR 博多站——九州最大新幹線 & JR 樞紐、地下鐵空港線+七隈線交會點。地鐵『祇園』『中洲川端』『櫛田神社前』站可分別接近寺社群、Canal City、川端商店街。",
+        "sub_areas": [
+            { "name": "博多站周邊", "description": "JR 博多城、住吉神社、博多デイトス地下街" },
+            { "name": "御供所地區(祇園站)", "description": "東長寺、聖福寺、承天寺;寺町靜謐" },
+            { "name": "上川端町(中洲川端站)", "description": "櫛田神社、博多町家、川端商店街、Canal City" }
+        ]
+    },
+
+    "alerts": [
+        {
+            "level": "info",
+            "title": "博多祇園山笠 2026/7/1–7/15",
+            "date_range": { "start": "2026-07-01", "end": "2026-07-15" },
+            "description": "UNESCO 無形文化遺產。7/15 04:59『追い山笠』為最高潮,7 台山笠 30 分內從櫛田神社出發繞行舊博多市街。當天需 03:30 前佔位。祭典期間住宿極貴且早滿,建議 3 個月前訂。",
+            "affects_sub_spots": ["kushida-jinja"]
+        },
+        {
+            "level": "info",
+            "title": "博多どんたく港祭 2026/5/3–5/4",
+            "date_range": { "start": "2026-05-03", "end": "2026-05-04" },
+            "description": "福岡市最大遊行,約 200 萬人來訪。博多站–天神–大濠公園間主要道路封街,交通會受影響。若不是為觀祭前來,建議避開此週末。"
+        }
+    ],
+
+    "sub_spots": [
+        {
+            "slug": "hakata-station",
+            "name_zh": "JR 博多站(JR 博多城)",
+            "name_en": "Hakata Station",
+            "coordinates": { "lat": 33.5900, "lng": 130.4207 },
+            "address": "福岡県福岡市博多區博多駅中央街 1-1",
+            "opening_hours": "各店家不同;購物 10:00–20:00、餐廳 11:00–22:00",
+            "admission_fee": "免費入場",
+            "duration_minutes": 60,
+            "features": [
+                "2011 年落成的『JR 博多城』10 層複合設施,阪急百貨 + 東急 HANDS + 無印 + UNIQLO + 書店 + 餐廳街『くうてん』(10F)",
+                "9F 屋頂庭園『Tsubame の杜広場』——免費觀景台 + 迷你鐵道博物館 + 鐵道神社(免費参拝)",
+                "太宰府ライナー『旅人』、宗像/柳川方向巴士皆從博多バスターミナル(直結)發車"
+            ],
+            "bus_access": "JR 新幹線/在來線總站、地下鐵空港線/七隈線『博多』站直結",
+            "parking": "地下停車場 & 周邊付費;300 円/30 分",
+            "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.5900,130.4207",
+            "official_url": "https://www.jrhakatacity.com/",
+            "tags": ["JR", "新幹線", "購物", "觀景台", "屋頂神社"],
+            "pikmin_postcard_hint": true,
+            "thumbnail": "img/hakata-station.jpg",
+            "gallery": [
+                { "file": "img/hakata-station.jpg", "caption": "JR 博多城 外觀(從博多口廣場)", "credit": "Wikimedia Commons CC BY-SA" }
+            ],
+            "detailed_description": "JR 博多站是九州最大鐵路樞紐,新幹線『のぞみ』『みずほ』直達東京 4h55m/大阪 2h30m。地下鐵空港線 5 分直達福岡機場、260 円,是日本『機場到市中心最快』的路線之一。\n\n2011 年『JR 博多城』落成後,不只是車站,更是購物餐飲樞紐——地上 10 層+地下 4 層,含阪急百貨、東急 HANDS、無印良品、UNIQLO、Tsutaya 書店、餐廳街くうてん。\n\n9F **『Tsubame の杜広場』屋頂庭園** 是隱藏景點:免費觀景台可俯瞰福岡市街、有迷你鐵道博物館(¥100 玩鐵路模型)、屋頂上的『鐵道神社』(免費参拝,守護鐵道安全的神明)。\n\n地下街『博多デイトス』集中平價餐飲(拉麵、明太子飯、名產伴手禮),為離站前的必逛區。"
+        },
+        {
+            "slug": "kushida-jinja",
+            "name_zh": "櫛田神社",
+            "name_en": "Kushida Shrine",
+            "coordinates": { "lat": 33.5928, "lng": 130.4108 },
+            "address": "福岡県福岡市博多區上川端町 1-41",
+            "opening_hours": "境內 4:00–22:00;社務所/授與所 9:00–17:00",
+            "admission_fee": "境内免費;博多歷史館 300 円",
+            "duration_minutes": 45,
+            "features": [
+                "757 年創建,博多總鎮守,通稱『お櫛田さん』;祭神大幡主命、天照大御神、素盞嗚尊",
+                "境内常年展示 13 m 高**飾山笠**(6 月除外),博多祇園山笠(UNESCO 無形文化遺產)發源地",
+                "樓門天井『干支惠方盤』(依當年干支旋轉的方位盤)、夫婦銀杏、御朱印(400 円)、山笠圖案御朱印帳"
+            ],
+            "bus_access": "地鐵七隈線『櫛田神社前站』1 分、空港線『祇園站』5 分",
+            "parking": "境内 24 台、有料",
+            "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.5928,130.4108",
+            "official_url": "https://www.hakatayamakasa.com/",
+            "tags": ["神社", "山笠", "UNESCO", "博多總鎮守"],
+            "pikmin_postcard_hint": true,
+            "thumbnail": "img/kushida-haiden.jpg",
+            "gallery": [
+                { "file": "img/kushida-haiden.jpg", "caption": "拝殿", "credit": "Wikimedia Commons CC BY-SA" }
+            ],
+            "detailed_description": "櫛田神社是博多的心臟。天平寶字元年(757 年)創建,1587 年豐臣秀吉重建現在的社殿。祭神大幡主命為博多的地主神,天照大御神與素盞嗚尊分別為天皇族的祖神與海神。\n\n**博多祇園山笠**(7/1–15)為 UNESCO 無形文化遺產,起源於 1241 年鎌倉時代承天寺住持圓爾為驅疫,騎在信眾抬的施餓鬼棚上灑聖水消災。現代發展成 7 台各 13 m 高的『舁き山笠』與『飾山笠』——舁き山笠 5–8 月由『流(ながれ)』單位輪流製作、7/15 04:59 從櫛田神社出發、7 台 30 分內繞行舊博多市街(『追い山』),為全國電視轉播的祭典高潮。\n\n**日常見所**:境内常年展示 13 m 高**飾山笠**(6 月除外)是最大亮點,樓門天井有『干支惠方盤』(依當年干支旋轉的方位盤,回家方向的參考)、夫婦銀杏(秋日金葉)、力石(相撲力士捐贈的重石)。御朱印 400 円,山笠圖案御朱印帳為粉絲收藏品。境內免費,博多歷史館 300 円(展示山笠相關史料)。"
+        },
+        {
+            "slug": "tochoji",
+            "name_zh": "東長寺(福岡大仏)",
+            "name_en": "Tōchō-ji",
+            "coordinates": { "lat": 33.5940, "lng": 130.4145 },
+            "address": "福岡県福岡市博多區御供所町 2-4",
+            "opening_hours": "9:00–16:45,無休",
+            "admission_fee": "境内免費;福岡大仏拝観 100 円",
+            "duration_minutes": 30,
+            "features": [
+                "大同元年(806 年)空海(弘法大師)入唐歸國後親建,真言宗九州本山",
+                "**福岡大仏**:16.1 m 高、30 t 木造座像(釋迦如來),1988–1992 年雕成,**日本最大木造座佛**",
+                "**地獄極楽めぐり**:大佛殿內側繞行體驗,深黑通路內摸到『佛之輪』象徵極楽往生;五重塔 2011 年落成、23 m 木造"
+            ],
+            "bus_access": "地鐵空港線『祇園站』1 分",
+            "parking": "無專用停車場",
+            "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.5940,130.4145",
+            "tags": ["真言宗", "空海", "大仏", "五重塔", "禁攝影"],
+            "pikmin_postcard_hint": true,
+            "thumbnail": "img/tochoji.jpg",
+            "gallery": [
+                { "file": "img/tochoji.jpg", "caption": "本堂 & 多寶塔", "credit": "Wikimedia Commons CC BY-SA" }
+            ],
+            "detailed_description": "大同元年(806 年),空海(弘法大師)從中國唐朝學習真言密教後歸國,於博多灣岸建東長寺,為日本最古的真言宗寺院之一。原本臨海,江戶時代黒田家福岡藩重建於現址。\n\n**福岡大仏**是本寺最大亮點——1988 年開工、1992 年完成,4 年時間由檜木雕成 16.1 m 高、30 t 的釋迦如來座像,是**日本最大的木造座佛**(奈良大佛是銅造)。大佛殿旁的『地獄極楽めぐり』是體驗設計:繞行大佛底座進入一段完全黑暗的通道,伸手摸索前進,傳說中若摸到『佛之輪』即可往生極楽淨土。\n\n2011 年落成的五重塔為 23 m 高、木造建築,是博多市中心少見的傳統五重塔景觀。境內另有黒田家福岡藩主的墓所(福岡藩二代藩主黒田忠之等)。\n\n**注意**:福岡大仏禁止攝影,拝観 100 円,可帶手電筒觀察大仏細部與地獄極楽通道。"
+        },
+        {
+            "slug": "shofukuji",
+            "name_zh": "聖福寺",
+            "name_en": "Shōfuku-ji",
+            "coordinates": { "lat": 33.5960, "lng": 130.4128 },
+            "address": "福岡県福岡市博多區御供所町 6-1",
+            "opening_hours": "境内自由参拝(24 小時);建物内部不對外開放(特別公開日除外)",
+            "admission_fee": "免費",
+            "duration_minutes": 30,
+            "features": [
+                "建久 6 年(1195 年),榮西禪師開山、源賴朝支援,**日本最早正式禪寺**",
+                "後鳥羽天皇御賜『扶桑最初禪窟』勅額",
+                "榮西入宋歸國時帶回茶種於此栽植,為**日本茶起源地之一**"
+            ],
+            "bus_access": "地鐵空港線『祇園站』3 分,東長寺北 100 m",
+            "parking": "無專用停車場",
+            "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.5960,130.4128",
+            "official_url": "http://shofukuji.or.jp/wp/",
+            "tags": ["禪寺", "榮西", "日本最古", "茶祖"],
+            "thumbnail": "img/shofukuji-romon.jpg",
+            "gallery": [
+                { "file": "img/shofukuji-romon.jpg", "caption": "山門(國家指定名勝)", "credit": "Wikimedia Commons CC BY-SA" },
+                { "file": "img/shofukuji-butsuden.jpg", "caption": "大雄寶殿(佛殿)", "credit": "Wikimedia Commons CC BY-SA" }
+            ],
+            "detailed_description": "聖福寺是**日本最早的正式禪寺**。建久 6 年(1195 年)由榮西禪師(1141–1215)開山,鎌倉幕府初代將軍源賴朝支援。1204 年後鳥羽天皇御賜勅額『扶桑最初禪窟』(『扶桑』為日本古稱、『禪窟』意為修禪之地),確立其地位。\n\n**榮西與茶**:榮西於 1187–1191 年入宋修學,歸國時攜回茶種、於聖福寺內栽培,並著《喫茶養生記》推廣飲茶,被尊為日本茶祖。因此聖福寺又稱『茶祖之寺』。\n\n**現況**:境內廣達 3 萬坪,山門、佛殿、方丈、鐘樓均為國家指定名勝。**但建物內部不對外開放**,平時只能在境內散步觀賞建築外觀。特別公開日(不定期)才會開放內部參觀。\n\n**建議造訪時間**:早上 8–10 點,遊客稀少、寺院清晨氣氛最佳。與東長寺可順路(徒步 3 分),適合安排在博多古町散步的一部分。"
+        },
+        {
+            "slug": "sumiyoshi-jinja",
+            "name_zh": "住吉神社(博多)",
+            "name_en": "Sumiyoshi Shrine (Hakata)",
+            "coordinates": { "lat": 33.5808, "lng": 130.4123 },
+            "address": "福岡県福岡市博多區住吉 3-1-51",
+            "opening_hours": "境内自由参拝;社務所 9:00–17:00",
+            "admission_fee": "免費",
+            "duration_minutes": 30,
+            "features": [
+                "1800+ 年歷史,**全國 2,000+ 座住吉神社的始祖**、『日本第一住吉宮』",
+                "**本殿**:1623 年黒田長政重建,住吉造建築,**國家重要文化財**",
+                "與大阪住吉大社、下關住吉神社並稱『三大住吉』;有相撲場、能舞台;御朱印 9 種,御朱印帳 2,000 円"
+            ],
+            "bus_access": "JR/地下鉄博多站徒步 10 分(南向)",
+            "parking": "境内 60 台、免費",
+            "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.5808,130.4123",
+            "official_url": "https://www.nihondaiichisumiyoshigu.jp/",
+            "tags": ["神社", "日本最古住吉", "重要文化財", "1800 年"],
+            "pikmin_postcard_hint": true,
+            "thumbnail": "img/sumiyoshi-honden.jpg",
+            "gallery": [
+                { "file": "img/sumiyoshi-honden.jpg", "caption": "本殿(1623 年重建、住吉造、重要文化財)", "credit": "Wikimedia Commons CC BY-SA" },
+                { "file": "img/sumiyoshi-torii.jpg", "caption": "石造大鳥居", "credit": "Wikimedia Commons CC BY-SA" }
+            ],
+            "detailed_description": "住吉神社(博多)是**全國 2,000+ 座住吉神社的始祖**,1800+ 年歷史,又稱『日本第一住吉宮』。與大阪住吉大社、下關住吉神社並稱『三大住吉』。\n\n**祭神**:住吉三神(底筒男命、中筒男命、表筒男命)——伊邪那岐命的禊祓神話中誕生,主司航海、和歌、農耕、產業。古代博多灣為海上要衝,住吉神社為海人族保護神。\n\n**本殿**是最大看點:元和 9 年(1623 年)福岡藩初代藩主黒田長政重建,白銀 2000 兩與大量木材奉納,為**國家重要文化財**。建築樣式為『住吉造』——直脊屋頂、無千鳥破風、正面 4 柱、樑柱均為赤色朱漆,與神社常見的『流造』顯著不同。\n\n**其他見所**:境內有相撲場(每年 3 月開催奉納大相撲)、能舞台(月次能公演)、摂社 2 社+末社 6 社。御朱印共 9 種可求,御朱印帳 2 款(藍/朱) 2,000 円/本。\n\n**位置優勢**:離 JR 博多站徒步 10 分,是搭電車前的最後一站順遊點。"
+        },
+        {
+            "slug": "canal-city",
+            "name_zh": "Canal City 博多",
+            "name_en": "Canal City Hakata",
+            "coordinates": { "lat": 33.5900, "lng": 130.4113 },
+            "address": "福岡県福岡市博多區住吉 1-2",
+            "opening_hours": "購物 10:00–21:00;餐廳 11:00–23:00;無休",
+            "admission_fee": "免費入場",
+            "duration_minutes": 120,
+            "features": [
+                "1996 年開業,4.35 ha,180 m 運河為軸的複合都市綜合體,美國建築師 Jon Jerde 設計",
+                "**運河ファウンテンショー**(水舞秀)每 30 分一次,10:00–22:00;3F 太陽廣場 3D 光雕投影『Aqua Panorama』(傍晚起)",
+                "200+ 店鋪、電影院、劇場、Grand Hyatt Hotel;5F **Ramen Stadium** 集合全國名店 8 家"
+            ],
+            "bus_access": "博多站徒步 10 分;地鐵七隈線『櫛田神社前站』3 分;空港線『祇園站』5 分",
+            "parking": "館內停車場 1,300 台;30 分 250 円",
+            "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.5900,130.4113",
+            "official_url": "https://canalcity.co.jp/",
+            "tags": ["購物", "運河", "水舞秀", "拉麵激戰區", "Jon Jerde"],
+            "pikmin_postcard_hint": true,
+            "thumbnail": "img/canal-fountains.jpg",
+            "gallery": [
+                { "file": "img/canal-fountains.jpg", "caption": "運河ファウンテンショー(水舞秀)", "credit": "Wikimedia Commons CC BY-SA" },
+                { "file": "img/canal-panorama.jpg", "caption": "中央運河 & 建築群", "credit": "Wikimedia Commons CC BY-SA" },
+                { "file": "img/canal-night.jpg", "caption": "夜景燈飾", "credit": "Wikimedia Commons CC BY-SA" }
+            ],
+            "detailed_description": "Canal City 博多是 1996 年開業的複合都市綜合體,由美國建築師 Jon Jerde(Universal CityWalk、六本木 Hills 設計者之一)設計。43,500 m² 用地上以 180 m 長的**中央運河**為軸,兩側為色彩鮮豔的曲面建築,共 6 座建物、200+ 店鋪、電影院、劇場、遊戲場、以及 Grand Hyatt Fukuoka 與 Washington Hotel 兩家酒店。\n\n**水舞秀『運河ファウンテンショー』**是最受歡迎的免費表演:每 30 分一次,10:00–22:00,配合音樂噴射到 15 m 高,傍晚後有燈光效果。3F 太陽廣場的『Aqua Panorama』3D 光雕投影(傍晚起)結合水舞、燈光、投影,是免費看的秀。\n\n**餐飲亮點**:5F『Ramen Stadium』集合全國拉麵名店 8 家——札幌『空』(味噌)、東京『TAISHOKEN』、京都『天下一品』、博多『一風堂』『初代秀ちゃん』等,想一次比較全國拉麵可以來此。\n\n**購物**:UNIQLO(旗艦)、無印良品、H&M、Loft、ABC-Mart、Sanrio Gallery、Pokémon Center Fukuoka 等。地下街有 100 円商店 Daiso 與便利店。\n\n**建議造訪時間**:午餐時段(11:30)或傍晚(17:00)後,水舞秀 + 燈飾 + 用餐可一次搞定。週末人潮多。"
+        },
+        {
+            "slug": "hakata-machiya",
+            "name_zh": "「博多町家」ふるさと館",
+            "name_en": "Hakata Machiya Folk Museum",
+            "coordinates": { "lat": 33.5928, "lng": 130.4123 },
+            "address": "福岡県福岡市博多區冷泉町 6-10",
+            "opening_hours": "7–9 月 9:30–17:30(入館 –17:00);其他 10:00–18:00(入館 –17:30);第 4 週一休(祝日則翌日)、12/29–31 休",
+            "admission_fee": "展示棟 大人 200 円、小中生免費;町家棟+伴手禮棟免費",
+            "duration_minutes": 45,
+            "features": [
+                "3 棟建築:展示棟、町家棟(舊三浦家住宅,國家登錄有形文化財)、伴手禮棟",
+                "展示博多祇園山笠影片、博多弁講座、博多人形展、老照片;傳統工藝實演(週末)",
+                "位在櫛田神社正對面,可與神社連訪"
+            ],
+            "bus_access": "地鐵七隈線『櫛田神社前站』1 分",
+            "parking": "無專用,可停附近付費 P",
+            "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.5928,130.4123",
+            "official_url": "https://hakatamachiya.com/",
+            "tags": ["博物館", "町家", "山笠影片", "博多織", "登錄文化財"]
+        },
+        {
+            "slug": "kawabata-arcade",
+            "name_zh": "川端商店街",
+            "name_en": "Kawabata Shopping Arcade",
+            "coordinates": { "lat": 33.5931, "lng": 130.4093 },
+            "address": "福岡県福岡市博多區上川端町–下川端町",
+            "opening_hours": "店家多為 10:00–20:00(各店不同)",
+            "admission_fee": "免費散步",
+            "duration_minutes": 40,
+            "features": [
+                "博多最古老商店街,約 130+ 家老店,超過 400 年歷史,400 m 長頂棚拱廊",
+                "**川端ぜんざい広場**(週五六日):期間限定甜品店 + 12 m 高飾山笠常設展示",
+                "老舖名品:博多織物、博多人形、松風、鶴乃子、二〇加煎餅(にわかせんぺい)"
+            ],
+            "bus_access": "地鐵空港線『中洲川端站』直通",
+            "parking": "無專用,商店街附近有付費 P",
+            "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.5931,130.4093",
+            "tags": ["商店街", "400 年", "博多織", "老舖甜品", "飾山笠"],
+            "thumbnail": "img/kawabata-arcade.jpg",
+            "gallery": [
+                { "file": "img/kawabata-arcade.jpg", "caption": "川端商店街 拱廊", "credit": "Wikimedia Commons CC BY-SA" }
+            ],
+            "detailed_description": "川端商店街是博多最古老的商店街,超過 400 年歷史,400 m 長頂棚拱廊,連接中洲川端站與櫛田神社。分為『上川端』(北,靠櫛田神社,老舖多)與『下川端』(南,靠中洲川端站,較新)。\n\n**川端ぜんざい広場**(週五六日開放)是必訪:12 m 高的常設飾山笠展示(復刻櫛田神社山笠,一年 365 天可看,無 6 月停展問題),廣場中央還有期間限定的博多老舖『松屋』甜品(ぜんざい,¥600),用博多產赤紫蘇與紅豆熬煮,冬季吃暖身。\n\n**購物**:130+ 家店舖含博多織物(和服、腰帶)、博多人形(素燒陶偶)、老舖和菓子(松風=糕餅、鶴乃子=白豆餡蛋糕)、二〇加煎餅(にわかせんぺい,博多能面造型煎餅)、居酒屋、藥妝、便利店。\n\n**建議造訪時間**:11:00–14:00(午餐前後、人多但活絡)、19:00 後(比較安靜、部分店家提早關)。"
+        }
+    ],
+
+    "transportation": {
+        "local_bus": {
+            "system_name": "福岡都心 100 円巴士 + 西鉄巴士",
+            "hub": "博多バスターミナル",
+            "fare_single_adult": 100,
+            "ic_card_supported": true,
+            "lines": [
+                {
+                    "name": "都心 100 円巴士",
+                    "route": "天神 – 博多站 – Canal City 迴圈",
+                    "frequency": "平日 15 分、假日 10 分一班",
+                    "usage": "市中心跳站最經濟"
+                },
+                {
+                    "name": "西鉄巴士 一般路線",
+                    "route": "博多站放射狀,通往福岡市內各處",
+                    "frequency": "5–20 分一班",
+                    "usage": "起跳 210 円,可用 nimoca/Suica"
+                }
+            ],
+            "notes": "支援 nimoca/Suica/PASMO/ICOCA IC 卡。都心 100 円巴士上下車皆從前門,現金/IC 都可"
+        },
+        "walk_estimates": [
+            { "from": "JR 博多站", "to": "住吉神社", "minutes": 10 },
+            { "from": "JR 博多站", "to": "Canal City", "minutes": 10 },
+            { "from": "JR 博多站", "to": "櫛田神社", "minutes": 15 },
+            { "from": "櫛田神社", "to": "東長寺", "minutes": 5 },
+            { "from": "櫛田神社", "to": "聖福寺", "minutes": 8 },
+            { "from": "櫛田神社", "to": "川端商店街", "minutes": 2 },
+            { "from": "東長寺", "to": "聖福寺", "minutes": 3 },
+            { "from": "中洲川端站", "to": "櫛田神社前站", "minutes": 5 }
+        ],
+        "taxi": {
+            "starting_fare": 690,
+            "typical_full_loop_fare": "1,000–1,800(市內短程)",
+            "notes": "博多站前計程車站 24 小時運行;深夜加成 22:00 後 20% up"
+        }
+    },
+
+    "access_from_major_cities": [
+        {
+            "origin": "東京",
+            "options": [
+                {
+                    "mode": "新幹線 のぞみ",
+                    "route": "東京 → 博多",
+                    "duration": "4h 55m",
+                    "cost_total": 22220,
+                    "cost_breakdown": "乘車券 13,910 + 指定席特急券 8,310",
+                    "frequency": "每 15–30 分一班",
+                    "notes": "JR PASS 全國版可用(需訂位)。自由席 21,600 円"
+                },
+                {
+                    "mode": "飛機",
+                    "route": "羽田/成田 → 福岡機場",
+                    "duration": "1h 40m + 地鐵 5 分",
+                    "cost": "¥12,000–35,000(依季節/航空)",
+                    "notes": "福岡機場地鐵 260 円 5 分直達博多,是日本『機場到市中心最快』的路線之一"
+                },
+                {
+                    "mode": "夜行巴士",
+                    "duration": "11h–14h",
+                    "cost": "10,000–15,000 円",
+                    "notes": "適合預算控、行李少;睡不好隔天觀光效率差"
+                }
+            ]
+        },
+        {
+            "origin": "大阪",
+            "options": [
+                {
+                    "mode": "新幹線 のぞみ / みずほ",
+                    "route": "新大阪 → 博多",
+                    "duration": "2h 30m",
+                    "cost_total": 15830,
+                    "frequency": "每 15 分一班",
+                    "notes": "『みずほ』最快 2h30m;『のぞみ』2h35m"
+                },
+                {
+                    "mode": "飛機",
+                    "route": "伊丹/關西 → 福岡",
+                    "duration": "1h 10m",
+                    "cost": "¥8,000–20,000",
+                    "notes": "含機場移動總計約 3 小時,新幹線更省時"
+                }
+            ]
+        },
+        {
+            "origin": "福岡機場",
+            "options": [
+                {
+                    "mode": "地下鐵空港線",
+                    "route": "福岡機場 → 博多 → 天神",
+                    "duration": "5 分(至博多)/ 11 分(至天神)",
+                    "cost_total": 260,
+                    "frequency": "5–10 分一班",
+                    "notes": "全日本『機場到市中心最快』的路線之一"
+                },
+                {
+                    "mode": "計程車",
+                    "route": "福岡機場 → 博多站",
+                    "duration": "8–10 分",
+                    "cost": "約 1,500 円",
+                    "notes": "行李多、多人分攤時划算"
+                }
+            ]
+        }
+    ],
+
+    "viewing_tips": [
+        {
+            "title": "拍照重點時段與位置",
+            "icon": "📷",
+            "rows": [
+                { "label": "櫛田神社最佳時段", "value": "早上 9:00–10:00 遊客少、樓門+境內拍攝易" },
+                { "label": "Canal City 水舞秀", "value": "傍晚 18:00 後燈光+ Aqua Panorama 效果最佳" },
+                { "label": "住吉神社", "value": "清晨 6:00–8:00,神職晨清掃,能感受古社氛圍" },
+                { "type": "spots", "label": "推薦機位", "tags": ["櫛田神社 樓門", "櫛田神社 飾山笠館", "東長寺 五重塔", "住吉神社 本殿", "Canal City 中央運河", "川端商店街 拱廊"] }
+            ]
+        },
+        {
+            "title": "祭典時段(重要)",
+            "icon": "🎊",
+            "rows": [
+                { "type": "list", "label": "博多祇園山笠 7/1–15", "items": [
+                    "7/12 追い山ならし(預演)",
+                    "7/13 集団山見せ",
+                    "7/15 04:59 追い山(最高潮)——現場需 03:30 前佔位"
+                ]},
+                { "label": "博多どんたく 5/3–4", "value": "遊行路線含博多站–天神–大濠公園,當日交通受阻" },
+                { "label": "櫛田神社秋大祭", "value": "10 月中" }
+            ]
+        },
+        {
+            "title": "季節人潮指數",
+            "icon": "👥",
+            "rows": [
+                { "type": "bar-chart", "label": "7/15 追い山當日", "percent": 100 },
+                { "type": "bar-chart", "label": "5/3–4 どんたく", "percent": 95 },
+                { "type": "bar-chart", "label": "12/31–1/3 初詣", "percent": 85 },
+                { "type": "bar-chart", "label": "GW 4/29–5/6", "percent": 75 },
+                { "type": "bar-chart", "label": "假日平均", "percent": 55 },
+                { "type": "bar-chart", "label": "平日平均", "percent": 30 }
+            ],
+            "footnote": "祭典期間住宿極貴且早滿,建議 3 個月前訂"
+        }
+    ],
+
+    "seasonal_calendar": [
+        { "month": 1, "themes": ["初詣", "正月飾山笠"], "highlights": "櫛田神社元旦人潮" },
+        { "month": 2, "themes": ["節分祭"], "highlights": "櫛田神社『お多福面』樓門" },
+        { "month": 3, "themes": ["櫻花初"], "highlights": "住吉神社境內櫻" },
+        { "month": 4, "themes": ["櫻花見頃"], "highlights": "住吉神社、博多站前廣場櫻" },
+        { "month": 5, "themes": ["博多どんたく港祭 5/3–4"], "highlights": "200 萬人來訪、市內大遊行" },
+        { "month": 6, "themes": ["山笠準備、紫陽花"], "highlights": "Canal City 紫陽花展示;櫛田神社無飾山笠" },
+        { "month": 7, "themes": ["博多祇園山笠 7/1–15"], "highlights": "UNESCO 無形遺產、7/15 04:59 追い山" },
+        { "month": 8, "themes": ["お盆"], "highlights": "遊客較少" },
+        { "month": 9, "themes": ["中秋、放生會"], "highlights": "筥崎宮附近的放生會(9 月中)" },
+        { "month": 10, "themes": ["秋大祭"], "highlights": "櫛田神社秋大祭" },
+        { "month": 11, "themes": ["楓葉"], "highlights": "東長寺境內銀杏、住吉神社楓" },
+        { "month": 12, "themes": ["耶誕燈飾"], "highlights": "Canal City 冬燈、櫛田神社除夕人潮" }
+    ],
+
+    "food": {
+        "specialties": [
+            { "name": "豚骨拉麵(博多ラーメン)", "description": "細直麵、乳白湯、替玉(續麵)、紅生姜、辛子高菜。發源地。" },
+            { "name": "もつ鍋(Motsunabe)", "description": "牛內臟鍋、味噌/醬油湯底、大量韭菜大蒜。冬天暖身。" },
+            { "name": "水炊き(みずたき)", "description": "雞白湯鍋、以雞骨長時熬煮,清淡卻濃厚。" },
+            { "name": "明太子(からしめんたいこ)", "description": "辛子明太子、飯友聖品、生食或烤;博多伴手禮 No.1。" },
+            { "name": "一口餃子", "description": "小顆薄皮、可一口一顆、宇美屋為代表。" },
+            { "name": "胡麻鯖(ごまさば)", "description": "生鯖魚片配芝麻醬油、屋台常見。" }
+        ],
+        "restaurants": [
+            { "id": "ichiran-honten", "name": "一蘭 本社総本店", "type": "拉麵", "signature": "24h 個人隔板拉麵、發源本店 ¥890", "address": "博多站前 5 分", "notes": "24 小時營業,適合半夜下車就吃" },
+            { "id": "ippudo-daimyo", "name": "一風堂 大名本店", "type": "拉麵", "signature": "白丸元味 ¥890", "address": "天神大名(近)", "notes": "元祖白丸元味" },
+            { "id": "shinshin", "name": "ShinShin 博多デイトス店", "type": "拉麵", "signature": "クリーミー豚骨、水餃出色", "address": "博多站地下街デイトス", "notes": "站內方便" },
+            { "id": "ganso-nagahamaya", "name": "元祖長濱屋", "type": "拉麵", "signature": "長浜系拉麵 ¥580 平價", "address": "舊魚市附近", "notes": "真正的長浜系" },
+            { "id": "motsunabe-ooyama", "name": "博多もつ鍋 おおやま 本店", "type": "もつ鍋", "signature": "味噌もつ鍋 ¥1,800/人", "address": "西中洲", "notes": "全國連鎖總本店,現點現煮" },
+            { "id": "hanamidori", "name": "博多華味鳥 天神店", "type": "水炊き", "signature": "水炊き套餐 ¥4,500/人", "notes": "水炊き名店、預約制" },
+            { "id": "fukusaya", "name": "福さ屋", "type": "伴手禮 明太子", "signature": "辛子明太子 500 g ¥3,500", "address": "博多站構內", "notes": "現拿現包、可冷藏帶回" },
+            { "id": "menbei-jyu", "name": "元祖 博多めんたい重", "type": "明太子料理", "signature": "明太子重 ¥1,800", "address": "天神", "notes": "明太子飯專門" },
+            { "id": "ramen-stadium", "name": "Ramen Stadium", "type": "拉麵街", "signature": "8 家全國名店集合", "address": "Canal City 5F", "notes": "一次比較全國拉麵" }
+        ],
+        "convenience_note": "博多站構內、Canal City 內、櫛田神社前皆有 Lawson/Family Mart/7-11。中洲屋台街傍晚 18:00 起營業(現金 only,一人 2,000–3,500 円)。"
+    },
+
+    "lodging": {
+        "areas": [
+            {
+                "area": "博多站周邊(交通最方便)",
+                "pros": ["新幹線/機場直達", "餐飲密集", "24h 便利", "計程車多"],
+                "cons": ["房價中偏高", "早期到達時吵雜"],
+                "recommendations": [
+                    { "name": "東橫 Inn 博多口駅前", "category": "business hotel", "notes": "單人 7,000 円起,博多站 3 分" },
+                    { "name": "APA Hotel 博多駅前", "category": "business hotel", "notes": "多分館,價位相似" },
+                    { "name": "Comfort Hotel 博多", "category": "business hotel", "notes": "CP 高、附早餐" },
+                    { "name": "Dormy Inn 博多祇園", "category": "business hotel", "notes": "有溫泉大浴場、拉麵夜食" },
+                    { "name": "JR 九州 Hotel Blossom 博多中央", "category": "hotel", "notes": "博多站直結,10,000+ 円" }
+                ]
+            },
+            {
+                "area": "中洲/Canal City(夜生活方便)",
+                "pros": ["屋台、居酒屋近", "運河景觀", "購物同區"],
+                "cons": ["深夜較吵", "早班機不方便"],
+                "recommendations": [
+                    { "name": "Grand Hyatt Fukuoka", "category": "hotel", "notes": "Canal City 內,20,000+ 円" },
+                    { "name": "Hotel Okura 福岡", "category": "hotel", "notes": "中洲川端川景,20,000+ 円" },
+                    { "name": "Washington Hotel Fukuoka", "category": "business hotel", "notes": "Canal City 內連鎖,8,000+ 円" }
+                ]
+            },
+            {
+                "area": "特色/廉價",
+                "pros": ["超便宜或設計型", "青年旅人適合"],
+                "cons": ["空間小或設施陽春"],
+                "recommendations": [
+                    { "name": "Nine Hours 博多站", "category": "hostel", "notes": "膠囊 ¥3,500,超接近站" },
+                    { "name": "The Basics Fukuoka", "category": "hotel", "notes": "2018 開業,設計型精品" },
+                    { "name": "Book And Bed Tokyo 福岡", "category": "hostel", "notes": "書店膠囊主題" }
+                ]
+            }
+        ]
+    },
+
+    "sample_routes": [
+        {
+            "name": "A. 博多歷史古蹟半日",
+            "duration": "half day",
+            "style": "history",
+            "stops": [
+                { "time": "09:00", "activity": "博多站發、地鐵祇園站" },
+                { "time": "09:15", "activity": "東長寺(福岡大仏 + 五重塔)", "note": "約 30 分", "refs": { "sub_spots": ["tochoji"] } },
+                { "time": "09:50", "activity": "聖福寺(徒步 3 分)", "note": "境內散步 20 分", "refs": { "sub_spots": ["shofukuji"] } },
+                { "time": "10:20", "activity": "櫛田神社(徒步 5 分)", "note": "飾山笠 + 樓門", "refs": { "sub_spots": ["kushida-jinja"] } },
+                { "time": "10:55", "activity": "博多町家 ふるさと館", "refs": { "sub_spots": ["hakata-machiya"] } },
+                { "time": "11:30", "activity": "川端商店街 + 川端ぜんざい", "refs": { "sub_spots": ["kawabata-arcade"] } },
+                { "time": "12:00", "activity": "中洲川端站返回" }
+            ]
+        },
+        {
+            "name": "B. 全日購物 + 歷史",
+            "duration": "1 day",
+            "style": "explore",
+            "stops": [
+                { "time": "09:00", "activity": "博多站早餐、上 JR 博多城 9F 天空庭園 & 鐵道神社", "refs": { "sub_spots": ["hakata-station"] } },
+                { "time": "10:00", "activity": "博多站購物阪急/HANDS", "refs": { "sub_spots": ["hakata-station"] } },
+                { "time": "11:00", "activity": "徒步 Canal City(10 分)", "refs": { "sub_spots": ["canal-city"] } },
+                { "time": "11:15", "activity": "Canal City 水舞秀 + Ramen Stadium 午餐", "note": "1.5 小時", "refs": { "sub_spots": ["canal-city"], "restaurants": ["ramen-stadium"] } },
+                { "time": "13:00", "activity": "徒步櫛田神社(5 分)", "refs": { "sub_spots": ["kushida-jinja"] } },
+                { "time": "13:30", "activity": "博多町家 + 川端商店街", "note": "1 小時", "refs": { "sub_spots": ["hakata-machiya", "kawabata-arcade"] } },
+                { "time": "14:30", "activity": "東長寺、聖福寺散步", "note": "1 小時", "refs": { "sub_spots": ["tochoji", "shofukuji"] } },
+                { "time": "15:30", "activity": "步行至住吉神社", "refs": { "sub_spots": ["sumiyoshi-jinja"] } },
+                { "time": "16:00", "activity": "返博多站 KITTE 商場、伴手禮", "refs": { "sub_spots": ["hakata-station"] } },
+                { "time": "18:00", "activity": "晚餐拉麵(一蘭本店)or もつ鍋", "refs": { "restaurants": ["ichiran-honten", "motsunabe-ooyama"] } }
+            ]
+        },
+        {
+            "name": "C. 山笠祭當日(7/15)",
+            "duration": "1 day",
+            "style": "festival",
+            "stops": [
+                { "time": "03:00", "activity": "起床、01:30 佔位者需更早" },
+                { "time": "04:00", "activity": "抵達櫛田神社周邊,佔位", "refs": { "sub_spots": ["kushida-jinja"] } },
+                { "time": "04:59", "activity": "追い山(7 台山笠 30 分內繞行)", "refs": { "sub_spots": ["kushida-jinja"] } },
+                { "time": "06:00", "activity": "早餐(附近拉麵店有 24h)", "refs": { "restaurants": ["ichiran-honten"] } },
+                { "time": "09:00", "activity": "回旅館補眠" },
+                { "time": "14:00", "activity": "起床、Canal City 逛街", "refs": { "sub_spots": ["canal-city"] } },
+                { "time": "18:00", "activity": "屋台街 or 慰勞晚餐(もつ鍋)", "refs": { "restaurants": ["motsunabe-ooyama"] } }
+            ]
+        }
+    ],
+
+    "pikmin_postcards": {
+        "status": "unconfirmed-official",
+        "official_walk": false,
+        "notes": "博多為福岡代表區,JR 博多站、櫛田神社、Canal City 為主要地標,玩家造訪時可能取得地標明信片。目前未發現官方 Postcard Walk 活動。實際明信片內容以遊戲最新版本為準。",
+        "recommended_spots_slugs": ["hakata-station", "kushida-jinja", "canal-city", "sumiyoshi-jinja", "tochoji"],
+        "images": []
+    },
+
+    "practical_notes": {
+        "peak_seasons": [
+            "博多祇園山笠 7/1–15(尤其 7/12–15)",
+            "博多どんたく 5/3–4",
+            "GW 4/29–5/6",
+            "正月 12/29–1/3",
+            "櫻花見頃 3 月末–4 月初",
+            "紅葉季 11 月中–下"
+        ],
+        "peak_hour_note": "櫛田神社/東長寺週末 10:00–15:00 人潮最多;Canal City 週末午後開始擁擠。博多站尖峰為早上 7–9 點、傍晚 17–19 點通勤時段。若遇祭典,住宿需 3 個月前訂。",
+        "payment": "大商店、Canal City、餐廳可用信用卡(VISA/Master/JCB/AMEX/銀聯);拉麵屋台、小神社授與所多為現金/PayPay。地下鐵、巴士可用 nimoca/Suica/PASMO/ICOCA。ATM 於便利店可用海外卡提日圓。",
+        "wifi": "博多站、Canal City、地下鐵站有 Free Wi-Fi(『Fukuoka City Wi-Fi』)。市內 4G/5G 訊號滿格。",
+        "weather_clothing": "夏季 30°C+ 悶熱,防曬防中暑;冬季 5–10°C 需外套。神社需莊重服裝,無強制但避免暴露。",
+        "misc": [
+            "行李寄物櫃於博多站、地下鐵站,400–700 円",
+            "博多站 3F、地鐵祇園站皆有觀光案內所,提供中英文地圖",
+            "境內廁所多、乾淨;東長寺大仏殿內禁攝影",
+            "屋台為現金 only,一人約 2,000–3,500 円",
+            "山笠祭期間 7/15 凌晨博多站/地鐵可能加班次,但仍建議住博多站近的旅館"
+        ]
+    },
+
+    "nearby_spots": ["tenjin-nakasu", "dazaifu", "ohori-fukuoka-castle"],
+
+    "notes_for_planners": "博多為 area 級景點,含 8 個 sub_spots,徒步 3–4 小時可全部走完。核心動線為『博多站 → 住吉神社 → Canal City → 櫛田神社 → 東長寺 → 聖福寺 → 川端商店街』。若要體驗博多祇園山笠,務必 7/1–15 期間安排,7/15 追い山(04:59)為年度最大高潮。從福岡市內任何地點皆便利,是趟次的首站或末站(離機場最近)。"
+}

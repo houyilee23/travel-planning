@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<!--
+    樣板 v2:景點詳頁(area 或 spot 皆用同一份)
+    - 所有內容區塊有資料才顯示,無資料由 JS 自動隱藏。
+    - 需要 Leaflet(給 sub_spots 迷你地圖)。
+    - 使用方式:複製此檔至 <country>/spots/<slug>/index.html,只需修改:
+        - <title> 中的 {{name_zh}}(或讓 JS 動態替換)
+        - <body class="c-{{country}}">
+        - data-country 值
+        - data-title 值
+-->
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>天神 / 中洲 — 旅遊規劃</title>
+    <link rel="stylesheet" href="../../../assets/css/common.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+</head>
+<body class="c-japan">
+    <div id="nav" data-root="../../../" data-country="japan" data-title="天神 / 中洲"></div>
+
+    <div class="container">
+        <!-- 頁首 -->
+        <header class="page-header">
+            <h1 data-field="name_zh">…</h1>
+            <p class="subtitle">
+                <span data-field="name_en"></span>
+                &nbsp;·&nbsp;
+                <span data-field="name_ja" class="muted"></span>
+            </p>
+            <div data-field="tags" style="margin-top:12px;"></div>
+        </header>
+
+        <!-- Area 級照片 hero(v3 新增) -->
+        <section id="photos"></section>
+
+        <!-- 快速導航(JS 自動生成) -->
+        <div id="quick-nav"></div>
+
+        <!-- Alerts(景點提醒 — 置頂顯眼) -->
+        <div id="alerts"></div>
+
+        <!-- 一句話簡介 -->
+        <section class="card">
+            <p data-field="description_short">…</p>
+        </section>
+
+        <!-- 基本資訊 -->
+        <h2 id="s-basic">基本資訊</h2>
+        <table class="info-table">
+            <tr><th>地區</th><td data-field="region"></td></tr>
+            <tr><th>地址</th><td data-field="address"></td></tr>
+            <tr><th>座標</th><td data-field="coordinates"></td></tr>
+            <tr><th>Google Maps</th><td><a data-field="google_maps_link" target="_blank" rel="noopener">在 Google Maps 開啟 ↗</a></td></tr>
+            <tr><th>官方網站</th><td><a data-field="official_url" target="_blank" rel="noopener"></a></td></tr>
+            <tr><th>建議停留</th><td><span data-field="recommended_duration_hours"></span> 小時</td></tr>
+        </table>
+
+        <!-- 區域概觀(area 級) -->
+        <h2 id="s-overview">區域概觀</h2>
+        <section id="overview" class="card"></section>
+
+        <!-- 詳細介紹 -->
+        <h2 id="s-description">詳細介紹</h2>
+        <section class="card">
+            <p data-field="description_long">…</p>
+        </section>
+
+        <!-- 細分景點 + 迷你地圖 -->
+        <h2 id="s-sub-spots">細分景點</h2>
+        <section id="sub-spots"></section>
+
+        <!-- 區內交通 -->
+        <h2 id="s-transportation">區內交通</h2>
+        <section id="transportation"></section>
+
+        <!-- 從主要城市前往 -->
+        <h2 id="s-access-from">從主要城市前往</h2>
+        <section id="access-from"></section>
+
+        <!-- 觀景時段 -->
+        <h2 id="s-viewing-tips">觀景時段建議</h2>
+        <section id="viewing-tips"></section>
+
+        <!-- 季節資訊 -->
+        <h2 id="s-seasonal">季節資訊</h2>
+        <section id="seasonal-calendar"></section>
+
+        <!-- 餐飲推薦 -->
+        <h2 id="s-food">餐飲推薦</h2>
+        <section id="food"></section>
+
+        <!-- 住宿選擇 -->
+        <h2 id="s-lodging">住宿選擇</h2>
+        <section id="lodging"></section>
+
+        <!-- 示範動線 -->
+        <h2 id="s-routes">示範動線</h2>
+        <section id="sample-routes"></section>
+
+        <!-- 皮可敏明信片 -->
+        <h2 id="s-pikmin">🟢 這裡可拿到的皮可敏明信片</h2>
+        <section id="pikmin-postcards"></section>
+
+        <!-- 實用注意 -->
+        <h2 id="s-practical">實用注意</h2>
+        <section id="practical-notes"></section>
+
+        <!-- 資料來源 & 待驗證 -->
+        <details class="foldable">
+            <summary>📚 資料來源與待驗證清單</summary>
+            <div class="foldable-body">
+                <section id="sources"></section>
+            </div>
+        </details>
+
+        <!-- 給規劃者的備註 -->
+        <details class="foldable" id="notes-for-planners">
+            <summary>給規劃者的備註</summary>
+            <div class="foldable-body">
+                <p class="muted"></p>
+            </div>
+        </details>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="../../../assets/js/common.js"></script>
+    <script id="spot-info-inline">
+window.SPOT_INFO = {
+  "meta": {
+    "compiled_date": "2026-07",
+    "currency": "JPY",
+    "language_note": "所有金額為日圓(JPY),除非另註。時間為 24 小時制。",
+    "research_source": "_research.md",
+    "sources": [
+      {
+        "name": "警固神社 公式",
+        "url": "https://kegojinja.or.jp/"
+      },
+      {
+        "name": "天神地下街",
+        "url": "https://www.tenchika.com/"
+      },
+      {
+        "name": "福岡市觀光公式 よかなび 屋台特集",
+        "url": "https://yokanavi.com/features/260602"
+      },
+      {
+        "name": "Nakasu Magazine",
+        "url": "https://nakasu-magazine.com/"
+      },
+      {
+        "name": "水鏡天満宮 情報",
+        "url": "https://yokanavi.com/spots/26949"
+      },
+      {
+        "name": "クロスロードふくおか",
+        "url": "https://www.crossroadfukuoka.jp/"
+      },
+      {
+        "name": "Wikipedia Nakasu",
+        "url": "https://en.wikipedia.org/wiki/Nakasu"
+      },
+      {
+        "name": "Wikipedia Tenjin",
+        "url": "https://en.wikipedia.org/wiki/Tenjin,_Fukuoka"
+      }
+    ],
+    "verification_pending": [
+      "2026 年新開的天神百貨(Fukuoka Business Center 內設施)。",
+      "中洲屋台各家 2026 年營業狀況(常有變動)。",
+      "警固神社 2026 年特別祭典日程。",
+      "天神 Christmas Market 2026 具體日程(通常 11 月末–12 月末)。",
+      "Pikmin Bloom 天神地區明信片實際圖像。"
+    ]
+  },
+  "slug": "tenjin-nakasu",
+  "name_zh": "天神 / 中洲",
+  "name_en": "Tenjin / Nakasu",
+  "name_ja": "天神 / 中洲(てんじん / なかす)",
+  "country": "japan",
+  "region": "福岡",
+  "level": "area",
+  "type": [
+    "shopping",
+    "food",
+    "shrine",
+    "landmark",
+    "photo-spot"
+  ],
+  "coordinates": {
+    "lat": 33.5911,
+    "lng": 130.4014
+  },
+  "address": "福岡県福岡市中央區",
+  "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.5911,130.4014",
+  "official_url": "https://yokanavi.com/",
+  "tags": [
+    "天神商圈",
+    "地下街",
+    "屋台",
+    "警固神社",
+    "水鏡天満宮",
+    "夜生活",
+    "那珂川"
+  ],
+  "best_seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+  ],
+  "recommended_duration_hours": 8,
+  "description_short": "福岡最大商業與夜生活區,西日本第二大商圈天神(百貨/地下街)+ 日本三大歡樂街之一中洲(30+ 家屋台街),兩區以那珂川相隔。",
+  "description_long": "**天神(Tenjin)** 是福岡市中央區的商業中心,西日本第二大商圈(僅次於大阪梅田)。地名由 901 年菅原道真被貶太宰府時停留的『水鏡天満宮』而來(『天神』=天満宮)。地下 600 m 長歐洲風設計的『天神地下街』串連百貨(岩田屋、三越、大丸、Solaria、PARCO)與 150 家商店。市中心繁華街上有 1400+ 年歷史的警固神社,免費足湯是隱藏景點。\n\n**中洲(Nakasu)** 為那珂川與博多川之間的中央沙洲(1 km × 200 m),是日本三大歡樂街之一(另兩處:東京歌舞伎町、大阪北新地),600+ 家酒吧、居酒屋、俱樂部。傍晚–夜間 20:00 後熱鬧起。西岸清流公園沿岸為著名的**中洲屋台街**——30 家常設屋台,18:00 至翌 2:00 營業,豚骨拉麵、焼きラーメン、一口餃子、焼き鳥為招牌。\n\n兩區以那珂川相隔徒步 10 分互通,是福岡『白天購物 + 傍晚神社 + 夜間屋台』一日完整動線的核心。",
+  "photos": [
+    {
+      "file": "img/tenjin.jpg",
+      "caption": "天神商圈街景",
+      "credit": "Wikimedia Commons CC BY-SA"
+    },
+    {
+      "file": "img/nakasu-yatai.jpg",
+      "caption": "中洲屋台街(那珂川西岸)",
+      "credit": "Wikimedia Commons CC BY-SA"
+    },
+    {
+      "file": "img/kego-haiden.jpg",
+      "caption": "警固神社 拝殿(繁華街中的綠洲)",
+      "credit": "Wikimedia Commons CC BY-SA"
+    },
+    {
+      "file": "img/chikagai.jpg",
+      "caption": "天神地下街 歐風通路",
+      "credit": "Wikimedia Commons CC BY-SA"
+    },
+    {
+      "file": "img/yatai-close.jpg",
+      "caption": "屋台特寫",
+      "credit": "Wikimedia Commons CC BY-SA"
+    }
+  ],
+  "overview": {
+    "geography": "天神位於中央區,商業/交通樞紐;中洲為那珂川與博多川之間的長條中沙洲,兩區以那珂川相隔,徒步 10 分內互通。",
+    "hub": "西鉄『福岡(天神)』站——西日本鐵道總站,直達太宰府/柳川。地鐵『天神』(空港線)+『天神南』(七隈線)雙站點。天神バスセンター為九州最大巴士樞紐。",
+    "sub_areas": [
+      {
+        "name": "天神地面",
+        "description": "商圈百貨(Solaria、岩田屋、三越、大丸、PARCO)、時尚小巷『大名』"
+      },
+      {
+        "name": "天神地下街",
+        "description": "600 m 長歐洲風地下商店街 + 150 商店"
+      },
+      {
+        "name": "中洲",
+        "description": "那珂川沙洲,夜生活區,清流公園沿岸屋台街"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "level": "info",
+      "title": "屋台為現金 only(部分接受 PayPay)",
+      "description": "中洲屋台街 30 家屋台大部分只收現金,大鈔可能無法找開。準備 1,000 円札 + 硬幣。部分年輕店主接受 PayPay/AliPay。",
+      "affects_sub_spots": [
+        "nakasu-yatai"
+      ]
+    },
+    {
+      "level": "info",
+      "title": "屋台雨天/惡天休業",
+      "description": "屋台為戶外/半戶外,颱風、豪雨、大雪日多數休業。行前查看福岡氣象,若遇雨備案為 Canal City Ramen Stadium 或博多站地下街。"
+    }
+  ],
+  "sub_spots": [
+    {
+      "slug": "tenjin-shopping",
+      "name_zh": "天神商圈",
+      "name_en": "Tenjin Shopping District",
+      "coordinates": {
+        "lat": 33.5911,
+        "lng": 130.4014
+      },
+      "address": "福岡県福岡市中央區天神 1–5 丁目",
+      "opening_hours": "百貨 10:00–20:00;PARCO 10:00–20:30;各店略異",
+      "admission_fee": "免費散步",
+      "duration_minutes": 180,
+      "features": [
+        "西日本第二大商圈(僅次於大阪梅田),百貨密集:Solaria、岩田屋、三越、大丸、PARCO",
+        "Solaria Plaza(西鉄天神站直結)、岩田屋新館(潮流品牌)、大丸東館(高級路線)",
+        "『大名』一帶為時尚小巷、選物店、獨立咖啡,適合走走停停"
+      ],
+      "bus_access": "西鉄『福岡(天神)』站、地鐵『天神』站直結",
+      "parking": "各百貨附設付費 P",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.5911,130.4014",
+      "tags": [
+        "百貨",
+        "商圈",
+        "潮流",
+        "大名"
+      ],
+      "pikmin_postcard_hint": true,
+      "thumbnail": "img/tenjin.jpg",
+      "gallery": [
+        {
+          "file": "img/tenjin.jpg",
+          "caption": "天神商圈街景",
+          "credit": "Wikimedia Commons CC BY-SA"
+        }
+      ],
+      "detailed_description": "天神商圈以西鉄『福岡(天神)』站為中心,方圓 500 m 內集中約 20 座百貨與商城,是西日本第二大商圈。\n\n**主要百貨與商城**:\n- **Solaria Plaza / Solaria Stage**(西鉄站直結)——時尚男女裝、地下食堂,10:00–21:00\n- **岩田屋本店 / 新館**——福岡在地百貨老舖,潮流品牌集中,10:00–20:00\n- **福岡三越**(西鉄站直結)——高級路線,10:00–20:00\n- **大丸福岡天神店** & 東館——傳統百貨,10:00–20:00\n- **福岡 PARCO**(2010 開業)——年輕潮流,10:00–20:30\n- **KITTE 博多**、**Tenjin Core**、**VIORO**——加碼\n\n**大名一帶**:天神西邊的小巷區,獨立設計師選物店、獨立咖啡、二手店集中,是福岡潮流青年的『裡天神』。REC COFFEE、月光茶房、ル・ブルトン等咖啡甜點小名店均在此。\n\n**建議動線**:西鉄天神站出發 → Solaria Plaza(1F–B1F)→ 岩田屋本店(全樓)→ 三越(全樓)→ 沿新天町商店街到 PARCO → 大名散步 → 警固神社休息。"
+    },
+    {
+      "slug": "tenjin-chikagai",
+      "name_zh": "天神地下街",
+      "name_en": "Tenjin Chikagai",
+      "coordinates": {
+        "lat": 33.5905,
+        "lng": 130.401
+      },
+      "address": "福岡県福岡市中央區天神 2 丁目地下 1–2 号 & 天神 1 丁目地下 1 号",
+      "opening_hours": "通路 5:30–翌 0:30;店家 10:00–20:00(依店而異)",
+      "admission_fee": "免費入場",
+      "duration_minutes": 90,
+      "features": [
+        "1976 年開設,2005 年七隈線開業時南向延長。**600 m 長、12 分區、150 商店**",
+        "19 世紀歐洲風設計:石板路面、阿拉伯風天井、彩色玻璃、機械大時計",
+        "1–6 番街為北歐風;7–12 番街為南歐風(2005 年延伸段)"
+      ],
+      "bus_access": "地鐵『天神』站(空港線)+『天神南』站(七隈線)直結,西鉄『福岡(天神)』站直結",
+      "parking": "上方各百貨停車場",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.5905,130.4010",
+      "official_url": "https://www.tenchika.com/",
+      "tags": [
+        "地下街",
+        "歐洲風",
+        "600m",
+        "150 店"
+      ],
+      "pikmin_postcard_hint": true,
+      "thumbnail": "img/chikagai.jpg",
+      "gallery": [
+        {
+          "file": "img/chikagai.jpg",
+          "caption": "天神地下街 歐風通路",
+          "credit": "Wikimedia Commons CC BY-SA"
+        }
+      ],
+      "detailed_description": "天神地下街 1976 年開設,是日本主要都市之一等級的地下街(僅次於大阪梅田、名古屋)。2005 年地鐵七隈線『天神南』站開業時南向延伸,現總長 **600 m、12 分區、150 商店**。\n\n**設計特色**:『19 世紀歐洲街道』為主題——石板路面、阿拉伯風天井花紋、街燈、機械大時計、彩色玻璃。1–6 番街為北歐風(1976 原設計),7–12 番街為南歐風(2005 延伸段,採光庭園、暖色調)。\n\n**逛街重點**:女性時尚(BEAMS、UNITED ARROWS 副牌)、雜貨(LOFT 副店、AWESOME STORE)、書店(BOOK・OFF)、地下食堂(30+ 家)、咖啡(TULLY'S、Starbucks)、藥妝(松本清、SUGI 藥局)、超市(KALDI)。\n\n**Information Square**(3 番街)有觀光案內、免費地圖、寄物櫃。從博多站/福岡機場來的乘客可從『天神南』或『天神』站直接進入,雨天/夏天/冬天不需要出到地面。\n\n**建議動線**:從『天神南』站進入 → 走 12–1 番街 → 出到地面 Solaria Plaza 或岩田屋。"
+    },
+    {
+      "slug": "kego-jinja",
+      "name_zh": "警固神社",
+      "name_en": "Kego-jinja",
+      "coordinates": {
+        "lat": 33.5905,
+        "lng": 130.4001
+      },
+      "address": "福岡県福岡市中央區天神 2-2-20",
+      "opening_hours": "境内 5:30–18:00;授與所 9:00–16:30;足湯 10:00–20:00",
+      "admission_fee": "免費;足湯免費(毛巾 100 円可購)",
+      "duration_minutes": 25,
+      "features": [
+        "1400+ 年古社,黒田長政移築至現址;祭神八十枉津日神・神直日神・大直日神(祛禍招福)",
+        "**繁華街中心的綠洲** — 三越/岩田屋正對面,天神最鬧區的靜謐空間",
+        "**免費足湯**(2016 年設置)——境內免費足湯,毛巾 100 円;上班族/購物客常來"
+      ],
+      "bus_access": "地鐵『天神(南)』站 1–3 分,西鉄『福岡(天神)』1 分",
+      "parking": "無專用停車場",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.5905,130.4001",
+      "official_url": "https://kegojinja.or.jp/",
+      "tags": [
+        "神社",
+        "足湯",
+        "繁華街中的綠洲",
+        "1400 年"
+      ],
+      "pikmin_postcard_hint": true,
+      "thumbnail": "img/kego-haiden.jpg",
+      "gallery": [
+        {
+          "file": "img/kego-torii.jpg",
+          "caption": "鳥居(面向天神大通り)",
+          "credit": "Wikimedia Commons CC BY-SA"
+        },
+        {
+          "file": "img/kego-haiden.jpg",
+          "caption": "拝殿",
+          "credit": "Wikimedia Commons CC BY-SA"
+        }
+      ],
+      "detailed_description": "警固神社為福岡市中央區天神最著名的神社,雖然只是小型神社,但位置在天神商圈正中央——三越、岩田屋、Solaria Plaza 正對面,是繁華街中的綠洲。\n\n**歷史**:傳承 1400+ 年,古代原位於福岡城附近,慶長 6 年(1601 年)黒田長政移築至現址,鎮守福岡城下町。祭神八十枉津日神、神直日神、大直日神,主司禍事除去、開運招福。\n\n**足湯**(2016 年設置)是最有名的隱藏景點:境內免費足湯,10:00–20:00 開放。天神大廈上班族午休時常來浸腳、購物客走累了也常來休息。腳巾/毛巾 100 円可購。\n\n**御朱印**:500 円,授與所 9:00–16:30。御朱印帳 2 種(1,500 円),藍/紅可選。\n\n**建議造訪時間**:午後 15:00–17:00,無其他客時足湯體驗最佳。與天神地下街 & 商圈可完美串連,是購物途中的休息點。"
+    },
+    {
+      "slug": "suikyo-tenmangu",
+      "name_zh": "水鏡天満宮",
+      "name_en": "Suikyo Tenmangu",
+      "coordinates": {
+        "lat": 33.5924,
+        "lng": 130.4021
+      },
+      "address": "福岡県福岡市中央區天神 1-15-4",
+      "opening_hours": "境内自由参拝",
+      "admission_fee": "免費",
+      "duration_minutes": 15,
+      "features": [
+        "**『天神』地名的由來** — 901 年菅原道真被貶太宰府時停留於此處自照憔悴容顏,居民建社紀念",
+        "1612 年黒田長政移築至福岡城鬼門位置(現址)",
+        "祭神菅原道真(學問之神),御朱印可求"
+      ],
+      "bus_access": "地鐵空港線『天神』站 3 分,アクロス福岡近",
+      "parking": "無專用停車場",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.5924,130.4021",
+      "tags": [
+        "神社",
+        "天神地名源",
+        "菅原道真",
+        "隱藏景點"
+      ],
+      "pikmin_postcard_hint": true,
+      "detailed_description": "水鏡天満宮是『天神』地名的由來,雖然神社規模不大,但歷史意義極重要。\n\n**由來**:延喜元年(901 年),菅原道真被貶太宰府途中,於博多庄村四十川(現藥院新川)河邊自照,見水面映出憔悴容顏,悲嘆萬千。居民為紀念此事,於庄村(現中央區今泉)建社,稱『水鏡天神』『容見天神』。\n\n慶長 17 年(1612 年),福岡藩初代藩主黒田長政將神社移築至福岡城鬼門(東北)方位——現在的天神 1 丁目。福岡城守護神。**『天神』一帶的地名由此神社得來**。\n\n**現況**:拝殿 1994 年重建,綠色屋頂特色;境內小型但氛圍安寧,離アクロス福岡(福岡國際會議中心)僅 1 分。上班族時常來祈願學業/工作順利。御朱印可求(500 円),御朱印帳有販售。\n\n**建議造訪**:天神街逛累了,順路過來 10 分感受歷史。"
+    },
+    {
+      "slug": "nakasu",
+      "name_zh": "中洲(那珂川)",
+      "name_en": "Nakasu",
+      "coordinates": {
+        "lat": 33.5941,
+        "lng": 130.4083
+      },
+      "address": "福岡県福岡市博多區中洲",
+      "opening_hours": "全日開放(景觀);夜生活區 20:00 後熱鬧",
+      "admission_fee": "免費散步",
+      "duration_minutes": 60,
+      "features": [
+        "那珂川與博多川之間的中央沙洲(1 km × 200 m),日本三大歡樂街之一",
+        "600+ 家酒吧、居酒屋、俱樂部;白天/傍晚適合『川岸散步』,家庭旅客避開南半段夜間",
+        "那珂川夜景:春吉橋、中洲橋、川端橋為拍照名點"
+      ],
+      "bus_access": "地鐵空港線『中洲川端』站直結",
+      "parking": "河岸停車場付費",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.5941,130.4083",
+      "tags": [
+        "夜生活",
+        "河景",
+        "屋台街",
+        "沙洲"
+      ],
+      "detailed_description": "中洲是那珂川與博多川之間的中央沙洲(1 km × 200 m),東岸連博多、西岸連天神。\n\n**性質**:日本三大歡樂街之一(另兩處:東京歌舞伎町、大阪北新地),600+ 家酒吧、居酒屋、俱樂部、風月場所,夜間 20:00 後熱鬧。\n\n**觀光角度**:白天/傍晚適合『川岸散步』——中洲側靠那珂川的清流公園沿岸為屋台街(見 §nakasu-yatai);那珂川夜景於春吉橋、中洲橋、川端橋觀賞最佳,燈飾倒映於河面。\n\n**家庭旅客注意事項**:中洲南半段(靠國體道路方向)有酒店招攬,不適合家庭觀光。**推薦動線**:從中洲川端站(北端)沿那珂川走中洲西岸(屋台街方向)、抵達春吉橋——這段最安全、景色最佳。\n\n**中洲代表建築**:Hakata Riverain(1999 開業複合設施)、福岡アジア美術館(7F、免費常設展)、博多座(演劇劇場)、Grand Hyatt Fukuoka(北端連 Canal City)。"
+    },
+    {
+      "slug": "nakasu-yatai",
+      "name_zh": "中洲屋台街",
+      "name_en": "Nakasu Yatai",
+      "coordinates": {
+        "lat": 33.592,
+        "lng": 130.4059
+      },
+      "address": "福岡県福岡市博多區中洲(清流公園沿岸,那珂川西岸)",
+      "opening_hours": "多數 18:00–翌 2:00;雨天/惡天休業",
+      "admission_fee": "免費入場;每人低消約 1,500–2,000 円",
+      "duration_minutes": 60,
+      "features": [
+        "**清流公園沿岸 30 家常設屋台**,是福岡代表夜景",
+        "招牌菜:豚骨拉麵(¥800)、焼きラーメン(¥900、屋台獨創)、一口餃子(¥500)、焼き鳥(¥100–150/串)",
+        "人氣店:伸龍(30+ 年老舖親子)、司(和服女将、清流公園內)、交龍(元祖白おでん)、中洲十番"
+      ],
+      "bus_access": "地鐵空港線『中洲川端』站徒步 3 分,西鉄天神站徒步 10 分",
+      "parking": "無專用,附近付費 P",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.5920,130.4059",
+      "tags": [
+        "屋台",
+        "夜市",
+        "拉麵",
+        "焼きラーメン",
+        "現金"
+      ],
+      "pikmin_postcard_hint": true,
+      "thumbnail": "img/nakasu-yatai.jpg",
+      "gallery": [
+        {
+          "file": "img/nakasu-yatai.jpg",
+          "caption": "中洲屋台街 那珂川西岸",
+          "credit": "Wikimedia Commons CC BY-SA"
+        },
+        {
+          "file": "img/yatai-close.jpg",
+          "caption": "屋台內部",
+          "credit": "Wikimedia Commons CC BY-SA"
+        }
+      ],
+      "detailed_description": "中洲屋台街是福岡最著名的夜生活景點,那珂川西岸清流公園沿岸集中 30 家常設屋台,是**日本現存屋台最多的都市**(全國約 100 家屋台,福岡占近半)。\n\n**營業時間**:多數 18:00–翌 2:00,雨天/惡天休業。座位 8–15 席,滿座即等 10–30 分。\n\n**招牌菜**:\n- **豚骨拉麵**(¥800):細直麵、乳白湯、替玉,福岡發源\n- **焼きラーメン**(¥900):屋台獨創,ウスターソース炒麵+少量豚骨湯,鹹香\n- **一口餃子**(¥500):小顆薄皮,一口一顆\n- **焼き鳥**(¥100–150/串):鹽或醬,常見雞肉/豬肉串\n- **明太子玉子焼**(¥600):明太子入蛋卷\n- **胡麻鯖**(¥900):生鯖魚 + 芝麻醬油\n\n**人氣店(2025–26)**:\n1. **伸龍**:30+ 年老舖親子營業,豚骨拉麵細麵\n2. **司**:清流公園內、和服女將、18:00–23:00\n3. **交龍**:元祖白おでん(雞白湯おでん)、鶏白湯ニラ玉\n4. **中洲十番**:當地人氣、大眾價\n5. **えびちゃん**:海鮮 + 燒烤\n\n**注意事項**:\n- **現金優先**——大鈔可能找不開,準備 1,000 円札 + 硬幣\n- 部分年輕店主接受 PayPay/AliPay\n- 每人低消約 1 品 + 1 杯 = 1,500–2,000 円\n- 拍照時徵求店主/客人同意\n- 冬天有簾幕保暖、夏天悶熱要多水\n\n**建議造訪時間**:19:00–21:00(高峰時段但活絡)、23:00 後(店主較放鬆聊天)。跑攤建議 2–3 家,一家吃 1 品 + 1 杯。"
+    }
+  ],
+  "transportation": {
+    "local_bus": {
+      "system_name": "福岡都心 100 円巴士 + 西鉄巴士",
+      "hub": "天神バスセンター",
+      "fare_single_adult": 100,
+      "ic_card_supported": true,
+      "lines": [
+        {
+          "name": "都心 100 円巴士",
+          "route": "天神 – 博多站 – Canal City 迴圈",
+          "frequency": "平日 15 分、假日 10 分一班",
+          "usage": "市中心跳站最經濟"
+        }
+      ],
+      "notes": "天神バスセンター為九州最大巴士樞紐,可直達太宰府、宗像、柳川、機場、其他縣市"
+    },
+    "walk_estimates": [
+      {
+        "from": "西鉄天神駅",
+        "to": "警固神社",
+        "minutes": 1
+      },
+      {
+        "from": "天神駅",
+        "to": "水鏡天満宮",
+        "minutes": 3
+      },
+      {
+        "from": "天神駅",
+        "to": "中洲屋台街",
+        "minutes": 10
+      },
+      {
+        "from": "天神駅",
+        "to": "中洲川端駅",
+        "minutes": 8
+      },
+      {
+        "from": "中洲川端駅",
+        "to": "中洲屋台街",
+        "minutes": 3
+      },
+      {
+        "from": "中洲屋台街",
+        "to": "天神地下街",
+        "minutes": 12
+      }
+    ],
+    "taxi": {
+      "starting_fare": 690,
+      "typical_full_loop_fare": "1,000–1,500(市內短程)",
+      "notes": "天神/中洲深夜 22:00 後計程車起加成 20%,週末深夜可能難叫車"
+    }
+  },
+  "access_from_major_cities": [
+    {
+      "origin": "博多站(福岡)",
+      "options": [
+        {
+          "mode": "地鐵空港線",
+          "route": "博多 → 天神",
+          "duration": "5 分",
+          "cost_total": 210,
+          "frequency": "5–10 分一班",
+          "notes": "最快、最便宜"
+        },
+        {
+          "mode": "都心 100 円巴士",
+          "route": "博多 → 天神",
+          "duration": "15 分",
+          "cost_total": 100,
+          "notes": "沿途看街景"
+        }
+      ]
+    },
+    {
+      "origin": "福岡機場",
+      "options": [
+        {
+          "mode": "地鐵空港線",
+          "route": "福岡機場 → 天神",
+          "duration": "11 分",
+          "cost_total": 260,
+          "frequency": "5–10 分一班"
+        }
+      ]
+    },
+    {
+      "origin": "太宰府",
+      "options": [
+        {
+          "mode": "西鉄電車",
+          "route": "西鉄太宰府 → 西鉄二日市 → 西鉄天神大牟田線 → 西鉄福岡(天神)",
+          "duration": "約 30 分",
+          "cost_total": 420
+        }
+      ]
+    }
+  ],
+  "viewing_tips": [
+    {
+      "title": "拍照重點時段",
+      "icon": "📷",
+      "rows": [
+        {
+          "label": "天神商圈街景",
+          "value": "傍晚 17:00–18:30 晚霞 + 街燈開"
+        },
+        {
+          "label": "天神地下街",
+          "value": "平日 10:30–12:00 較空,拍歐風天井"
+        },
+        {
+          "label": "中洲屋台",
+          "value": "19:00–21:00 燈籠亮起、氣氛最佳"
+        },
+        {
+          "label": "那珂川夜景",
+          "value": "22:00 後、春吉橋/中洲橋"
+        },
+        {
+          "type": "spots",
+          "label": "推薦機位",
+          "tags": [
+            "天神地下街天井時計",
+            "警固神社樓門",
+            "中洲屋台街",
+            "春吉橋夜景",
+            "那珂川倒影"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "季節見頃",
+      "icon": "🌸",
+      "rows": [
+        {
+          "label": "春(3–4 月)",
+          "value": "天神西通り、大濠公園櫻"
+        },
+        {
+          "label": "夏(6–8 月)",
+          "value": "屋台熱鬧、風鈴市"
+        },
+        {
+          "label": "秋(10–11 月)",
+          "value": "天神地下街秋祭、警固神社秋大祭"
+        },
+        {
+          "label": "冬(12–2 月)",
+          "value": "**天神+Canal City 冬燈飾為年度重點**、Christmas Market(11 月末開始)"
+        }
+      ]
+    },
+    {
+      "title": "季節人潮指數",
+      "icon": "👥",
+      "rows": [
+        {
+          "type": "bar-chart",
+          "label": "12/24 平安夜",
+          "percent": 100
+        },
+        {
+          "type": "bar-chart",
+          "label": "5/3–4 どんたく",
+          "percent": 95
+        },
+        {
+          "type": "bar-chart",
+          "label": "12/31 除夕",
+          "percent": 85
+        },
+        {
+          "type": "bar-chart",
+          "label": "假日晚間",
+          "percent": 75
+        },
+        {
+          "type": "bar-chart",
+          "label": "平日午後",
+          "percent": 45
+        },
+        {
+          "type": "bar-chart",
+          "label": "平日午前",
+          "percent": 25
+        }
+      ],
+      "footnote": "屋台高峰 20:00–22:00 週五六;冬燈飾期間 18:00–21:00 天神最熱鬧"
+    }
+  ],
+  "seasonal_calendar": [
+    {
+      "month": 1,
+      "themes": [
+        "初詣"
+      ],
+      "highlights": "警固神社元旦人潮"
+    },
+    {
+      "month": 2,
+      "themes": [
+        "節分祭"
+      ],
+      "highlights": "警固神社 & 水鏡天満宮豆撒"
+    },
+    {
+      "month": 3,
+      "themes": [
+        "天神西通り櫻"
+      ],
+      "highlights": "街景櫻花"
+    },
+    {
+      "month": 4,
+      "themes": [
+        "春陽"
+      ],
+      "highlights": "屋外咖啡開始"
+    },
+    {
+      "month": 5,
+      "themes": [
+        "博多どんたく 5/3–4"
+      ],
+      "highlights": "遊行經過天神商圈"
+    },
+    {
+      "month": 6,
+      "themes": [
+        "梅雨"
+      ],
+      "highlights": "屋台雨天休業機率高"
+    },
+    {
+      "month": 7,
+      "themes": [
+        "山笠期(博多側)"
+      ],
+      "highlights": "天神無直接活動,但屋台可能人潮外溢"
+    },
+    {
+      "month": 8,
+      "themes": [
+        "夏フェス"
+      ],
+      "highlights": "天神地下街涼夏優惠"
+    },
+    {
+      "month": 9,
+      "themes": [
+        "秋深"
+      ],
+      "highlights": "屋台恢復穩定"
+    },
+    {
+      "month": 10,
+      "themes": [
+        "天神地下街秋祭"
+      ],
+      "highlights": "警固神社秋大祭"
+    },
+    {
+      "month": 11,
+      "themes": [
+        "Christmas Market 天神(11 月末)"
+      ],
+      "highlights": "燈飾開始"
+    },
+    {
+      "month": 12,
+      "themes": [
+        "天神 & Canal City 冬燈飾"
+      ],
+      "highlights": "年度最美、除夕人潮"
+    }
+  ],
+  "food": {
+    "specialties": [
+      {
+        "name": "屋台料理",
+        "description": "豚骨拉麵、焼きラーメン、一口餃子、焼き鳥、明太子玉子焼——中洲屋台街是集大成之地"
+      },
+      {
+        "name": "もつ鍋",
+        "description": "牛內臟鍋、味噌/醬油湯底、大量韭菜大蒜。西中洲多家名店"
+      },
+      {
+        "name": "水炊き",
+        "description": "雞白湯鍋,天神華味鳥為名店"
+      },
+      {
+        "name": "明太子",
+        "description": "辛子明太子,天神有專門店"
+      }
+    ],
+    "restaurants": [
+      {
+        "id": "motsunabe-ooyama",
+        "name": "博多もつ鍋 おおやま 本店",
+        "type": "もつ鍋",
+        "signature": "味噌もつ鍋 ¥1,800/人",
+        "address": "西中洲 3-9-20",
+        "notes": "全國連鎖總本店"
+      },
+      {
+        "id": "hanamidori-tenjin",
+        "name": "博多華味鳥 天神店",
+        "type": "水炊き",
+        "signature": "水炊き套餐 ¥4,500/人",
+        "address": "天神",
+        "notes": "水炊き名店、預約制"
+      },
+      {
+        "id": "mentai-jyu",
+        "name": "元祖 博多めんたい重",
+        "type": "明太子料理",
+        "signature": "明太子重 ¥1,800",
+        "address": "天神 3-6-25",
+        "notes": "明太子飯專門"
+      },
+      {
+        "id": "ippudo-daimyo",
+        "name": "一風堂 大名本店",
+        "type": "拉麵",
+        "signature": "白丸元味 ¥890",
+        "notes": "元祖白丸元味、大名發源店"
+      },
+      {
+        "id": "rec-coffee",
+        "name": "REC COFFEE 天神店",
+        "type": "咖啡",
+        "signature": "自家焙煎、拿鐵藝術",
+        "notes": "第三波咖啡代表"
+      },
+      {
+        "id": "gekko-sabou",
+        "name": "月光茶房",
+        "type": "甘味処",
+        "signature": "抹茶パフェ",
+        "notes": "大名獨立店"
+      },
+      {
+        "id": "nakasu-nobuyu",
+        "name": "屋台 伸龍(のぶりゅう)",
+        "type": "屋台 / 拉麵",
+        "signature": "豚骨拉麵細麵 ¥800",
+        "address": "中洲清流公園",
+        "notes": "30+ 年老舖親子"
+      },
+      {
+        "id": "nakasu-tsukasa",
+        "name": "屋台 司(つかさ)",
+        "type": "屋台 / 居酒屋",
+        "signature": "焼きラーメン ¥900",
+        "address": "中洲清流公園",
+        "notes": "和服女将、18:00–23:00"
+      },
+      {
+        "id": "nakasu-koryu",
+        "name": "屋台 交龍",
+        "type": "屋台 / おでん",
+        "signature": "元祖白おでん ¥900",
+        "address": "中洲清流公園",
+        "notes": "雞白湯おでん、鶏白湯ニラ玉"
+      }
+    ],
+    "convenience_note": "天神地下街地下食堂 30+ 家、平價快速;中洲屋台為現金 only(部分接受 PayPay)。深夜可用 Canal City 5F Ramen Stadium 備案。"
+  },
+  "lodging": {
+    "areas": [
+      {
+        "area": "天神周邊(購物 & 巴士方便)",
+        "pros": [
+          "百貨/巴士站/機場地鐵直達",
+          "夜生活近",
+          "餐飲密集"
+        ],
+        "cons": [
+          "房價中偏高",
+          "週末夜較吵"
+        ],
+        "recommendations": [
+          {
+            "name": "Solaria Nishitetsu Hotel Fukuoka",
+            "category": "hotel",
+            "notes": "西鉄天神站直結,15,000+ 円"
+          },
+          {
+            "name": "The Ritz-Carlton Fukuoka",
+            "category": "hotel",
+            "notes": "2023 開業、天神大牟田線,35,000+ 円"
+          },
+          {
+            "name": "Hotel Wing International Fukuoka Tenjin",
+            "category": "business hotel",
+            "notes": "9,000+ 円"
+          },
+          {
+            "name": "東橫 Inn 天神西通り",
+            "category": "business hotel",
+            "notes": "7,500+ 円"
+          }
+        ]
+      },
+      {
+        "area": "中洲/Canal City",
+        "pros": [
+          "屋台夜生活近",
+          "河景"
+        ],
+        "cons": [
+          "夜間吵、部分區風化"
+        ],
+        "recommendations": [
+          {
+            "name": "Grand Hyatt Fukuoka",
+            "category": "hotel",
+            "notes": "Canal City 內,20,000+ 円"
+          },
+          {
+            "name": "Hotel Okura 福岡",
+            "category": "hotel",
+            "notes": "中洲川端川景,20,000+ 円"
+          }
+        ]
+      }
+    ]
+  },
+  "sample_routes": [
+    {
+      "name": "A. 天神半日購物",
+      "duration": "half day",
+      "style": "shopping",
+      "stops": [
+        {
+          "time": "10:00",
+          "activity": "天神地下街(從博多方向進入)",
+          "refs": {
+            "sub_spots": [
+              "tenjin-chikagai"
+            ]
+          }
+        },
+        {
+          "time": "11:00",
+          "activity": "Solaria Plaza + 岩田屋 + 三越",
+          "refs": {
+            "sub_spots": [
+              "tenjin-shopping"
+            ]
+          }
+        },
+        {
+          "time": "12:30",
+          "activity": "午餐(天神地下街地下食堂 or 華味鳥)",
+          "refs": {
+            "restaurants": [
+              "hanamidori-tenjin"
+            ]
+          }
+        },
+        {
+          "time": "14:00",
+          "activity": "大名獨立店/選物店/咖啡",
+          "refs": {
+            "sub_spots": [
+              "tenjin-shopping"
+            ],
+            "restaurants": [
+              "rec-coffee",
+              "gekko-sabou"
+            ]
+          }
+        },
+        {
+          "time": "16:00",
+          "activity": "警固神社 + 足湯",
+          "note": "免費足湯",
+          "refs": {
+            "sub_spots": [
+              "kego-jinja"
+            ]
+          }
+        },
+        {
+          "time": "17:00",
+          "activity": "水鏡天満宮(路過)",
+          "refs": {
+            "sub_spots": [
+              "suikyo-tenmangu"
+            ]
+          }
+        },
+        {
+          "time": "18:00",
+          "activity": "返或前往中洲屋台"
+        }
+      ]
+    },
+    {
+      "name": "B. 天神晚上 + 中洲夜遊",
+      "duration": "half day",
+      "style": "night-tour",
+      "stops": [
+        {
+          "time": "17:00",
+          "activity": "警固神社 + 足湯",
+          "refs": {
+            "sub_spots": [
+              "kego-jinja"
+            ]
+          }
+        },
+        {
+          "time": "17:30",
+          "activity": "天神西通り晚霞",
+          "refs": {
+            "sub_spots": [
+              "tenjin-shopping"
+            ]
+          }
+        },
+        {
+          "time": "18:30",
+          "activity": "中洲屋台街晚餐(伸龍/司)",
+          "note": "跑攤 2–3 家",
+          "refs": {
+            "sub_spots": [
+              "nakasu-yatai"
+            ],
+            "restaurants": [
+              "nakasu-nobuyu",
+              "nakasu-tsukasa"
+            ]
+          }
+        },
+        {
+          "time": "21:00",
+          "activity": "那珂川夜景散步",
+          "refs": {
+            "sub_spots": [
+              "nakasu"
+            ]
+          }
+        },
+        {
+          "time": "22:00",
+          "activity": "春吉橋燈飾",
+          "refs": {
+            "sub_spots": [
+              "nakasu"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "C. 1 日購物 + 夜生活",
+      "duration": "1 day",
+      "style": "full",
+      "stops": [
+        {
+          "time": "10:00",
+          "activity": "天神地下街",
+          "refs": {
+            "sub_spots": [
+              "tenjin-chikagai"
+            ]
+          }
+        },
+        {
+          "time": "11:30",
+          "activity": "百貨購物",
+          "refs": {
+            "sub_spots": [
+              "tenjin-shopping"
+            ]
+          }
+        },
+        {
+          "time": "13:00",
+          "activity": "午餐 めんたい重",
+          "refs": {
+            "restaurants": [
+              "mentai-jyu"
+            ]
+          }
+        },
+        {
+          "time": "14:30",
+          "activity": "大名咖啡",
+          "refs": {
+            "restaurants": [
+              "rec-coffee"
+            ]
+          }
+        },
+        {
+          "time": "16:00",
+          "activity": "警固神社 + 水鏡天満宮",
+          "refs": {
+            "sub_spots": [
+              "kego-jinja",
+              "suikyo-tenmangu"
+            ]
+          }
+        },
+        {
+          "time": "17:30",
+          "activity": "散步到中洲",
+          "refs": {
+            "sub_spots": [
+              "nakasu"
+            ]
+          }
+        },
+        {
+          "time": "18:30",
+          "activity": "中洲屋台跑攤",
+          "refs": {
+            "sub_spots": [
+              "nakasu-yatai"
+            ],
+            "restaurants": [
+              "nakasu-nobuyu",
+              "nakasu-koryu"
+            ]
+          }
+        },
+        {
+          "time": "21:00",
+          "activity": "那珂川夜景 + 返程",
+          "refs": {
+            "sub_spots": [
+              "nakasu"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "pikmin_postcards": {
+    "status": "unconfirmed-official",
+    "official_walk": false,
+    "notes": "天神/中洲為福岡代表商業與夜生活區,天神地下街、警固神社、中洲(那珂川)為主要地標,玩家造訪時可能取得地標明信片。目前未發現官方 Postcard Walk 活動。",
+    "recommended_spots_slugs": [
+      "kego-jinja",
+      "suikyo-tenmangu",
+      "tenjin-chikagai",
+      "nakasu-yatai"
+    ],
+    "images": []
+  },
+  "practical_notes": {
+    "peak_seasons": [
+      "5/3–4 博多どんたく(遊行經過天神)",
+      "12/24 平安夜、燈飾週間",
+      "12/31 除夕、1/1–3 初詣",
+      "屋台週五六夜 20:00–22:00"
+    ],
+    "peak_hour_note": "天神商圈週末 14:00–18:00 最擁擠;中洲屋台週五六 20:00 後排隊。冬燈飾期間 12 月夜 18:00–21:00 天神最熱鬧。",
+    "payment": "百貨/大商店可用信用卡(VISA/Master/JCB/AMEX);屋台多為現金/PayPay;地鐵/巴士可用 nimoca/Suica/PASMO/ICOCA。",
+    "wifi": "天神地下街全區有 Free Wi-Fi;百貨、Starbucks 亦提供;中洲屋台街訊號一般。",
+    "weather_clothing": "夏季 30°C+ 悶熱,屋台悶熱要多水;冬季 5–10°C,屋台外用餐需外套。神社需莊重服裝。",
+    "misc": [
+      "屋台現金優先,備 1,000 円札 + 硬幣",
+      "屋台每人低消約 1,500–2,000 円",
+      "警固神社足湯毛巾 100 円可購",
+      "中洲南半段夜間家庭旅客避開,推薦沿那珂川西岸走",
+      "廁所:天神地下街多、乾淨;屋台附近用 Canal City 或川端商店街",
+      "拍屋台徵求店主/客人同意"
+    ]
+  },
+  "nearby_spots": [
+    "hakata",
+    "ohori-fukuoka-castle",
+    "dazaifu"
+  ],
+  "notes_for_planners": "天神/中洲為 area 級景點,含 6 個 sub_spots。核心動線為『天神商圈+地下街 → 警固神社 → 水鏡天満宮 → 中洲屋台街』,半天到一天皆可。與 hakata 相鄰,徒步 15 分互通,可設計『白天博多古蹟 + 傍晚天神商圈 + 夜中洲屋台』的完整動線。屋台是重要體驗,建議至少排 1 個晚上。"
+};
+</script>
+    <script>
+        TripPlanner.hydrateSpot('info.json');
+    </script>
+</body>
+</html>

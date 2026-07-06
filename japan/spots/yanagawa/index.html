@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<!--
+    樣板 v2:景點詳頁(area 或 spot 皆用同一份)
+    - 所有內容區塊有資料才顯示,無資料由 JS 自動隱藏。
+    - 需要 Leaflet(給 sub_spots 迷你地圖)。
+    - 使用方式:複製此檔至 <country>/spots/<slug>/index.html,只需修改:
+        - <title> 中的 {{name_zh}}(或讓 JS 動態替換)
+        - <body class="c-{{country}}">
+        - data-country 值
+        - data-title 值
+-->
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>柳川 — 旅遊規劃</title>
+    <link rel="stylesheet" href="../../../assets/css/common.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+</head>
+<body class="c-japan">
+    <div id="nav" data-root="../../../" data-country="japan" data-title="柳川"></div>
+
+    <div class="container">
+        <!-- 頁首 -->
+        <header class="page-header">
+            <h1 data-field="name_zh">…</h1>
+            <p class="subtitle">
+                <span data-field="name_en"></span>
+                &nbsp;·&nbsp;
+                <span data-field="name_ja" class="muted"></span>
+            </p>
+            <div data-field="tags" style="margin-top:12px;"></div>
+        </header>
+
+        <!-- Area 級照片 hero(v3 新增) -->
+        <section id="photos"></section>
+
+        <!-- 快速導航(JS 自動生成) -->
+        <div id="quick-nav"></div>
+
+        <!-- Alerts(景點提醒 — 置頂顯眼) -->
+        <div id="alerts"></div>
+
+        <!-- 一句話簡介 -->
+        <section class="card">
+            <p data-field="description_short">…</p>
+        </section>
+
+        <!-- 基本資訊 -->
+        <h2 id="s-basic">基本資訊</h2>
+        <table class="info-table">
+            <tr><th>地區</th><td data-field="region"></td></tr>
+            <tr><th>地址</th><td data-field="address"></td></tr>
+            <tr><th>座標</th><td data-field="coordinates"></td></tr>
+            <tr><th>Google Maps</th><td><a data-field="google_maps_link" target="_blank" rel="noopener">在 Google Maps 開啟 ↗</a></td></tr>
+            <tr><th>官方網站</th><td><a data-field="official_url" target="_blank" rel="noopener"></a></td></tr>
+            <tr><th>建議停留</th><td><span data-field="recommended_duration_hours"></span> 小時</td></tr>
+        </table>
+
+        <!-- 區域概觀(area 級) -->
+        <h2 id="s-overview">區域概觀</h2>
+        <section id="overview" class="card"></section>
+
+        <!-- 詳細介紹 -->
+        <h2 id="s-description">詳細介紹</h2>
+        <section class="card">
+            <p data-field="description_long">…</p>
+        </section>
+
+        <!-- 細分景點 + 迷你地圖 -->
+        <h2 id="s-sub-spots">細分景點</h2>
+        <section id="sub-spots"></section>
+
+        <!-- 區內交通 -->
+        <h2 id="s-transportation">區內交通</h2>
+        <section id="transportation"></section>
+
+        <!-- 從主要城市前往 -->
+        <h2 id="s-access-from">從主要城市前往</h2>
+        <section id="access-from"></section>
+
+        <!-- 觀景時段 -->
+        <h2 id="s-viewing-tips">觀景時段建議</h2>
+        <section id="viewing-tips"></section>
+
+        <!-- 季節資訊 -->
+        <h2 id="s-seasonal">季節資訊</h2>
+        <section id="seasonal-calendar"></section>
+
+        <!-- 餐飲推薦 -->
+        <h2 id="s-food">餐飲推薦</h2>
+        <section id="food"></section>
+
+        <!-- 住宿選擇 -->
+        <h2 id="s-lodging">住宿選擇</h2>
+        <section id="lodging"></section>
+
+        <!-- 示範動線 -->
+        <h2 id="s-routes">示範動線</h2>
+        <section id="sample-routes"></section>
+
+        <!-- 皮可敏明信片 -->
+        <h2 id="s-pikmin">🟢 這裡可拿到的皮可敏明信片</h2>
+        <section id="pikmin-postcards"></section>
+
+        <!-- 實用注意 -->
+        <h2 id="s-practical">實用注意</h2>
+        <section id="practical-notes"></section>
+
+        <!-- 資料來源 & 待驗證 -->
+        <details class="foldable">
+            <summary>📚 資料來源與待驗證清單</summary>
+            <div class="foldable-body">
+                <section id="sources"></section>
+            </div>
+        </details>
+
+        <!-- 給規劃者的備註 -->
+        <details class="foldable" id="notes-for-planners">
+            <summary>給規劃者的備註</summary>
+            <div class="foldable-body">
+                <p class="muted"></p>
+            </div>
+        </details>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="../../../assets/js/common.js"></script>
+    <script id="spot-info-inline">
+window.SPOT_INFO = {
+  "meta": {
+    "compiled_date": "2026-07",
+    "currency": "JPY",
+    "language_note": "所有金額為日圓(JPY),除非另註。時間為 24 小時制。",
+    "research_source": "_research.md",
+    "sources": [
+      {
+        "name": "水郷柳川観光(川下り)",
+        "url": "https://kawakudari.com/"
+      },
+      {
+        "name": "御花 公式",
+        "url": "https://ohana.co.jp/"
+      },
+      {
+        "name": "北原白秋 生家記念館",
+        "url": "https://www.hakushu.or.jp/"
+      },
+      {
+        "name": "柳川市 観光公式",
+        "url": "https://www.yanagawa-net.com/"
+      },
+      {
+        "name": "Wikipedia Yanagawa Fukuoka",
+        "url": "https://en.wikipedia.org/wiki/Yanagawa,_Fukuoka"
+      },
+      {
+        "name": "Wikipedia Tachibana Garden",
+        "url": "https://en.wikipedia.org/wiki/Tachibana_Garden"
+      },
+      {
+        "name": "Wikipedia Kitahara Hakushu",
+        "url": "https://en.wikipedia.org/wiki/Kitahara_Hakush%C5%AB"
+      }
+    ],
+    "verification_pending": [
+      "2026 年 さげもんめぐり 具體日程(通常 2/中–4/初)。",
+      "川下り 各社 2026 年運航變動。",
+      "御花 2026 年特別公開/展示。",
+      "御忍旅祭 2026 年具體日期。",
+      "こたつ舟 2026 冬季開始日。",
+      "Pikmin Bloom 柳川地區明信片實際圖像。"
+    ]
+  },
+  "slug": "yanagawa",
+  "name_zh": "柳川",
+  "name_en": "Yanagawa",
+  "name_ja": "柳川(やながわ)",
+  "country": "japan",
+  "region": "福岡",
+  "level": "area",
+  "type": [
+    "landmark",
+    "photo-spot",
+    "food",
+    "nature"
+  ],
+  "coordinates": {
+    "lat": 33.1653,
+    "lng": 130.4028
+  },
+  "address": "福岡県柳川市",
+  "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.1653,130.4028",
+  "official_url": "https://www.yanagawa-net.com/",
+  "tags": [
+    "水鄉",
+    "川下り",
+    "御花",
+    "鰻魚蒸籠飯",
+    "北原白秋",
+    "こたつ舟",
+    "泛舟"
+  ],
+  "best_seasons": [
+    "spring",
+    "autumn",
+    "winter"
+  ],
+  "recommended_duration_hours": 6,
+  "description_short": "福岡縣南部水鄉城市,以圍繞舊柳川城的 470 km 掘割水道聞名,川下り(70 分泛舟+船夫吟唱)、御花(國家名勝立花家庭園)、鰻魚蒸籠飯為三大體驗。日本三大水鄉之一。",
+  "description_long": "**柳川(Yanagawa)** 位於福岡縣南部,是筑後平原上的水鄉城市——原為柳川城(1587–1874)的城下町,以圍繞城堡的**掘割(堀割)**(護城河 + 灌溉水道)聞名。今日水道總長約 470 km,其中 21 km 為觀光遊船路線。是**日本三大水鄉**之一(另兩:滋賀縣近江八幡、佐賀縣佐賀城)。\n\n**三大體驗**:\n1. **川下り**(4 km、70 分泛舟)——下百町乘船場出發、船夫竹竿泛舟、吟唱北原白秋作詞的舟謠、窄橋潛行、11-3 月冬季こたつ舟(暖被船體驗);大人乘合船 ¥2,000\n2. **御花**——1738 年立花家(柳川藩主)別邸,松濤園為 1910 年築造的**國家指定名勝**池泉迴遊庭園、西洋館、料亭、旅館,大人入場 ¥1,000\n3. **鰻魚蒸籠飯(せいろ蒸し)**——柳川代表料理、鰻魚+蛋絲+白飯蒸熟裝竹籠、¥2,500–4,500;元祖本吉屋 1681 創業\n\n**其他**:北原白秋生家記念館(童謠之父)、三柱神社(立花家史蹟)、さげもんめぐり(2/中–4/初女兒節吊飾祭)。從福岡天神西鉄特急『水都』直達 47 分、¥860。**柳川-太宰府共通得々きっぷ ¥3,340** 為 CP 最高。",
+  "photos": [
+    {
+      "file": "img/kawakudari.jpg",
+      "caption": "柳川川下り(泛舟)",
+      "credit": "Wikimedia Commons CC BY-SA"
+    },
+    {
+      "file": "img/ohana-garden.jpg",
+      "caption": "御花 松濤園(國家指定名勝)",
+      "credit": "Wikimedia Commons CC BY-SA"
+    },
+    {
+      "file": "img/willow-moat.jpg",
+      "caption": "白壁 & 柳樹沿岸",
+      "credit": "Wikimedia Commons CC BY-SA"
+    },
+    {
+      "file": "img/hakushu-stele.jpg",
+      "caption": "北原白秋 詩碑",
+      "credit": "Wikimedia Commons CC BY-SA"
+    }
+  ],
+  "overview": {
+    "geography": "福岡縣南部筑後平原、有明海沿岸。面積 76.2 km²、人口約 6.5 萬。舊柳川城城下町,水道 470 km 圍繞。",
+    "hub": "西鉄天神大牟田線『西鉄柳川駅』(西鉄福岡→柳川 特急『水都』47 分、¥860)為主要入口。市內下百町乘船場離站徒步 5 分。",
+    "sub_areas": [
+      {
+        "name": "下百町/水路核心",
+        "description": "下百町乘船場、川下り起點"
+      },
+      {
+        "name": "沖端町/御花區",
+        "description": "御花、北原白秋生家、川下り終點"
+      },
+      {
+        "name": "西鉄柳川駅周邊",
+        "description": "餐廳、伴手禮、巴士轉運"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "level": "info",
+      "title": "こたつ舟 11–3 月冬季限定",
+      "date_range": {
+        "start": "2026-11-01",
+        "end": "2027-03-31"
+      },
+      "description": "冬季川下り船內裝暖被『こたつ舟』體驗,11 月起至 3 月末。冬季寒風中泛舟+暖被=柳川冬季特色。運賃同一般乘合船 ¥2,000。"
+    },
+    {
+      "level": "info",
+      "title": "櫻花期/GW/さげもん期川下り需 3 天前訂",
+      "description": "3 月末–4 月初櫻花期、GW、2/中–4/初 さげもんめぐり期間川下り乘合船易滿員,建議 60 日前起 – 前日 17:00 前線上預約 https://kawakudari.com/reserve"
+    }
+  ],
+  "sub_spots": [
+    {
+      "slug": "kawakudari",
+      "name_zh": "柳川川下り",
+      "name_en": "Yanagawa Kawakudari",
+      "coordinates": {
+        "lat": 33.1717,
+        "lng": 130.4028
+      },
+      "address": "福岡県柳川市城隅町 18(下百町乘船場)",
+      "opening_hours": "9:00–17:00 年中無休;乘合船 9:10–15:30 每 30 分一班",
+      "admission_fee": "片道乘合船 大人 2,000 円、小人 1,000 円;U ターン 大人 1,800、小人 900;貸切船 7 名以下 16,000 円",
+      "duration_minutes": 70,
+      "features": [
+        "**日本三大水鄉之一**、下百町→御花前 4 km 泛舟 70 分",
+        "**船夫吟唱古謠**(北原白秋作詞舟唄)、**窄橋潛行**(彎腰讓船穿過極低橋洞)、四季花景",
+        "**11–3 月冬季こたつ舟**(船內裝暖被)、無料送迎巴士下百町↔御花前"
+      ],
+      "bus_access": "西鉄天神大牟田線『西鉄柳川駅』徒步 5 分",
+      "parking": "乘船場附近付費 P、300 円/日",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.1717,130.4028",
+      "official_url": "https://kawakudari.com/",
+      "tags": [
+        "泛舟",
+        "川下り",
+        "船夫吟唱",
+        "こたつ舟",
+        "70 分"
+      ],
+      "pikmin_postcard_hint": true,
+      "thumbnail": "img/kawakudari.jpg",
+      "gallery": [
+        {
+          "file": "img/kawakudari.jpg",
+          "caption": "柳川川下り 全景",
+          "credit": "Wikimedia Commons CC BY-SA"
+        },
+        {
+          "file": "img/willow-moat.jpg",
+          "caption": "白壁 & 柳樹沿岸",
+          "credit": "Wikimedia Commons CC BY-SA"
+        }
+      ],
+      "detailed_description": "柳川川下り(かわくだり)是柳川觀光的核心體驗,是**日本三大水鄉之一**的代表體驗。下百町乘船場出發,沿舊柳川城的**掘割**(護城河 + 灌溉水道)向南航行 4 km、70 分,終點御花前。\n\n**體驗特色**:\n- **船夫吟唱古謠(舟唄)**:多首為北原白秋(柳川出身、日本近代童謠之父)作詞\n- **窄橋潛行**:途中有多座江戶時代的石橋、橋下高度僅 1 m,船夫壓低竹竿讓船通過,遊客需彎腰(戴帽子需暫時取下)\n- **沿岸景色**:白壁土藏、柳樹垂枝、四季花景(2-4 月さげもん飾り、3-4 月櫻花、5-6 月菖蒲、11-12 月紅葉)\n- **11–3 月冬季こたつ舟**:船內裝暖被(こたつ)、寒風中泛舟+溫暖被子的獨特體驗\n\n**料金**:\n- 片道乘合船 大人 2,000 円、小人 1,000 円\n- U ターン(往返)大人 1,800、小人 900\n- 40 分コース(夏季限定)大人 1,800、小人 900\n- 貸切船 7 名以下 16,000 円、8 名以上每人 +2,000\n\n**時刻**:9:10–15:30 每 30 分一班,末班 15:30。\n\n**預約**:https://kawakudari.com/reserve、60 日前起 – 前日 17:00。櫻花期/GW/さげもん期建議 3 天前訂。\n\n**無料送迎巴士**:下百町↔御花前循環、11:30–15:00 每 20–30 分一班、10 分。"
+    },
+    {
+      "slug": "ohana",
+      "name_zh": "御花(舊立花伯爵邸)",
+      "name_en": "Ohana (Former Tachibana Estate)",
+      "coordinates": {
+        "lat": 33.1653,
+        "lng": 130.3956
+      },
+      "address": "福岡県柳川市新外町 1",
+      "opening_hours": "10:00–16:00(入場 –15:30)",
+      "admission_fee": "大人 1,000 円、高校生 500 円、小中生 400 円",
+      "duration_minutes": 90,
+      "features": [
+        "1738 年立花家(柳川藩主)別邸,現為文化財、料亭、旅館併設",
+        "**松濤園**(1910 年築造):**國家指定名勝**,以池為中心、圍繞 280+ 株黑松,借用大海景象的池泉迴遊庭園",
+        "**西洋館**(1910 年立花伯爵時代洋風建築)、大廣間、史料館、料亭鰻魚蒸籠飯 ¥3,300 起"
+      ],
+      "bus_access": "下百町乘船場經川下り 70 分,或西鉄柳川駅巴士 15 分/計程車 10 分",
+      "parking": "免費 P",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.1653,130.3956",
+      "official_url": "https://ohana.co.jp/",
+      "tags": [
+        "立花家",
+        "國家名勝",
+        "松濤園",
+        "料亭",
+        "旅館",
+        "1738"
+      ],
+      "pikmin_postcard_hint": true,
+      "thumbnail": "img/ohana-garden.jpg",
+      "gallery": [
+        {
+          "file": "img/ohana-garden.jpg",
+          "caption": "松濤園(國家指定名勝、1910 築造)",
+          "credit": "Wikimedia Commons CC BY-SA"
+        }
+      ],
+      "detailed_description": "**御花**是 1738 年立花家(柳川藩主)的別邸,原名『集景亭』,因位處『花畑』土地而被居民稱『御花』。江戶時代大名招待用格式建築,現為文化財、料亭、旅館併設綜合設施。\n\n**松濤園(Shoto-en)**:1910 年由第 14 代伯爵立花寬治親手設計、築造的池泉迴遊庭園,以中央池為主體、圍繞約 280 株黑松,借用池中大小島嶼、岩島象徵『大海』的景象。**2011 年指定為國家名勝『立花氏庭園』**。\n\n**西洋館**:1910 年築造的洋風建築,立花伯爵接待外賓用,英國殖民地風混和明治大正時代日本工藝。\n\n**大廣間**:100 疊(約 165 m²)大廣間,江戶時代大名招待格式,可用於婚禮/宴會。\n\n**史料館**:立花家收藏、鎧甲、屏風、書畫、茶道具等 5,000 件遺品。\n\n**料亭 御花**:午餐鰻魚蒸籠飯 ¥3,300 起、會席 ¥5,000+、預約制。\n\n**旅館 御花**:1 泊 25,000+ 円/人 2 食含,住在國家名勝內為極致體驗。\n\n**參拝重點**:松濤園春櫻、秋楓最美;鴨群冬季集中。"
+    },
+    {
+      "slug": "hakushu-house",
+      "name_zh": "北原白秋 生家 & 記念館",
+      "name_en": "Kitahara Hakushu Birthplace & Memorial",
+      "coordinates": {
+        "lat": 33.1656,
+        "lng": 130.3961
+      },
+      "address": "福岡県柳川市沖端町 55-1",
+      "opening_hours": "9:00–17:00(入館 –16:30);無休(除新年)",
+      "admission_fee": "大人 600 円、高校生 450 円、小中生 250 円",
+      "duration_minutes": 45,
+      "features": [
+        "詩人**北原白秋**(1885–1942、日本近代童謠之父)的生家 + 記念館",
+        "**生家**:老舖『油屋』改建古民家、白秋出生地",
+        "『からたちの花』『雨降り』『待ちぼうけ』等童謠背景說明"
+      ],
+      "bus_access": "御花徒步 3 分",
+      "parking": "御花附近共用",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.1656,130.3961",
+      "official_url": "https://www.hakushu.or.jp/",
+      "tags": [
+        "文人紀念",
+        "童謠之父",
+        "生家",
+        "1885"
+      ],
+      "pikmin_postcard_hint": true,
+      "thumbnail": "img/hakushu-stele.jpg",
+      "gallery": [
+        {
+          "file": "img/hakushu-stele.jpg",
+          "caption": "北原白秋 詩碑",
+          "credit": "Wikimedia Commons CC BY-SA"
+        }
+      ]
+    },
+    {
+      "slug": "mihashira-jinja",
+      "name_zh": "三柱神社",
+      "name_en": "Mihashira Shrine",
+      "coordinates": {
+        "lat": 33.1728,
+        "lng": 130.4022
+      },
+      "address": "福岡県柳川市三橋町高畑 323-1",
+      "opening_hours": "境內自由参拝;社務所 9:00–17:00",
+      "admission_fee": "免費",
+      "duration_minutes": 20,
+      "features": [
+        "祭祀立花宗茂(初代柳川藩主)、誾千代(妻)、道雪(父)三柱",
+        "**10 月中『御忍旅祭』**:藩史再現大遊行",
+        "櫻花期夜櫻點燈"
+      ],
+      "bus_access": "西鉄柳川駅徒步 15 分/巴士 5 分",
+      "parking": "免費",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.1728,130.4022",
+      "tags": [
+        "神社",
+        "立花家",
+        "藩史",
+        "御忍旅祭"
+      ]
+    }
+  ],
+  "transportation": {
+    "walk_estimates": [
+      {
+        "from": "西鉄柳川駅",
+        "to": "下百町乘船場",
+        "minutes": 5
+      },
+      {
+        "from": "西鉄柳川駅",
+        "to": "御花",
+        "minutes": 25
+      },
+      {
+        "from": "下百町",
+        "to": "御花(徒步)",
+        "minutes": 25
+      },
+      {
+        "from": "御花",
+        "to": "北原白秋生家",
+        "minutes": 3
+      }
+    ],
+    "taxi": {
+      "starting_fare": 620,
+      "typical_full_loop_fare": "1,000(西鉄柳川駅 → 御花)",
+      "notes": "駅前計程車站,御花↔下百町可用無料送迎巴士"
+    }
+  },
+  "access_from_major_cities": [
+    {
+      "origin": "福岡(天神)",
+      "options": [
+        {
+          "mode": "西鉄天神大牟田線 特急『水都』",
+          "route": "西鉄福岡(天神) → 西鉄柳川",
+          "duration": "47 分",
+          "cost_total": 860,
+          "frequency": "每 30 分一班",
+          "notes": "**推薦、直達、特急運行**"
+        },
+        {
+          "mode": "西鉄天神大牟田線 急行",
+          "duration": "60 分",
+          "cost_total": 860,
+          "notes": "同運賃、班次多"
+        }
+      ]
+    },
+    {
+      "origin": "博多站",
+      "options": [
+        {
+          "mode": "地鐵 + 西鉄",
+          "route": "博多 → 天神 → 西鉄福岡 → 柳川",
+          "duration": "55 分",
+          "cost_total": 1070,
+          "cost_breakdown": "地鐵 210 + 西鉄 860"
+        }
+      ]
+    },
+    {
+      "origin": "太宰府",
+      "options": [
+        {
+          "mode": "西鉄電車",
+          "route": "西鉄太宰府 → 西鉄二日市(轉車)→ 西鉄柳川",
+          "duration": "約 40 分",
+          "cost_total": 630,
+          "notes": "適合太宰府+柳川一日雙點"
+        }
+      ]
+    },
+    {
+      "origin": "共通得々きっぷ(推薦)",
+      "options": [
+        {
+          "mode": "柳川-太宰府共通得々きっぷ",
+          "route": "西鉄福岡(天神) ⇔ 太宰府 & 柳川",
+          "duration": "-",
+          "cost_total": 3340,
+          "notes": "含往返電車 + 川下り + 御花入場 + 太宰府入場料;**CP 最高、¥1,500 以上折扣**"
+        }
+      ]
+    }
+  ],
+  "viewing_tips": [
+    {
+      "title": "拍照重點時段與位置",
+      "icon": "📷",
+      "rows": [
+        {
+          "label": "川下り最佳時段",
+          "value": "早上 9:10 第一班或午後 13:00 之後,人少船夫更閒"
+        },
+        {
+          "label": "御花松濤園",
+          "value": "10:00–11:00 開館後、陽光柔和"
+        },
+        {
+          "label": "夜間さげもん點燈",
+          "value": "2-3 月週末夜、街區裝飾"
+        },
+        {
+          "type": "spots",
+          "label": "推薦機位",
+          "tags": [
+            "川下り 窄橋",
+            "御花松濤園",
+            "白壁 & 柳樹",
+            "北原白秋詩碑",
+            "こたつ舟"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "季節限定體驗",
+      "icon": "🎊",
+      "rows": [
+        {
+          "label": "**さげもんめぐり 2/中–4/初**",
+          "value": "**女兒節吊飾祭**、街區裝飾期"
+        },
+        {
+          "label": "**櫻花 3/末–4/初**",
+          "value": "水道兩岸櫻、川下り最美"
+        },
+        {
+          "label": "菖蒲 6/上–中",
+          "value": "水道菖蒲"
+        },
+        {
+          "label": "**御忍旅祭 10/中**",
+          "value": "藩史再現大遊行"
+        },
+        {
+          "label": "**こたつ舟 11–3 月**",
+          "value": "冬季暖被船體驗"
+        }
+      ]
+    },
+    {
+      "title": "季節人潮指數",
+      "icon": "👥",
+      "rows": [
+        {
+          "type": "bar-chart",
+          "label": "櫻花見頃週末",
+          "percent": 100
+        },
+        {
+          "type": "bar-chart",
+          "label": "さげもん期週末",
+          "percent": 85
+        },
+        {
+          "type": "bar-chart",
+          "label": "GW 4/29–5/6",
+          "percent": 80
+        },
+        {
+          "type": "bar-chart",
+          "label": "菖蒲期週末",
+          "percent": 65
+        },
+        {
+          "type": "bar-chart",
+          "label": "紅葉 & こたつ舟週末",
+          "percent": 60
+        },
+        {
+          "type": "bar-chart",
+          "label": "平常週末",
+          "percent": 40
+        },
+        {
+          "type": "bar-chart",
+          "label": "平常平日",
+          "percent": 15
+        }
+      ],
+      "footnote": "花期週末川下り乘合船易滿員,建議 3 天前線上預約"
+    }
+  ],
+  "seasonal_calendar": [
+    {
+      "month": 1,
+      "themes": [
+        "こたつ舟、冬椿"
+      ],
+      "highlights": "遊客少"
+    },
+    {
+      "month": 2,
+      "themes": [
+        "**さげもんめぐり 2/中–4/初**"
+      ],
+      "highlights": "女兒節吊飾祭"
+    },
+    {
+      "month": 3,
+      "themes": [
+        "桜初 + さげもん"
+      ],
+      "highlights": "3 月末開櫻"
+    },
+    {
+      "month": 4,
+      "themes": [
+        "**桜見頃 + こたつ舟末期**"
+      ],
+      "highlights": "4 月初"
+    },
+    {
+      "month": 5,
+      "themes": [
+        "藤、菖蒲初期、GW"
+      ],
+      "highlights": ""
+    },
+    {
+      "month": 6,
+      "themes": [
+        "**菖蒲見頃 6 上–中**"
+      ],
+      "highlights": "水道菖蒲"
+    },
+    {
+      "month": 7,
+      "themes": [
+        "夏の川風"
+      ],
+      "highlights": ""
+    },
+    {
+      "month": 8,
+      "themes": [
+        "お盆、水鄉夏祭"
+      ],
+      "highlights": ""
+    },
+    {
+      "month": 9,
+      "themes": [
+        "中秋、彼岸花"
+      ],
+      "highlights": ""
+    },
+    {
+      "month": 10,
+      "themes": [
+        "**御忍旅祭 10/中**"
+      ],
+      "highlights": "藩史再現大遊行"
+    },
+    {
+      "month": 11,
+      "themes": [
+        "**紅葉、こたつ舟開始**"
+      ],
+      "highlights": "御花庭園紅葉"
+    },
+    {
+      "month": 12,
+      "themes": [
+        "冬燈飾、鰻魚重"
+      ],
+      "highlights": "冬季名物"
+    }
+  ],
+  "food": {
+    "specialties": [
+      {
+        "name": "鰻魚蒸籠飯(せいろ蒸し)",
+        "description": "柳川代表料理,鰻魚+蛋絲+白飯蒸熟裝竹籠,¥2,500–4,500"
+      },
+      {
+        "name": "柳川鍋",
+        "description": "泥鰍與牛蒡的鍋料理,傳統家庭菜"
+      },
+      {
+        "name": "有明海海鮮",
+        "description": "牡蠣、海苔、藻類、藻鹽"
+      },
+      {
+        "name": "せいろ蒸し用甘鰻",
+        "description": "與關東関西蒲燒不同的柳川独自口味"
+      }
+    ],
+    "restaurants": [
+      {
+        "id": "moto-yoshiya",
+        "name": "元祖 本吉屋",
+        "type": "鰻魚料理",
+        "signature": "**1681 創業、鰻魚蒸籠飯發源店** せいろ蒸し ¥3,900",
+        "address": "柳川市旭町 69",
+        "notes": "**日本最古的鰻魚蒸籠飯店**、預約優先"
+      },
+      {
+        "id": "wakamatsuya",
+        "name": "若松屋",
+        "type": "鰻魚料理",
+        "signature": "鰻魚重 ¥3,300",
+        "address": "柳川市沖端町",
+        "notes": "1861 創業、老舖"
+      },
+      {
+        "id": "fuki",
+        "name": "富貴",
+        "type": "鰻魚料理",
+        "signature": "鰻魚蒸籠飯 ¥3,500",
+        "notes": "市內名店"
+      },
+      {
+        "id": "ohana-ryotei",
+        "name": "御花 料亭",
+        "type": "高級鰻魚料理",
+        "signature": "鰻魚蒸籠飯 ¥3,300 起、會席 ¥5,000+",
+        "address": "御花內",
+        "notes": "住國家名勝內用餐"
+      }
+    ],
+    "convenience_note": "西鉄柳川駅前有 Family Mart;御花料亭需預約;鰻魚素食者/魚類過敏者請小心。"
+  },
+  "lodging": {
+    "areas": [
+      {
+        "area": "柳川市內(住國家名勝)",
+        "pros": [
+          "清晨/傍晚享受無人柳川",
+          "料亭鰻魚極美食",
+          "住國家名勝的體驗"
+        ],
+        "cons": [
+          "價位高",
+          "距福岡市 47 分需事先安排"
+        ],
+        "recommendations": [
+          {
+            "name": "柳川藩主立花邸 御花",
+            "category": "onsen ryokan",
+            "notes": "料亭附設、¥25,000+/人 2 食含、住國家名勝松濤園旁"
+          },
+          {
+            "name": "柳川温泉 かんぽの宿",
+            "category": "onsen ryokan",
+            "notes": "¥12,000/人 2 食"
+          },
+          {
+            "name": "柳川ホテル 花信風",
+            "category": "hotel",
+            "notes": "¥8,000+ 円"
+          }
+        ]
+      },
+      {
+        "area": "福岡市內(日歸推薦)",
+        "pros": [
+          "西鉄特急 47 分即到",
+          "住宿選擇多"
+        ],
+        "cons": [
+          "日歸無夜柳川"
+        ],
+        "recommendations": [
+          {
+            "name": "見博多/天神景點頁",
+            "category": "hotel",
+            "notes": "**柳川-太宰府共通得々きっぷ ¥3,340** 適合當日往返"
+          }
+        ]
+      }
+    ]
+  },
+  "sample_routes": [
+    {
+      "name": "A. 半日經典(福岡出發)",
+      "duration": "half day",
+      "style": "classic",
+      "stops": [
+        {
+          "time": "09:00",
+          "activity": "天神發西鉄"
+        },
+        {
+          "time": "09:47",
+          "activity": "西鉄柳川駅到、徒步至下百町"
+        },
+        {
+          "time": "10:00",
+          "activity": "川下り(70 分)",
+          "refs": {
+            "sub_spots": [
+              "kawakudari"
+            ]
+          }
+        },
+        {
+          "time": "11:10",
+          "activity": "御花前下船"
+        },
+        {
+          "time": "11:30",
+          "activity": "御花庭園 + 立花史料",
+          "refs": {
+            "sub_spots": [
+              "ohana"
+            ]
+          }
+        },
+        {
+          "time": "12:30",
+          "activity": "御花料亭 鰻魚蒸籠飯午餐",
+          "refs": {
+            "restaurants": [
+              "ohana-ryotei"
+            ]
+          }
+        },
+        {
+          "time": "14:00",
+          "activity": "北原白秋生家",
+          "refs": {
+            "sub_spots": [
+              "hakushu-house"
+            ]
+          }
+        },
+        {
+          "time": "14:30",
+          "activity": "徒步/巴士至駅"
+        },
+        {
+          "time": "15:00",
+          "activity": "返程"
+        }
+      ]
+    },
+    {
+      "name": "B. 太宰府 + 柳川一日雙點(共通券)",
+      "duration": "1 day",
+      "style": "combo",
+      "stops": [
+        {
+          "time": "08:30",
+          "activity": "天神發太宰府ライナー"
+        },
+        {
+          "time": "09:15",
+          "activity": "太宰府天満宮 + 参道(2.5 小時)",
+          "note": "見 dazaifu 頁"
+        },
+        {
+          "time": "12:00",
+          "activity": "太宰府午餐"
+        },
+        {
+          "time": "13:00",
+          "activity": "西鉄太宰府 → 西鉄柳川(40 分)"
+        },
+        {
+          "time": "14:00",
+          "activity": "下百町、川下り",
+          "refs": {
+            "sub_spots": [
+              "kawakudari"
+            ]
+          }
+        },
+        {
+          "time": "15:20",
+          "activity": "御花庭園 + 記念館",
+          "note": "1.5 小時",
+          "refs": {
+            "sub_spots": [
+              "ohana",
+              "hakushu-house"
+            ]
+          }
+        },
+        {
+          "time": "17:00",
+          "activity": "返程"
+        }
+      ]
+    },
+    {
+      "name": "C. 冬季こたつ舟 + 溫泉",
+      "duration": "1 day",
+      "style": "onsen",
+      "stops": [
+        {
+          "time": "10:00",
+          "activity": "抵柳川"
+        },
+        {
+          "time": "10:30",
+          "activity": "こたつ舟(1 小時 15 分)",
+          "refs": {
+            "sub_spots": [
+              "kawakudari"
+            ]
+          }
+        },
+        {
+          "time": "12:00",
+          "activity": "元祖本吉屋鰻魚蒸籠飯",
+          "refs": {
+            "restaurants": [
+              "moto-yoshiya"
+            ]
+          }
+        },
+        {
+          "time": "14:00",
+          "activity": "御花庭園",
+          "refs": {
+            "sub_spots": [
+              "ohana"
+            ]
+          }
+        },
+        {
+          "time": "15:30",
+          "activity": "柳川温泉かんぽの宿日歸溫泉"
+        },
+        {
+          "time": "17:30",
+          "activity": "返程"
+        }
+      ]
+    }
+  ],
+  "pikmin_postcards": {
+    "status": "unconfirmed-official",
+    "official_walk": false,
+    "notes": "柳川為福岡代表水鄉,川下り、御花、北原白秋生家為主要地標,玩家造訪時可能取得地標明信片。",
+    "recommended_spots_slugs": [
+      "kawakudari",
+      "ohana",
+      "hakushu-house"
+    ],
+    "images": []
+  },
+  "practical_notes": {
+    "peak_seasons": [
+      "**櫻花見頃 3/末–4/初 週末**(年度最擁擠)",
+      "**さげもんめぐり 2/中–4/初 週末**",
+      "GW 4/29–5/6",
+      "菖蒲期 6/上–中",
+      "紅葉 & こたつ舟 11 月中–12 月"
+    ],
+    "peak_hour_note": "花期/GW/さげもん期川下り 3 天前訂;週末乘合船易滿員。川下り期間廁所有限,上船前完成。",
+    "payment": "大部分現金 & 信用卡;御花全部可用;共通得々きっぷ需西鉄站購買。",
+    "wifi": "西鉄柳川駅、御花有 Wi-Fi;川下り船上訊號一般。",
+    "weather_clothing": "こたつ舟冬季暖被但船外仍寒;夏日船上通風、備防曬帽;鰻魚料理正式店禁短褲/涼鞋。",
+    "misc": [
+      "**柳川-太宰府共通得々きっぷ ¥3,340**——CP 最高組合(含往返電車 + 川下り + 御花 + 太宰府入場)",
+      "櫻花期/GW/さげもん期川下り需 3 天前訂",
+      "こたつ舟 11–3 月才有,秋冬季特殊體驗",
+      "窄橋潛行時需彎腰,帽子/眼鏡固定好",
+      "廁所:西鉄柳川駅、御花、御花前巴士站附近",
+      "鰻魚為主食,素食者/魚類過敏者需另找餐廳"
+    ]
+  },
+  "nearby_spots": [
+    "dazaifu",
+    "hakata",
+    "tenjin-nakasu"
+  ],
+  "notes_for_planners": "柳川為 area 級景點,含 4 個 sub_spots。核心動線為『西鉄柳川駅 → 下百町川下り → 御花 → 北原白秋生家 → 返程』半天完成。**強烈推薦柳川-太宰府共通得々きっぷ ¥3,340**(含電車來回+川下り+御花+太宰府),為 CP 最高的福岡趟次組合。11–3 月冬季こたつ舟為特殊體驗;3/末–4/初櫻花為年度亮點,需 3 天前訂船。"
+};
+</script>
+    <script>
+        TripPlanner.hydrateSpot('info.json');
+    </script>
+</body>
+</html>

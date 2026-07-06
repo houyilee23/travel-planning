@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<!--
+    樣板 v2:景點詳頁(area 或 spot 皆用同一份)
+    - 所有內容區塊有資料才顯示,無資料由 JS 自動隱藏。
+    - 需要 Leaflet(給 sub_spots 迷你地圖)。
+    - 使用方式:複製此檔至 <country>/spots/<slug>/index.html,只需修改:
+        - <title> 中的 {{name_zh}}(或讓 JS 動態替換)
+        - <body class="c-{{country}}">
+        - data-country 值
+        - data-title 值
+-->
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>百道濱 — 旅遊規劃</title>
+    <link rel="stylesheet" href="../../../assets/css/common.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+</head>
+<body class="c-japan">
+    <div id="nav" data-root="../../../" data-country="japan" data-title="百道濱"></div>
+
+    <div class="container">
+        <!-- 頁首 -->
+        <header class="page-header">
+            <h1 data-field="name_zh">…</h1>
+            <p class="subtitle">
+                <span data-field="name_en"></span>
+                &nbsp;·&nbsp;
+                <span data-field="name_ja" class="muted"></span>
+            </p>
+            <div data-field="tags" style="margin-top:12px;"></div>
+        </header>
+
+        <!-- Area 級照片 hero(v3 新增) -->
+        <section id="photos"></section>
+
+        <!-- 快速導航(JS 自動生成) -->
+        <div id="quick-nav"></div>
+
+        <!-- Alerts(景點提醒 — 置頂顯眼) -->
+        <div id="alerts"></div>
+
+        <!-- 一句話簡介 -->
+        <section class="card">
+            <p data-field="description_short">…</p>
+        </section>
+
+        <!-- 基本資訊 -->
+        <h2 id="s-basic">基本資訊</h2>
+        <table class="info-table">
+            <tr><th>地區</th><td data-field="region"></td></tr>
+            <tr><th>地址</th><td data-field="address"></td></tr>
+            <tr><th>座標</th><td data-field="coordinates"></td></tr>
+            <tr><th>Google Maps</th><td><a data-field="google_maps_link" target="_blank" rel="noopener">在 Google Maps 開啟 ↗</a></td></tr>
+            <tr><th>官方網站</th><td><a data-field="official_url" target="_blank" rel="noopener"></a></td></tr>
+            <tr><th>建議停留</th><td><span data-field="recommended_duration_hours"></span> 小時</td></tr>
+        </table>
+
+        <!-- 區域概觀(area 級) -->
+        <h2 id="s-overview">區域概觀</h2>
+        <section id="overview" class="card"></section>
+
+        <!-- 詳細介紹 -->
+        <h2 id="s-description">詳細介紹</h2>
+        <section class="card">
+            <p data-field="description_long">…</p>
+        </section>
+
+        <!-- 細分景點 + 迷你地圖 -->
+        <h2 id="s-sub-spots">細分景點</h2>
+        <section id="sub-spots"></section>
+
+        <!-- 區內交通 -->
+        <h2 id="s-transportation">區內交通</h2>
+        <section id="transportation"></section>
+
+        <!-- 從主要城市前往 -->
+        <h2 id="s-access-from">從主要城市前往</h2>
+        <section id="access-from"></section>
+
+        <!-- 觀景時段 -->
+        <h2 id="s-viewing-tips">觀景時段建議</h2>
+        <section id="viewing-tips"></section>
+
+        <!-- 季節資訊 -->
+        <h2 id="s-seasonal">季節資訊</h2>
+        <section id="seasonal-calendar"></section>
+
+        <!-- 餐飲推薦 -->
+        <h2 id="s-food">餐飲推薦</h2>
+        <section id="food"></section>
+
+        <!-- 住宿選擇 -->
+        <h2 id="s-lodging">住宿選擇</h2>
+        <section id="lodging"></section>
+
+        <!-- 示範動線 -->
+        <h2 id="s-routes">示範動線</h2>
+        <section id="sample-routes"></section>
+
+        <!-- 皮可敏明信片 -->
+        <h2 id="s-pikmin">🟢 這裡可拿到的皮可敏明信片</h2>
+        <section id="pikmin-postcards"></section>
+
+        <!-- 實用注意 -->
+        <h2 id="s-practical">實用注意</h2>
+        <section id="practical-notes"></section>
+
+        <!-- 資料來源 & 待驗證 -->
+        <details class="foldable">
+            <summary>📚 資料來源與待驗證清單</summary>
+            <div class="foldable-body">
+                <section id="sources"></section>
+            </div>
+        </details>
+
+        <!-- 給規劃者的備註 -->
+        <details class="foldable" id="notes-for-planners">
+            <summary>給規劃者的備註</summary>
+            <div class="foldable-body">
+                <p class="muted"></p>
+            </div>
+        </details>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="../../../assets/js/common.js"></script>
+    <script id="spot-info-inline">
+window.SPOT_INFO = {
+  "meta": {
+    "compiled_date": "2026-07",
+    "currency": "JPY",
+    "language_note": "所有金額為日圓(JPY),除非另註。時間為 24 小時制。",
+    "research_source": "_research.md",
+    "sources": [
+      {
+        "name": "福岡塔 公式",
+        "url": "https://www.fukuokatower.co.jp/"
+      },
+      {
+        "name": "BOSS E・ZO FUKUOKA 公式",
+        "url": "https://e-zofukuoka.com/"
+      },
+      {
+        "name": "福岡市博物館",
+        "url": "https://museum.city.fukuoka.jp/"
+      },
+      {
+        "name": "Hilton Fukuoka Sea Hawk",
+        "url": "https://www.hilton-fukuoka.com/"
+      },
+      {
+        "name": "福岡 SoftBank Hawks",
+        "url": "https://www.softbankhawks.co.jp/"
+      },
+      {
+        "name": "Wikipedia Fukuoka Tower",
+        "url": "https://en.wikipedia.org/wiki/Fukuoka_Tower"
+      },
+      {
+        "name": "Wikipedia Fukuoka Dome",
+        "url": "https://en.wikipedia.org/wiki/Fukuoka_Dome"
+      }
+    ],
+    "verification_pending": [
+      "福岡塔 2026 冬燈飾具體開始日(通常 11 月末)。",
+      "PayPay Dome 2026 Hawks 主場賽程。",
+      "BOSS E・ZO 2026 新設施。",
+      "teamLab Forest 2026 展覽內容更新。",
+      "Pikmin Bloom 百道地區明信片實際圖像。",
+      "福岡市博物館夜間開館 2027 年是否延續。"
+    ]
+  },
+  "slug": "momochi",
+  "name_zh": "百道濱",
+  "name_en": "Momochi Seaside",
+  "name_ja": "百道浜(ももちはま)",
+  "country": "japan",
+  "region": "福岡",
+  "level": "area",
+  "type": [
+    "landmark",
+    "museum",
+    "nature",
+    "shopping",
+    "photo-spot",
+    "theme-park"
+  ],
+  "coordinates": {
+    "lat": 33.594,
+    "lng": 130.357
+  },
+  "address": "福岡県福岡市早良區/中央區百道浜/地行浜",
+  "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.5940,130.3570",
+  "official_url": "https://www.fukuokatower.co.jp/",
+  "tags": [
+    "福岡塔",
+    "PayPay Dome",
+    "BOSS E・ZO",
+    "海濱",
+    "國寶金印",
+    "現代地標",
+    "夜景"
+  ],
+  "best_seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+  ],
+  "recommended_duration_hours": 8,
+  "description_short": "福岡市西部海濱人工區,坐擁 234 m 日本最高海浜塔『福岡塔』、日本最大球場『PayPay Dome』+ 娛樂設施『BOSS E・ZO』、國寶金印所在的『福岡市博物館』、與 1 km 白沙人工海灘。",
+  "description_long": "**百道濱(Momochihama)** 位於福岡市早良區/中央區,博多灣南岸,是 1989 年『Yokatopia 89 亞太博覽會』後開發的填海人工區。1 km 海岸線上現代地標密集:**福岡塔**(234 m,日本最高海浜塔、8,000 片半反射鏡外牆)、**みずほ PayPay ドーム**(1993 年開場,日本第一座可開放式屋頂球場,福岡軟銀鷹主場)、**BOSS E・ZO FUKUOKA**(2020 開業複合娛樂,含 teamLab Forest、王貞治博物館、屋頂雲霄飛車)、**Hilton Fukuoka Sea Hawk**(141 m 貝殼型五星酒店)、**福岡市博物館**(收藏國寶金印『漢委奴國王』)、**Seaside Momochi Seaside Park**(1 km 白沙海濱、海水浴 7–8 月)。\n\n適合半天到 1 天,可與 Hawks 職棒賽事、teamLab 數位藝術、國寶博物館、海景散步、塔頂夜景組合。從博多/天神/福岡機場均有直達巴士 20–45 分。",
+  "photos": [
+    {
+      "file": "img/fukuoka-tower.jpg",
+      "caption": "福岡塔(234 m、日本最高海浜塔)",
+      "credit": "Wikimedia Commons CC BY-SA"
+    },
+    {
+      "file": "img/paypay-dome.jpg",
+      "caption": "みずほ PayPay Dome 福岡",
+      "credit": "Wikimedia Commons CC BY-SA"
+    },
+    {
+      "file": "img/seaside-momochi.jpg",
+      "caption": "Seaside Momochi 海濱公園",
+      "credit": "Wikimedia Commons CC BY-SA"
+    },
+    {
+      "file": "img/fukuoka-tower-night.jpg",
+      "caption": "福岡塔夜景",
+      "credit": "Wikimedia Commons CC BY-SA"
+    },
+    {
+      "file": "img/tower-illumination.jpg",
+      "caption": "福岡塔紅色燈飾",
+      "credit": "Wikimedia Commons CC BY-SA"
+    }
+  ],
+  "overview": {
+    "geography": "博多灣南岸填海人工區,1 km 海岸線密集現代地標,徒步串連塔+球場+博物館+海灘 1.5 小時可完成。",
+    "hub": "巴士『福岡タワー南口』直達博多/天神/機場;地鐵『唐人町』或『西新』站徒步 15 分。",
+    "sub_areas": [
+      {
+        "name": "福岡塔一帶",
+        "description": "福岡塔 234 m、Seaside Momochi 海濱公園、福岡市博物館(徒步 5 分互通)"
+      },
+      {
+        "name": "地行浜(Jigyohama)",
+        "description": "PayPay Dome、BOSS E・ZO、Hilton Sea Hawk(三者相鄰、徒步 2 分)"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "level": "info",
+      "title": "PayPay Dome 賽事日周邊擁擠",
+      "description": "福岡軟銀鷹(SoftBank Hawks)3–10 月主場賽事日,周邊 3 km 內塞車嚴重、住宿早滿、餐廳排隊。行前查詢 https://www.softbankhawks.co.jp/ 賽程,若無看球需求,可避開賽事日參訪。",
+      "affects_sub_spots": [
+        "paypay-dome",
+        "boss-e-zo"
+      ]
+    },
+    {
+      "level": "info",
+      "title": "Seaside Momochi 海水浴 7/1–8/31 期間限定",
+      "date_range": {
+        "start": "2026-07-01",
+        "end": "2026-08-31"
+      },
+      "description": "海水浴場開放期間 7/1–8/31、8:30–17:30 有救生員與淋浴。其他時期沙灘可散步但無設施運作。",
+      "affects_sub_spots": [
+        "seaside-momochi"
+      ]
+    }
+  ],
+  "sub_spots": [
+    {
+      "slug": "fukuoka-tower",
+      "name_zh": "福岡塔",
+      "name_en": "Fukuoka Tower",
+      "coordinates": {
+        "lat": 33.5936,
+        "lng": 130.3517
+      },
+      "address": "福岡県福岡市早良區百道浜 2-3-26",
+      "opening_hours": "9:30–22:00(最終入場 21:30)",
+      "admission_fee": "大人 800 円、中小学生 500 円、幼兒(4 歲以上)200 円、65 歳以上 720 円、團體(15+ 人)720 円",
+      "duration_minutes": 60,
+      "features": [
+        "1989 年開業,234 m 高,**日本最高海浜塔**;8,000 片半反射鏡外牆,三角形斷面",
+        "**123 m 展望室**:360° 眺望福岡市 + 博多灣 + 玄界灘,傍晚日落與夜景最美",
+        "**季節燈飾**:七夕、萬聖、聖誕、新年——夜間點成主題塔身,福岡代表夜景"
+      ],
+      "bus_access": "巴士『福岡タワー南口』直達;地鐵『西新站』徒步 15 分",
+      "parking": "館內駐車場 100 台、30 分 200 円",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.5936,130.3517",
+      "official_url": "https://www.fukuokatower.co.jp/",
+      "tags": [
+        "塔",
+        "234m",
+        "展望",
+        "夜景",
+        "季節燈飾"
+      ],
+      "pikmin_postcard_hint": true,
+      "thumbnail": "img/fukuoka-tower.jpg",
+      "gallery": [
+        {
+          "file": "img/fukuoka-tower.jpg",
+          "caption": "全塔外觀(234 m)",
+          "credit": "Wikimedia Commons CC BY-SA"
+        },
+        {
+          "file": "img/fukuoka-tower-night.jpg",
+          "caption": "夜景",
+          "credit": "Wikimedia Commons CC BY-SA"
+        },
+        {
+          "file": "img/tower-illumination.jpg",
+          "caption": "紅色燈飾",
+          "credit": "Wikimedia Commons CC BY-SA"
+        }
+      ],
+      "detailed_description": "福岡塔 1989 年開業,是 Yokatopia 89 亞太博覽會的紀念塔,234 m 高、**日本最高海浜塔**、日本第 8 高塔。三角形斷面設計,8,000 片半反射鏡外牆,白天反射天空與周邊景觀,夜間亮起 LED 燈飾。\n\n**123 m 展望室**(3F、5F):360° 眺望福岡市街、博多灣、玄界灘、糸島半島。晴日西北望能看見遠方能古島與宗像大島。展望室內有咖啡廳輕食、紀念品店。\n\n**戀人展望台**(4F):情侶南京鎖景點,鎖上寫戀人姓名,象徵永結同心。\n\n**夜間點燈**是福岡塔最著名體驗——季節主題:\n- 1 月 新年金色\n- 2 月 情人節愛心\n- 3 月 春櫻粉\n- 6 月 七夕天の川\n- 10 月 萬聖橘\n- 11 月末–1 月 **聖誕燈飾**(塔身點成聖誕樹圖案,福岡代表冬季景觀)\n\n**建議造訪時間**:日落前後 30 分(黃昏+燈亮的『黃金時刻』)。網路預售可折 ¥50–100。"
+    },
+    {
+      "slug": "paypay-dome",
+      "name_zh": "みずほ PayPay Dome 福岡",
+      "name_en": "Mizuho PayPay Dome Fukuoka",
+      "coordinates": {
+        "lat": 33.5951,
+        "lng": 130.3625
+      },
+      "address": "福岡県福岡市中央區地行浜 2-2-2",
+      "opening_hours": "各賽事/演唱會不同;館內導覽 9:00–17:00(非賽期)",
+      "admission_fee": "賽事票依座位、¥1,500–15,000;館內導覽 大人 2,500 円",
+      "duration_minutes": 180,
+      "features": [
+        "1993 年開場,**日本第一座可開放式屋頂球場**,容納野球 40,178 人",
+        "**福岡軟銀鷹(SoftBank Hawks)主場**——職棒 12 冠隊,3–10 月主場賽事",
+        "**日本最大球場之一**,演唱會用時 52,500 人"
+      ],
+      "bus_access": "地鐵空港線『唐人町站』3 番出口徒步 15 分;巴士『Hawks Town 前』",
+      "parking": "館內駐車場、賽事日易滿",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.5951,130.3625",
+      "official_url": "https://www.softbankhawks.co.jp/stadium/",
+      "tags": [
+        "球場",
+        "SoftBank Hawks",
+        "職棒",
+        "開放式屋頂",
+        "40000 人"
+      ],
+      "pikmin_postcard_hint": true,
+      "thumbnail": "img/paypay-dome.jpg",
+      "gallery": [
+        {
+          "file": "img/paypay-dome.jpg",
+          "caption": "みずほ PayPay Dome 全景",
+          "credit": "Wikimedia Commons CC BY-SA"
+        }
+      ]
+    },
+    {
+      "slug": "boss-e-zo",
+      "name_zh": "BOSS E・ZO FUKUOKA",
+      "name_en": "BOSS E・ZO FUKUOKA",
+      "coordinates": {
+        "lat": 33.596,
+        "lng": 130.362
+      },
+      "address": "福岡県福岡市中央區地行浜 2-2-6",
+      "opening_hours": "各設施不同,大約平日 11:00–19:00、假日 10:00–19:00;FOODHALL 10:30–21:30",
+      "admission_fee": "各設施單票 700–2,600 円,セット券可折扣",
+      "duration_minutes": 240,
+      "features": [
+        "2020 年開業,7 樓複合娛樂設施,PayPay Dome 相鄰",
+        "**teamLab Forest 福岡**(5F、¥2,600 起)、王貞治棒球博物館(4F、¥700)",
+        "**絕景 3 兄弟**(8F 屋頂):すべZO 100 m 溜滑梯 40 m 高 ¥1,200、つりZO 懸吊軌道車 ¥1,500、のぼZO"
+      ],
+      "bus_access": "PayPay Dome 相鄰、共用導覽",
+      "parking": "PayPay Dome 停車場共用",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.5960,130.3620",
+      "official_url": "https://e-zofukuoka.com/",
+      "tags": [
+        "娛樂",
+        "teamLab",
+        "屋頂雲霄飛車",
+        "王貞治博物館",
+        "2020"
+      ],
+      "pikmin_postcard_hint": true
+    },
+    {
+      "slug": "fukuoka-city-museum",
+      "name_zh": "福岡市博物館",
+      "name_en": "Fukuoka City Museum",
+      "coordinates": {
+        "lat": 33.5926,
+        "lng": 130.3572
+      },
+      "address": "福岡県福岡市早良區百道浜 3-1-1",
+      "opening_hours": "9:30–17:30(入館 –17:00);2026/7/24–8/23 週五六日祝 + 8/13 木 9:30–20:00;週一休(祝日則翌日)、12/28–1/4 休",
+      "admission_fee": "常設展+企画展共通 大人 200 円、大高生 150 円、中學生以下免費",
+      "duration_minutes": 90,
+      "features": [
+        "**國寶『金印』「漢委奴國王」**——西元 57 年後漢光武帝賜倭奴国王,1784 年志賀島出土",
+        "常設展主題『FUKUOKA アジアに生きた都市と人びと』:福岡歷史文化通史",
+        "2026 夏季夜間開館(7/24–8/23 週五六日祝 + 8/13)"
+      ],
+      "bus_access": "地鐵『西新站』徒步 12 分",
+      "parking": "館內駐車場",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.5926,130.3572",
+      "official_url": "https://museum.city.fukuoka.jp/",
+      "tags": [
+        "博物館",
+        "國寶金印",
+        "常設展",
+        "週一休"
+      ],
+      "pikmin_postcard_hint": true
+    },
+    {
+      "slug": "hilton-seahawk",
+      "name_zh": "Hilton Fukuoka Sea Hawk",
+      "name_en": "Hilton Fukuoka Sea Hawk",
+      "coordinates": {
+        "lat": 33.5943,
+        "lng": 130.3625
+      },
+      "address": "福岡県福岡市中央區地行浜 2-2-3",
+      "opening_hours": "24 小時(酒店);觀景 Bar Sirius 17:00–24:00",
+      "admission_fee": "入館免費;住宿 15,000+ 円",
+      "duration_minutes": 60,
+      "features": [
+        "1995 年開業,**141 m 高、35 層貝殼型建築**,福岡代表性五星酒店",
+        "1,053 客室、海景 & 城市景",
+        "**35F Bar Sirius**:福岡最高酒吧,可俯瞰海濱夜景"
+      ],
+      "bus_access": "PayPay Dome 相鄰、共用導覽",
+      "parking": "館內付費 P",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.5943,130.3625",
+      "official_url": "https://www.hilton-fukuoka.com/",
+      "tags": [
+        "酒店",
+        "141m",
+        "五星",
+        "35F Bar",
+        "海景"
+      ]
+    },
+    {
+      "slug": "seaside-momochi",
+      "name_zh": "Seaside Momochi 海濱公園",
+      "name_en": "Seaside Momochi Seaside Park",
+      "coordinates": {
+        "lat": 33.594,
+        "lng": 130.36
+      },
+      "address": "福岡県福岡市早良區/中央區沿岸",
+      "opening_hours": "24 小時(散步);海水浴場 6 月末–8 月末 8:30–17:30",
+      "admission_fee": "免費;海水浴 & 陽傘另計",
+      "duration_minutes": 60,
+      "features": [
+        "1 km 人工白沙海灘,海水浴 7–8 月開放,救生員 & 淋浴",
+        "**Marizon**(半島型婚禮教堂),海景婚禮聖地",
+        "沙灘排球場(免費)、觀景台;從此拍福岡塔+海景組合"
+      ],
+      "bus_access": "福岡塔徒步 3 分",
+      "parking": "沿岸付費 P",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.5940,130.3600",
+      "tags": [
+        "海濱",
+        "沙灘",
+        "海水浴",
+        "婚禮聖地",
+        "免費"
+      ],
+      "pikmin_postcard_hint": true,
+      "thumbnail": "img/seaside-momochi.jpg",
+      "gallery": [
+        {
+          "file": "img/seaside-momochi.jpg",
+          "caption": "Seaside Momochi 海濱公園",
+          "credit": "Wikimedia Commons CC BY-SA"
+        }
+      ]
+    }
+  ],
+  "transportation": {
+    "walk_estimates": [
+      {
+        "from": "西新駅",
+        "to": "福岡塔",
+        "minutes": 15
+      },
+      {
+        "from": "唐人町駅",
+        "to": "PayPay Dome",
+        "minutes": 15
+      },
+      {
+        "from": "福岡塔",
+        "to": "福岡市博物館",
+        "minutes": 8
+      },
+      {
+        "from": "福岡塔",
+        "to": "海濱公園",
+        "minutes": 3
+      },
+      {
+        "from": "海濱公園",
+        "to": "PayPay Dome",
+        "minutes": 10
+      },
+      {
+        "from": "PayPay Dome",
+        "to": "BOSS E・ZO",
+        "minutes": 1
+      },
+      {
+        "from": "BOSS E・ZO",
+        "to": "Hilton Sea Hawk",
+        "minutes": 2
+      }
+    ],
+    "taxi": {
+      "starting_fare": 690,
+      "typical_full_loop_fare": "1,500–2,000(博多站 → 福岡塔)",
+      "notes": "PayPay Dome 賽事日周邊車潮多,建議提早搭巴士或走路"
+    }
+  },
+  "access_from_major_cities": [
+    {
+      "origin": "博多站",
+      "options": [
+        {
+          "mode": "西鉄巴士 306 / 312",
+          "route": "博多バスターミナル 6 番乘場 → 福岡タワー南口",
+          "duration": "約 25 分",
+          "cost_total": 250,
+          "frequency": "10–20 分一班",
+          "notes": "最直接方式"
+        }
+      ]
+    },
+    {
+      "origin": "天神",
+      "options": [
+        {
+          "mode": "西鉄巴士 W1 / W2 / 302",
+          "route": "天神高速バスターミナル 1A → 福岡タワー南口",
+          "duration": "約 20 分",
+          "cost_total": 240,
+          "frequency": "10 分一班"
+        }
+      ]
+    },
+    {
+      "origin": "福岡機場",
+      "options": [
+        {
+          "mode": "西鉄巴士 139",
+          "route": "福岡機場 1・2 航廈 → 福岡タワー南口",
+          "duration": "約 45 分",
+          "cost_total": 480,
+          "notes": "行李少直達方便"
+        },
+        {
+          "mode": "地鐵 + 巴士",
+          "route": "福岡機場 → 地鐵空港線 → 唐人町 → 巴士",
+          "duration": "約 30–35 分",
+          "cost_total": 400,
+          "notes": "轉車一次"
+        }
+      ]
+    }
+  ],
+  "viewing_tips": [
+    {
+      "title": "拍照重點時段與位置",
+      "icon": "📷",
+      "rows": [
+        {
+          "label": "福岡塔展望",
+          "value": "日落前後 30 分(黃昏+夜景切換的黃金時刻)"
+        },
+        {
+          "label": "海濱公園",
+          "value": "早晨/傍晚陽光柔和,拍福岡塔倒影海面"
+        },
+        {
+          "label": "夜景",
+          "value": "22:00 前塔身點燈+ Hilton Sea Hawk 側面燈飾"
+        },
+        {
+          "type": "spots",
+          "label": "推薦機位",
+          "tags": [
+            "福岡塔 123m 展望室",
+            "海濱公園拍塔",
+            "Marizon 半島",
+            "35F Bar Sirius"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "季節主題",
+      "icon": "🌸",
+      "rows": [
+        {
+          "label": "春 3-5 月",
+          "value": "櫻花期(附近西公園)、Hawks 主場開賽"
+        },
+        {
+          "label": "夏 7-8 月",
+          "value": "**海水浴 7/1–8/31**、塔七夕點燈、博物館夜間開館"
+        },
+        {
+          "label": "秋 9-11 月",
+          "value": "Hawks Climax Series、塔中秋燈飾"
+        },
+        {
+          "label": "冬 12-1 月",
+          "value": "**塔耶誕燈飾**(福岡代表冬季景觀)"
+        }
+      ]
+    },
+    {
+      "title": "季節人潮指數",
+      "icon": "👥",
+      "rows": [
+        {
+          "type": "bar-chart",
+          "label": "PayPay Dome 賽事日",
+          "percent": 100
+        },
+        {
+          "type": "bar-chart",
+          "label": "12/24 耶誕",
+          "percent": 95
+        },
+        {
+          "type": "bar-chart",
+          "label": "7-8 月海水浴週末",
+          "percent": 80
+        },
+        {
+          "type": "bar-chart",
+          "label": "GW",
+          "percent": 65
+        },
+        {
+          "type": "bar-chart",
+          "label": "平常週末",
+          "percent": 40
+        },
+        {
+          "type": "bar-chart",
+          "label": "平常平日",
+          "percent": 20
+        }
+      ],
+      "footnote": "賽事日確認 https://www.softbankhawks.co.jp/;若無看球需求可避開"
+    }
+  ],
+  "seasonal_calendar": [
+    {
+      "month": 1,
+      "themes": [
+        "新年"
+      ],
+      "highlights": "福岡塔新年點燈"
+    },
+    {
+      "month": 2,
+      "themes": [
+        "節分"
+      ],
+      "highlights": "塔情人節愛心燈"
+    },
+    {
+      "month": 3,
+      "themes": [
+        "春櫻"
+      ],
+      "highlights": "西公園櫻花(近)"
+    },
+    {
+      "month": 4,
+      "themes": [
+        "Hawks 主場開賽"
+      ],
+      "highlights": "PayPay Dome 開幕戰"
+    },
+    {
+      "month": 5,
+      "themes": [
+        "GW"
+      ],
+      "highlights": "海濱人潮開始"
+    },
+    {
+      "month": 6,
+      "themes": [
+        "梅雨"
+      ],
+      "highlights": "Hawks 交流戰"
+    },
+    {
+      "month": 7,
+      "themes": [
+        "**海水浴 7/1–8/31**"
+      ],
+      "highlights": "塔七夕點燈"
+    },
+    {
+      "month": 8,
+      "themes": [
+        "博物館夜間開館"
+      ],
+      "highlights": "7/24–8/23 週五六日祝 –20:00"
+    },
+    {
+      "month": 9,
+      "themes": [
+        "Hawks Climax Series"
+      ],
+      "highlights": "塔中秋燈飾"
+    },
+    {
+      "month": 10,
+      "themes": [
+        "Halloween"
+      ],
+      "highlights": "塔萬聖橘燈"
+    },
+    {
+      "month": 11,
+      "themes": [
+        "燈飾週間開始"
+      ],
+      "highlights": "塔冬燈飾 11 月末開始"
+    },
+    {
+      "month": 12,
+      "themes": [
+        "**塔耶誕燈飾**"
+      ],
+      "highlights": "塔身點成聖誕樹圖案,福岡代表冬季景觀"
+    }
+  ],
+  "food": {
+    "specialties": [
+      {
+        "name": "塔內限定商品",
+        "description": "福岡塔紀念品 & 限定咖啡"
+      }
+    ],
+    "restaurants": [
+      {
+        "id": "tower-cafe",
+        "name": "福岡塔展望室 Café",
+        "type": "咖啡/輕食",
+        "signature": "海景午餐",
+        "address": "福岡塔 3F",
+        "notes": "含展望票"
+      },
+      {
+        "id": "e-zo-foodhall",
+        "name": "BOSS E・ZO 1F FOODHALL",
+        "type": "多國料理",
+        "signature": "多店集合",
+        "address": "BOSS E・ZO 1F",
+        "notes": "10:30–21:30"
+      },
+      {
+        "id": "sirius-bar",
+        "name": "35F Bar Sirius",
+        "type": "酒吧/夜景",
+        "signature": "福岡最高酒吧",
+        "address": "Hilton Sea Hawk 35F",
+        "notes": "17:00–24:00"
+      },
+      {
+        "id": "hilton-tori",
+        "name": "中華 桃李",
+        "type": "粵菜",
+        "signature": "點心/北京烤鴨",
+        "address": "Hilton Sea Hawk",
+        "notes": ""
+      },
+      {
+        "id": "hilton-mahoroba",
+        "name": "鉄板燒 まほろば",
+        "type": "鉄板燒",
+        "address": "Hilton Sea Hawk",
+        "notes": "海景"
+      }
+    ],
+    "convenience_note": "PayPay Dome 賽事日 3F フードコート集中人潮;非賽事日 BOSS E・ZO FOODHALL 為主要選擇。"
+  },
+  "lodging": {
+    "areas": [
+      {
+        "area": "百道海濱(高級)",
+        "pros": [
+          "海景 & 城市景",
+          "五星服務",
+          "PayPay Dome 賽事日近"
+        ],
+        "cons": [
+          "房價高",
+          "離博多/天神稍遠"
+        ],
+        "recommendations": [
+          {
+            "name": "Hilton Fukuoka Sea Hawk",
+            "category": "hotel",
+            "notes": "15,000+ 円,141 m 貝殼建築、35F Bar"
+          },
+          {
+            "name": "福岡塔ホテル (Momochi Sea Palace)",
+            "category": "hotel",
+            "notes": "8,000+ 円,海景中價位"
+          }
+        ]
+      },
+      {
+        "area": "西新/唐人町周邊(經濟)",
+        "pros": [
+          "地鐵便利",
+          "價位親民"
+        ],
+        "cons": [
+          "需徒步 15 分至海濱"
+        ],
+        "recommendations": [
+          {
+            "name": "東橫 Inn 西新站前",
+            "category": "business hotel",
+            "notes": "6,000+ 円,西新地鐵 3 分"
+          }
+        ]
+      }
+    ]
+  },
+  "sample_routes": [
+    {
+      "name": "A. 半日海濱景觀",
+      "duration": "half day",
+      "style": "classic",
+      "stops": [
+        {
+          "time": "10:00",
+          "activity": "巴士至福岡タワー南口"
+        },
+        {
+          "time": "10:15",
+          "activity": "Seaside Momochi 海濱散步",
+          "refs": {
+            "sub_spots": [
+              "seaside-momochi"
+            ]
+          }
+        },
+        {
+          "time": "11:00",
+          "activity": "福岡塔展望",
+          "refs": {
+            "sub_spots": [
+              "fukuoka-tower"
+            ],
+            "restaurants": [
+              "tower-cafe"
+            ]
+          }
+        },
+        {
+          "time": "12:30",
+          "activity": "塔內午餐 or FOODHALL",
+          "refs": {
+            "restaurants": [
+              "tower-cafe",
+              "e-zo-foodhall"
+            ]
+          }
+        },
+        {
+          "time": "14:00",
+          "activity": "福岡市博物館(國寶金印)",
+          "refs": {
+            "sub_spots": [
+              "fukuoka-city-museum"
+            ]
+          }
+        },
+        {
+          "time": "16:00",
+          "activity": "返程"
+        }
+      ]
+    },
+    {
+      "name": "B. 全日 Hawks 迷體驗(有比賽日)",
+      "duration": "1 day",
+      "style": "sports",
+      "stops": [
+        {
+          "time": "09:00",
+          "activity": "福岡塔展望",
+          "refs": {
+            "sub_spots": [
+              "fukuoka-tower"
+            ]
+          }
+        },
+        {
+          "time": "11:00",
+          "activity": "BOSS E・ZO 王貞治博物館 + teamLab Forest",
+          "refs": {
+            "sub_spots": [
+              "boss-e-zo"
+            ]
+          }
+        },
+        {
+          "time": "13:00",
+          "activity": "FOODHALL 午餐",
+          "refs": {
+            "restaurants": [
+              "e-zo-foodhall"
+            ]
+          }
+        },
+        {
+          "time": "14:00",
+          "activity": "BOSS E・ZO 屋頂絕景 3 兄弟",
+          "refs": {
+            "sub_spots": [
+              "boss-e-zo"
+            ]
+          }
+        },
+        {
+          "time": "17:00",
+          "activity": "みずほ PayPay Dome 賽事(18:00 開賽)",
+          "refs": {
+            "sub_spots": [
+              "paypay-dome"
+            ]
+          }
+        },
+        {
+          "time": "22:00",
+          "activity": "Hilton Sea Hawk 35F Bar 夜景",
+          "refs": {
+            "sub_spots": [
+              "hilton-seahawk"
+            ],
+            "restaurants": [
+              "sirius-bar"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "C. 家庭親子半日",
+      "duration": "half day",
+      "style": "family",
+      "stops": [
+        {
+          "time": "10:00",
+          "activity": "福岡市博物館(金印教學)",
+          "refs": {
+            "sub_spots": [
+              "fukuoka-city-museum"
+            ]
+          }
+        },
+        {
+          "time": "11:30",
+          "activity": "Seaside Momochi 沙灘遊玩",
+          "refs": {
+            "sub_spots": [
+              "seaside-momochi"
+            ]
+          }
+        },
+        {
+          "time": "12:30",
+          "activity": "塔內午餐",
+          "refs": {
+            "restaurants": [
+              "tower-cafe"
+            ]
+          }
+        },
+        {
+          "time": "14:00",
+          "activity": "福岡塔展望",
+          "refs": {
+            "sub_spots": [
+              "fukuoka-tower"
+            ]
+          }
+        },
+        {
+          "time": "15:30",
+          "activity": "BOSS E・ZO teamLab Forest(數位藝術)",
+          "refs": {
+            "sub_spots": [
+              "boss-e-zo"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "pikmin_postcards": {
+    "status": "unconfirmed-official",
+    "official_walk": false,
+    "notes": "百道濱為福岡代表現代地標區,福岡塔、PayPay Dome、海濱公園為主要地標,玩家造訪時可能取得地標明信片。目前未發現官方 Postcard Walk 活動。",
+    "recommended_spots_slugs": [
+      "fukuoka-tower",
+      "paypay-dome",
+      "seaside-momochi",
+      "fukuoka-city-museum",
+      "boss-e-zo"
+    ],
+    "images": []
+  },
+  "practical_notes": {
+    "peak_seasons": [
+      "PayPay Dome 賽事日(3–10 月週末最擁擠)",
+      "12/24 耶誕(福岡塔燈飾)",
+      "海水浴 7-8 月週末",
+      "GW 4/29–5/6",
+      "新年 12/31–1/3"
+    ],
+    "peak_hour_note": "PayPay Dome 賽事日周邊 3 km 塞車、住宿早滿、餐廳排隊;福岡塔賽事日+週末 15:00–20:00 展望室需排 30 分。",
+    "payment": "塔/博物館/E・ZO/Hilton 皆可信用卡;PayPay 全區支援;巴士現金 & IC 卡(nimoca/Suica)。",
+    "wifi": "福岡塔、E・ZO、Hilton、博物館內皆有 Free Wi-Fi。",
+    "weather_clothing": "夏季 30°C+ 悶熱、防曬;冬季 5–10°C 海邊風大需外套。展望塔冷氣強,備薄外套。",
+    "misc": [
+      "福岡塔展望票網路預售可折 ¥50–100",
+      "teamLab Forest 需線上預約時段",
+      "PayPay Dome 賽事票 3 個月前開賣,熱門席位當日搶不到",
+      "海水浴場只有 7/1–8/31 開放救生員/淋浴",
+      "廁所:塔內、博物館、E・ZO、Hilton 皆免費乾淨",
+      "巴士 IC 卡(nimoca/Suica)可用"
+    ]
+  },
+  "nearby_spots": [
+    "ohori-fukuoka-castle",
+    "tenjin-nakasu",
+    "hakata"
+  ],
+  "notes_for_planners": "百道濱為 area 級景點,含 6 個 sub_spots。核心動線為『福岡塔 → 海濱公園 → 福岡市博物館 → PayPay Dome/BOSS E・ZO』3–4 小時完成。若逢 SoftBank Hawks 賽事日可加碼看球(3–10 月),不然可搭 BOSS E・ZO teamLab Forest 或屋頂絕景 3 兄弟。冬季 11/末–1 月福岡塔耶誕燈飾為必看夜景。"
+};
+</script>
+    <script>
+        TripPlanner.hydrateSpot('info.json');
+    </script>
+</body>
+</html>

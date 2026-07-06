@@ -1,0 +1,457 @@
+{
+    "meta": {
+        "compiled_date": "2026-07",
+        "currency": "JPY",
+        "language_note": "所有金額為日圓(JPY),除非另註。時間為 24 小時制。",
+        "research_source": "_research.md",
+        "sources": [
+            { "name": "糸島観光協会 つなぐ糸島", "url": "https://kanko-itoshima.jp/" },
+            { "name": "白糸の滝 公式", "url": "https://shiraitonotaki.jp/" },
+            { "name": "櫻井神社 公式", "url": "https://sakuraijinja.com/" },
+            { "name": "伊都菜彩", "url": "https://ja-itosaisai.com/" },
+            { "name": "Wikipedia Itoshima", "url": "https://en.wikipedia.org/wiki/Itoshima" },
+            { "name": "Wikipedia Sakurai Shrine", "url": "https://en.wikipedia.org/wiki/Sakurai_Shrine_(Itoshima)" }
+        ],
+        "verification_pending": [
+            "2026 年カキ小屋各家開放日程。",
+            "芥屋の大門遊覽船 2026 年運航日程。",
+            "白糸の滝 2026 年そうめん流し具體開設日。",
+            "櫻井神社 岩戸開き 2026/7/2 具體儀式時間。",
+            "Pikmin Bloom 糸島地區明信片實際圖像。",
+            "Palm Beach、SUNSET Road 咖啡 2026 年新開店家。"
+        ]
+    },
+
+    "slug": "itoshima",
+    "name_zh": "糸島半島",
+    "name_en": "Itoshima Peninsula",
+    "name_ja": "糸島(いとしま)",
+    "country": "japan",
+    "region": "福岡",
+    "level": "area",
+    "type": ["nature", "photo-spot", "shrine", "food", "landmark"],
+    "coordinates": { "lat": 33.6111, "lng": 130.1944 },
+    "address": "福岡県糸島市",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.6111,130.1944",
+    "official_url": "https://kanko-itoshima.jp/",
+    "tags": ["半島", "夕陽", "夫婦岩", "白鳥居", "自駕", "海岸咖啡", "カキ小屋"],
+    "best_seasons": ["spring", "summer", "autumn"],
+    "recommended_duration_hours": 6,
+
+    "description_short": "福岡縣西部半島城市,三面環海+背振山脈,以『夫婦岩夕陽』『白鳥居』『海岸咖啡自駕線』『冬季カキ小屋』聞名,近年被日本雜誌選為『日本最美海岸線』。",
+    "description_long": "**糸島(Itoshima)** 是福岡縣西部的半島城市,面積 216 km²、人口約 10 萬。三面被玄界灘與唐津灣環繞、內陸有背振山脈,以『海景+夕陽+特色小店+島嶼慢活』聞名。近年被日本雜誌選為『日本最美海岸線』與『魅力都市』,吸引福岡市民與海外遊客週末小旅行。\n\n**核心景點**:桜井二見ヶ浦(**日本渚 100 選**、夫婦岩+白鳥居+夕陽的經典 3 景、6/22 夏至夕陽正好從兩石之間沉落)、白糸の滝(落差 24 m、夏季そうめん流し家庭親子人氣)、櫻井神社(2023 年指定國家重要文化財、每年 7/2 唯一開放岩戸宮內部)、伊都菜彩(全國第一大農產物直賣所)、SUNSET Road(15 km 海岸公路 + 咖啡店密集)、芥屋の大門(日本三大玄武岩海蝕洞)。\n\n**自駕最方便**——公共交通班次少,福岡市 40 分自駕即到。半天到 1 天可完成半島環繞。冬季 11-3 月為カキ小屋(牡蠣屋)特別體驗,¥1,500/人吃到飽。",
+
+    "photos": [
+        { "file": "img/meotoiwa-torii.jpg", "caption": "桜井二見ヶ浦 夫婦岩 & 白鳥居", "credit": "Wikimedia Commons CC BY-SA" },
+        { "file": "img/futamigaura.jpg", "caption": "二見ヶ浦海景", "credit": "Wikimedia Commons CC BY-SA" },
+        { "file": "img/sakurai-romon.jpg", "caption": "櫻井神社 楼門", "credit": "Wikimedia Commons CC BY-SA" },
+        { "file": "img/sakurai-torii.jpg", "caption": "櫻井神社 鳥居", "credit": "Wikimedia Commons CC BY-SA" },
+        { "file": "img/sakurai-futamigaura.jpg", "caption": "桜井二見ヶ浦 廣景", "credit": "Wikimedia Commons CC BY-SA" }
+    ],
+
+    "overview": {
+        "geography": "福岡縣西部半島,面積 216 km²、人口約 10 萬。三面環海(玄界灘+唐津灣)、內陸背振山脈。海岸線約 100 km、以砂灘+奇石聞名。",
+        "hub": "**自駕最方便**——福岡市 40 分。公共交通:JR 筑肥線『筑前前原駅』(博多 40 分、¥580)為起點,昭和自動車 バス至海岸景點。",
+        "sub_areas": [
+            { "name": "北岸海岸線", "description": "桜井二見ヶ浦、白鳥居、櫻井神社、Palm Beach、芥屋の大門、SUNSET Road" },
+            { "name": "半島中心", "description": "筑前前原駅(交通樞紐)、伊都菜彩(產地直賣所)、糸島バーガー" },
+            { "name": "南部山區", "description": "白糸の滝、可也山、背振山地登山" }
+        ]
+    },
+
+    "alerts": [
+        {
+            "level": "info",
+            "title": "夏至夕陽 2026/6/22 前後 二見ヶ浦絕景",
+            "date_range": { "start": "2026-06-18", "end": "2026-06-26" },
+            "description": "6 月夏至前後,夕陽正好從夫婦岩兩石之間沉落,是糸島年度最經典景色。當日下午 15:00 後停車場滿載,建議 13:00–14:00 抵達佔位。",
+            "affects_sub_spots": ["sakurai-futamigaura"]
+        },
+        {
+            "level": "info",
+            "title": "櫻井神社 岩戸開き 2026/7/2 一年一度",
+            "date_range": { "start": "2026-07-02", "end": "2026-07-02" },
+            "description": "岩戸宮平時非公開,每年 7/2 岩戸開き神事後 04:30–19:00 特別開放內部拝観。糸島宗教史地重要體驗,建議此日安排。",
+            "affects_sub_spots": ["sakurai-shrine"]
+        },
+        {
+            "level": "info",
+            "title": "カキ小屋冬季限定 11–3 月",
+            "date_range": { "start": "2026-11-01", "end": "2027-03-31" },
+            "description": "糸島冬季名物『カキ小屋』(牡蠣屋)僅 11–3 月開放,¥1,500/人食べ放題現烤カキ。4-10 月無此體驗。"
+        }
+    ],
+
+    "sub_spots": [
+        {
+            "slug": "sakurai-futamigaura",
+            "name_zh": "桜井二見ヶ浦 & 夫婦岩",
+            "name_en": "Sakurai Futamigaura & Meotoiwa",
+            "coordinates": { "lat": 33.6389, "lng": 130.1889 },
+            "address": "福岡県糸島市志摩桜井",
+            "opening_hours": "24 小時(海岸公開)",
+            "admission_fee": "免費;二見ヶ浦駐車場 300 円/時",
+            "duration_minutes": 60,
+            "features": [
+                "**日本渚 100 選**,糸島代表性夕陽景點",
+                "**夫婦岩**:海中巨石(男岩 11.8 m、女岩 11.2 m)以 30 m 長、1 t 重巨大注連繩相連;**白鳥居**立於岸上",
+                "**6/22 夏至前後夕陽正好從兩石之間沉落**,年度經典;舊曆 16 日晨 6:00–7:30 滿月從中間升起"
+            ],
+            "bus_access": "JR 筑前前原駅巴士『二見ヶ浦線』40 分、¥580;自駕 20 分",
+            "parking": "糸島市営 47 台、300 円/時、24 小時、車長 5 m/寬 2.3 m/2 t 內。滿位時 PALM BEACH THE GARDENS 步行 10 分",
+            "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.6389,130.1889",
+            "official_url": "https://kanko-itoshima.jp/spot/sakuraihutamigaura/",
+            "tags": ["夫婦岩", "白鳥居", "夕陽", "日本渚百選", "夏至"],
+            "pikmin_postcard_hint": true,
+            "thumbnail": "img/meotoiwa-torii.jpg",
+            "gallery": [
+                { "file": "img/meotoiwa-torii.jpg", "caption": "夫婦岩 & 白鳥居", "credit": "Wikimedia Commons CC BY-SA" },
+                { "file": "img/futamigaura.jpg", "caption": "二見ヶ浦海景", "credit": "Wikimedia Commons CC BY-SA" },
+                { "file": "img/sakurai-futamigaura.jpg", "caption": "桜井二見ヶ浦 廣景", "credit": "Wikimedia Commons CC BY-SA" }
+            ],
+            "detailed_description": "桜井二見ヶ浦是糸島最著名的景點,**日本渚 100 選**。與伊勢的二見浦(著名日出景)相對,此處以**夕陽二見浦**知名。\n\n**夫婦岩(Meotoiwa)**:離岸 150 m 的海中 2 座巨石,男岩(右)高 11.8 m、女岩(左)高 11.2 m,以 30 m 長、直徑 50 cm、1 t 重的巨大注連繩相連(每年 5 月更換)。\n\n**白鳥居**:岸上有白色鳥居,與海中夫婦岩相對,是二見ヶ浦最具代表性的攝影構圖:『白鳥居 + 夫婦岩 + 夕陽』3 景合一。\n\n**夏至夕陽**:6/22 前後夏至日,夕陽正好從夫婦岩兩石之間沉落,是年度最經典景色。當日下午 15:00 後停車場滿載,建議 13:00–14:00 抵達佔位。\n\n**滿月夜景**:舊曆 16 日晨 6:00–7:30,滿月從夫婦岩中間升起,是攝影師的隱藏名時。\n\n**周邊**:Palm Beach The Gardens(海邊複合設施、餐廳、咖啡)、糸島 Bekere(麵包店、海景座)。"
+        },
+        {
+            "slug": "shiraito-falls",
+            "name_zh": "白糸の滝",
+            "name_en": "Shiraito no Taki",
+            "coordinates": { "lat": 33.5236, "lng": 130.2278 },
+            "address": "福岡県糸島市白糸",
+            "opening_hours": "9:00–17:00;7-8 月至 18:00;12–3 月週三休",
+            "admission_fee": "免費(そうめん流し ¥800 起)",
+            "duration_minutes": 90,
+            "features": [
+                "標高 500 m、落差 24 m 瀑布,環境省名水百選候補",
+                "**夏季 6–9 月そうめん流し**(流水麵 ¥800 起,家庭親子人氣)、瀧見水車、ふれあいの里 4 家茶屋",
+                "秋楓(11 月中–下)、冬雪(偶爾)"
+            ],
+            "bus_access": "JR 筑前前原駅計程車 30 分/自駕 25 分(市中心方向逆行)",
+            "parking": "免費、200 台",
+            "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.5236,130.2278",
+            "official_url": "https://shiraitonotaki.jp/",
+            "tags": ["瀑布", "そうめん流し", "夏季消暑", "紅葉"],
+            "pikmin_postcard_hint": true
+        },
+        {
+            "slug": "sakurai-shrine",
+            "name_zh": "櫻井神社 & 櫻井大神宮",
+            "name_en": "Sakurai Shrine",
+            "coordinates": { "lat": 33.6122, "lng": 130.1908 },
+            "address": "福岡県糸島市志摩桜井 4227",
+            "opening_hours": "境內自由参拝;授与所 9:00–17:00;岩戸宮 7/2 04:30–19:00 一年一次",
+            "admission_fee": "免費;御朱印 500 円",
+            "duration_minutes": 30,
+            "features": [
+                "1632 年福岡藩 2 代藩主黒田忠之創建",
+                "**本殿 2023/9/25 指定為國家重要文化財**",
+                "**岩戸宮**:古墳上覆屋頂獨特構造,平時非公開,每年 7/2 唯一開放內部拝観"
+            ],
+            "bus_access": "桜井二見ヶ浦徒步 25 分/自駕 5 分",
+            "parking": "免費、20 台",
+            "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.6122,130.1908",
+            "official_url": "https://sakuraijinja.com/",
+            "tags": ["神社", "重要文化財", "岩戸宮", "1632", "御朱印"],
+            "pikmin_postcard_hint": true,
+            "thumbnail": "img/sakurai-romon.jpg",
+            "gallery": [
+                { "file": "img/sakurai-romon.jpg", "caption": "楼門", "credit": "Wikimedia Commons CC BY-SA" },
+                { "file": "img/sakurai-torii.jpg", "caption": "大神宮 鳥居", "credit": "Wikimedia Commons CC BY-SA" }
+            ]
+        },
+        {
+            "slug": "ito-saisai",
+            "name_zh": "伊都菜彩",
+            "name_en": "Ito-Saisai Farmer's Market",
+            "coordinates": { "lat": 33.5533, "lng": 130.2094 },
+            "address": "福岡県糸島市浦志 515-3",
+            "opening_hours": "9:00–18:00,元旦休",
+            "admission_fee": "免費入場",
+            "duration_minutes": 45,
+            "features": [
+                "JA 糸島直營產地直銷市場",
+                "**全國第一大農產物直賣所**(來場人數 & 銷售額)",
+                "糸島產蔬菜/水果/海鮮/加工品便宜新鮮;糸島の卵、カキ、糸島豚為必買"
+            ],
+            "bus_access": "JR 筑前前原駅徒步 15 分或計程車 5 分",
+            "parking": "免費、600 台",
+            "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.5533,130.2094",
+            "tags": ["直賣所", "糸島農產", "全國第一", "伴手禮"]
+        },
+        {
+            "slug": "keya-no-oto",
+            "name_zh": "芥屋の大門",
+            "name_en": "Keya no Ōto",
+            "coordinates": { "lat": 33.6503, "lng": 130.1553 },
+            "address": "福岡県糸島市志摩芥屋",
+            "opening_hours": "遊覽船 3–11 月營業;冬季停航",
+            "admission_fee": "海岸免費;遊覽船大人 1,000 円、25 分",
+            "duration_minutes": 45,
+            "features": [
+                "玄武岩海蝕洞、**日本三大玄武岩洞之一**",
+                "洞高 64 m、寬 10 m、深 90 m,只能從船遊",
+                "**國家指定天然記念物**"
+            ],
+            "bus_access": "JR 筑前前原駅巴士 40 分/自駕 30 分",
+            "parking": "免費、100 台",
+            "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.6503,130.1553",
+            "tags": ["海蝕洞", "玄武岩", "遊覽船", "國家天然記念物"],
+            "pikmin_postcard_hint": true
+        },
+        {
+            "slug": "sunset-road",
+            "name_zh": "SUNSET Road(志摩海岸)",
+            "name_en": "Sunset Road (Shima Coast)",
+            "coordinates": { "lat": 33.6444, "lng": 130.1700 },
+            "address": "福岡県糸島市志摩北岸",
+            "opening_hours": "24 小時公路;店家 10:00–18:00 為主",
+            "admission_fee": "免費散步;各店家個別收費",
+            "duration_minutes": 180,
+            "features": [
+                "糸島北岸志摩~芥屋一帶約 15 km 海岸公路,咖啡/雜貨小店密集",
+                "**糸島 Palm Beach**(白沙灘 + 咖啡)、**可也山**(小富士山、365 m)、**鎖天使**(網紅打卡點)",
+                "自駕漫遊路線,建議 2–4 小時停留"
+            ],
+            "bus_access": "自駕為主,巴士班次少",
+            "parking": "各景點/店家附設",
+            "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.6444,130.1700",
+            "tags": ["海岸公路", "自駕", "咖啡店", "雜貨", "白沙灘"],
+            "pikmin_postcard_hint": true
+        }
+    ],
+
+    "transportation": {
+        "walk_estimates": [
+            { "from": "筑前前原駅", "to": "伊都菜彩", "minutes": 15 },
+            { "from": "桜井二見ヶ浦", "to": "櫻井神社", "minutes": 25 },
+            { "from": "白糸の滝入口", "to": "瀑布", "minutes": 5 }
+        ],
+        "taxi": {
+            "starting_fare": 690,
+            "typical_full_loop_fare": "半日包車 4h ¥15,000、全日 8h ¥28,000",
+            "notes": "**自駕最方便**;無租車推薦包車半日;JR 筑前前原駅前計程車站"
+        }
+    },
+
+    "access_from_major_cities": [
+        {
+            "origin": "博多站",
+            "options": [
+                {
+                    "mode": "自駕(推薦)",
+                    "route": "博多 → 西九州自動車道 → 糸島",
+                    "duration": "40 分",
+                    "cost": "無過路費(免費區段)",
+                    "notes": "**最方便**,適合半島環繞"
+                },
+                {
+                    "mode": "JR 筑肥線",
+                    "route": "博多 → 筑前前原",
+                    "duration": "40 分",
+                    "cost_total": 580,
+                    "frequency": "每 15–30 分一班",
+                    "notes": "轉巴士至景點,班次少"
+                }
+            ]
+        },
+        {
+            "origin": "天神",
+            "options": [
+                {
+                    "mode": "地鐵 + JR 直通",
+                    "route": "天神 → 地鐵空港線 → JR 筑肥線 → 筑前前原",
+                    "duration": "40 分",
+                    "cost_total": 580,
+                    "notes": "直通轉車便利、不需買 2 張票"
+                }
+            ]
+        },
+        {
+            "origin": "福岡機場",
+            "options": [
+                {
+                    "mode": "地鐵 + JR 直通",
+                    "route": "福岡機場 → 地鐵空港線 → JR 筑肥線 → 筑前前原",
+                    "duration": "60 分",
+                    "cost_total": 800
+                }
+            ]
+        }
+    ],
+
+    "viewing_tips": [
+        {
+            "title": "拍照重點時段與位置",
+            "icon": "📷",
+            "rows": [
+                { "label": "桜井二見ヶ浦夕陽", "value": "日落前 30–60 分抵達;夏至(6/22)前後最經典" },
+                { "label": "芥屋の大門遊覽船", "value": "上午 10:00 / 11:30 班次" },
+                { "label": "白糸の滝", "value": "早上 9:00 開園立即進、光線最柔" },
+                { "label": "SUNSET Road", "value": "傍晚 17:00–18:00 咖啡+夕陽" },
+                { "type": "spots", "label": "推薦機位", "tags": ["白鳥居+夫婦岩", "SUNSET Road", "櫻井神社楼門", "芥屋の大門", "Palm Beach"] }
+            ]
+        },
+        {
+            "title": "季節主題",
+            "icon": "🌸",
+            "rows": [
+                { "label": "**夏至夕陽 6/22 前後**", "value": "**年度亮點**、二見ヶ浦夫婦岩之間夕陽沉落" },
+                { "label": "**櫻井神社岩戸開き 7/2**", "value": "**一年一次**、岩戸宮唯一開放內部拝観" },
+                { "label": "そうめん流し 6-9 月", "value": "白糸の滝夏季消暑" },
+                { "label": "紅葉 11 月中–下", "value": "白糸の滝、櫻井神社" },
+                { "label": "**カキ小屋 11-3 月**", "value": "**冬季名物**、¥1,500/人食べ放題" }
+            ]
+        },
+        {
+            "title": "季節人潮指數",
+            "icon": "👥",
+            "rows": [
+                { "type": "bar-chart", "label": "夏至夕陽週末(6/中–下)", "percent": 100 },
+                { "type": "bar-chart", "label": "岩戸開き 7/2", "percent": 85 },
+                { "type": "bar-chart", "label": "カキ小屋 冬週末", "percent": 75 },
+                { "type": "bar-chart", "label": "そうめん流し 夏週末", "percent": 70 },
+                { "type": "bar-chart", "label": "GW", "percent": 65 },
+                { "type": "bar-chart", "label": "平常週末", "percent": 40 },
+                { "type": "bar-chart", "label": "平常平日", "percent": 15 }
+            ],
+            "footnote": "夏至夕陽當日下午 15:00 後停車場滿載,建議 13:00–14:00 抵達"
+        }
+    ],
+
+    "seasonal_calendar": [
+        { "month": 1, "themes": ["寒椿、水仙、カキ小屋"], "highlights": "冬季カキ小屋高峰" },
+        { "month": 2, "themes": ["梅、椿、カキ小屋"], "highlights": "" },
+        { "month": 3, "themes": ["桜(部分)、カキ小屋末期"], "highlights": "" },
+        { "month": 4, "themes": ["桜見頃"], "highlights": "可也山、二見ヶ浦周邊" },
+        { "month": 5, "themes": ["藤、GW"], "highlights": "" },
+        { "month": 6, "themes": ["**夏至夕陽 6/22 前後**"], "highlights": "二見ヶ浦夫婦岩夏至絕景" },
+        { "month": 7, "themes": ["**櫻井神社 岩戸開き 7/2**"], "highlights": "岩戸宮唯一內部拝観" },
+        { "month": 8, "themes": ["白糸の滝 そうめん流し"], "highlights": "消暑首選" },
+        { "month": 9, "themes": ["秋涼、そうめん流し末期"], "highlights": "" },
+        { "month": 10, "themes": ["秋櫻"], "highlights": "部分區域" },
+        { "month": 11, "themes": ["**紅葉、カキ小屋開始**"], "highlights": "白糸の滝、櫻井神社" },
+        { "month": 12, "themes": ["冬椿、カキ小屋"], "highlights": "" }
+    ],
+
+    "food": {
+        "specialties": [
+            { "name": "糸島の卵", "description": "濃厚黃、伴手禮首選,伊都菜彩販售" },
+            { "name": "糸島豚", "description": "高品質豚肉料理,ハンバーグ/焼肉" },
+            { "name": "カキ(牡蠣)", "description": "冬季 11 月–4 月,カキ小屋現烤 ¥1,500/人食べ放題" },
+            { "name": "糸島うどん", "description": "半島名物、平打太麵" }
+        ],
+        "restaurants": [
+            { "id": "kaki-koya-nakamura", "name": "カキ小屋 中村(福ノ浦)", "type": "牡蠣屋", "signature": "現烤カキ 食べ放題 ¥1,500/人", "address": "糸島市志摩", "notes": "**冬季 11–3 月限定**,糸島最大カキ小屋" },
+            { "id": "itoshima-burger", "name": "糸島ハンバーグ", "type": "漢堡排", "signature": "糸島豚ハンバーグ ¥1,500", "notes": "糸島豚使用" },
+            { "id": "bootsa-coffee", "name": "BOOTSA COFFEE", "type": "咖啡", "signature": "海景咖啡", "address": "Palm Beach 附近", "notes": "SUNSET Road 代表店" },
+            { "id": "coffee-house", "name": "THE COFFEE HOUSE", "type": "咖啡 + 雜貨", "signature": "設計型咖啡", "notes": "" },
+            { "id": "green-coffee", "name": "カフェ Green Coffee", "type": "咖啡 + 早午餐", "signature": "早午餐 ¥800", "address": "白鳥居近", "notes": "" },
+            { "id": "le-chalet", "name": "手作りアイス Le Chalet", "type": "冰淇淋", "signature": "糸島手工冰 ¥500", "notes": "" }
+        ],
+        "convenience_note": "**伊都菜彩為糸島最大伴手禮購入點**;半島公路加油站少,自駕前福岡市加滿油。"
+    },
+
+    "lodging": {
+        "areas": [
+            {
+                "area": "糸島半島(海景型)",
+                "pros": ["海景 & 夕陽", "早/晚遊客少"],
+                "cons": ["交通不便", "餐飲選擇少於福岡市"],
+                "recommendations": [
+                    { "name": "The Luigans Spa & Resort", "category": "hotel", "notes": "5 星海濱度假村、離糸島東側、25,000+ 円" },
+                    { "name": "Kushizaki Cape Hotel", "category": "hotel", "notes": "海邊小型 hotel、10,000+ 円" },
+                    { "name": "糸島 SDGs Village 地球 MIRAI Glamping", "category": "luxury glamping", "notes": "海景 Glamping、20,000+ 円" },
+                    { "name": "民宿 志摩の家", "category": "guesthouse", "notes": "6,000/晚" }
+                ]
+            },
+            {
+                "area": "福岡市內(日歸推薦)",
+                "pros": ["交通便利、選擇多"],
+                "cons": ["需自駕/包車來回"],
+                "recommendations": [
+                    { "name": "見博多/天神景點頁", "category": "hotel", "notes": "推薦以福岡市為住宿據點" }
+                ]
+            }
+        ]
+    },
+
+    "sample_routes": [
+        {
+            "name": "A. 半日海岸自駕(推薦)",
+            "duration": "half day",
+            "style": "sunset",
+            "stops": [
+                { "time": "12:00", "activity": "福岡市發自駕" },
+                { "time": "12:45", "activity": "抵達桜井二見ヶ浦、白鳥居 + 夫婦岩", "refs": { "sub_spots": ["sakurai-futamigaura"] } },
+                { "time": "13:30", "activity": "午餐 Palm Beach 咖啡", "refs": { "restaurants": ["bootsa-coffee"] } },
+                { "time": "14:30", "activity": "櫻井神社", "refs": { "sub_spots": ["sakurai-shrine"] } },
+                { "time": "15:15", "activity": "芥屋の大門遊覽船", "refs": { "sub_spots": ["keya-no-oto"] } },
+                { "time": "16:30", "activity": "SUNSET Road 咖啡巡禮", "refs": { "sub_spots": ["sunset-road"], "restaurants": ["coffee-house"] } },
+                { "time": "18:00", "activity": "二見ヶ浦夕陽(6-8 月延後至 19:00)", "refs": { "sub_spots": ["sakurai-futamigaura"] } },
+                { "time": "19:00", "activity": "返程" }
+            ]
+        },
+        {
+            "name": "B. 全日(含白糸の滝)",
+            "duration": "1 day",
+            "style": "explore",
+            "stops": [
+                { "time": "09:00", "activity": "福岡市發" },
+                { "time": "09:45", "activity": "白糸の滝 + そうめん流し", "note": "2 小時", "refs": { "sub_spots": ["shiraito-falls"] } },
+                { "time": "12:00", "activity": "伊都菜彩午餐 + 買菜", "refs": { "sub_spots": ["ito-saisai"] } },
+                { "time": "13:30", "activity": "櫻井神社", "refs": { "sub_spots": ["sakurai-shrine"] } },
+                { "time": "14:15", "activity": "桜井二見ヶ浦", "note": "2 小時、拍照", "refs": { "sub_spots": ["sakurai-futamigaura"] } },
+                { "time": "16:15", "activity": "芥屋の大門遊覽船", "refs": { "sub_spots": ["keya-no-oto"] } },
+                { "time": "17:30", "activity": "SUNSET Road", "refs": { "sub_spots": ["sunset-road"] } },
+                { "time": "18:30", "activity": "夕陽 + 返程", "refs": { "sub_spots": ["sakurai-futamigaura"] } }
+            ]
+        },
+        {
+            "name": "C. 夕陽攝影特化(夏至為佳)",
+            "duration": "half day",
+            "style": "photo-tour",
+            "stops": [
+                { "time": "15:00", "activity": "出發自駕(依季節)" },
+                { "time": "16:00", "activity": "芥屋の大門遊覽船最終班", "refs": { "sub_spots": ["keya-no-oto"] } },
+                { "time": "17:00", "activity": "Palm Beach 咖啡", "refs": { "restaurants": ["bootsa-coffee"] } },
+                { "time": "18:00", "activity": "桜井二見ヶ浦布陣、拍夕陽", "refs": { "sub_spots": ["sakurai-futamigaura"] } },
+                { "time": "19:30", "activity": "SUNSET Road 咖啡晚餐", "refs": { "sub_spots": ["sunset-road"] } },
+                { "time": "21:00", "activity": "返程" }
+            ]
+        }
+    ],
+
+    "pikmin_postcards": {
+        "status": "unconfirmed-official",
+        "official_walk": false,
+        "notes": "糸島為福岡代表半島景點,桜井二見ヶ浦、櫻井神社、芥屋の大門、白糸の滝為主要地標,玩家造訪時可能取得地標明信片。",
+        "recommended_spots_slugs": ["sakurai-futamigaura", "sakurai-shrine", "shiraito-falls", "keya-no-oto"],
+        "images": []
+    },
+
+    "practical_notes": {
+        "peak_seasons": [
+            "**夏至夕陽週末 6/中–下**(年度最擁擠)",
+            "櫻井神社 岩戸開き 7/2",
+            "カキ小屋 11-3 月週末",
+            "そうめん流し 6-9 月週末",
+            "GW 4/29–5/6"
+        ],
+        "peak_hour_note": "夏至夕陽當日下午 15:00 後停車場滿載,建議 13:00–14:00 抵達。芥屋の大門遊覽船 11 月末–3 月停航;白糸の滝 12-3 月週三休。",
+        "payment": "大部分咖啡/餐廳可信用卡;伊都菜彩現金 & IC 卡;カキ小屋現金;PayPay 有些接受。",
+        "wifi": "主要景點覆蓋;糸島市中心 4G/5G OK;山區與海岸偏遠處訊號一般。",
+        "weather_clothing": "海島風大、備防風;夏日防曬帽必備;冬日海邊寒風強。",
+        "misc": [
+            "**自駕最方便**——公共交通班次少",
+            "夏至夕陽人潮多,建議工作日或早到佔位",
+            "芥屋の大門遊覽船冬季停航、天候不佳臨停",
+            "白糸のそうめん流し 6-9 月才有",
+            "櫻井神社岩戸宮 7/2 一年一次特別參拝",
+            "カキ小屋 4-10 月無此體驗",
+            "伊都菜彩 元旦休(1/1),大型伴手禮採購前確認"
+        ]
+    },
+
+    "nearby_spots": ["nokonoshima", "momochi", "ohori-fukuoka-castle"],
+
+    "notes_for_planners": "糸島為 area 級景點,含 6 個 sub_spots。核心動線為『桜井二見ヶ浦 → 櫻井神社 → 芥屋の大門 → SUNSET Road → 夕陽』半天到 1 天。**自駕強力推薦**,公共交通班次少。夏至(6/22)夕陽為年度最經典,若逢此期必訪。冬季 11-3 月加碼カキ小屋體驗。與 nokonoshima、momochi 同屬福岡海岸方向,可 1 日雙點但需自駕。"
+}

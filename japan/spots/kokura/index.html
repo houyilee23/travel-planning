@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<!--
+    樣板 v2:景點詳頁(area 或 spot 皆用同一份)
+    - 所有內容區塊有資料才顯示,無資料由 JS 自動隱藏。
+    - 需要 Leaflet(給 sub_spots 迷你地圖)。
+    - 使用方式:複製此檔至 <country>/spots/<slug>/index.html,只需修改:
+        - <title> 中的 {{name_zh}}(或讓 JS 動態替換)
+        - <body class="c-{{country}}">
+        - data-country 值
+        - data-title 值
+-->
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>小倉 — 旅遊規劃</title>
+    <link rel="stylesheet" href="../../../assets/css/common.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+</head>
+<body class="c-japan">
+    <div id="nav" data-root="../../../" data-country="japan" data-title="小倉"></div>
+
+    <div class="container">
+        <!-- 頁首 -->
+        <header class="page-header">
+            <h1 data-field="name_zh">…</h1>
+            <p class="subtitle">
+                <span data-field="name_en"></span>
+                &nbsp;·&nbsp;
+                <span data-field="name_ja" class="muted"></span>
+            </p>
+            <div data-field="tags" style="margin-top:12px;"></div>
+        </header>
+
+        <!-- Area 級照片 hero(v3 新增) -->
+        <section id="photos"></section>
+
+        <!-- 快速導航(JS 自動生成) -->
+        <div id="quick-nav"></div>
+
+        <!-- Alerts(景點提醒 — 置頂顯眼) -->
+        <div id="alerts"></div>
+
+        <!-- 一句話簡介 -->
+        <section class="card">
+            <p data-field="description_short">…</p>
+        </section>
+
+        <!-- 基本資訊 -->
+        <h2 id="s-basic">基本資訊</h2>
+        <table class="info-table">
+            <tr><th>地區</th><td data-field="region"></td></tr>
+            <tr><th>地址</th><td data-field="address"></td></tr>
+            <tr><th>座標</th><td data-field="coordinates"></td></tr>
+            <tr><th>Google Maps</th><td><a data-field="google_maps_link" target="_blank" rel="noopener">在 Google Maps 開啟 ↗</a></td></tr>
+            <tr><th>官方網站</th><td><a data-field="official_url" target="_blank" rel="noopener"></a></td></tr>
+            <tr><th>建議停留</th><td><span data-field="recommended_duration_hours"></span> 小時</td></tr>
+        </table>
+
+        <!-- 區域概觀(area 級) -->
+        <h2 id="s-overview">區域概觀</h2>
+        <section id="overview" class="card"></section>
+
+        <!-- 詳細介紹 -->
+        <h2 id="s-description">詳細介紹</h2>
+        <section class="card">
+            <p data-field="description_long">…</p>
+        </section>
+
+        <!-- 細分景點 + 迷你地圖 -->
+        <h2 id="s-sub-spots">細分景點</h2>
+        <section id="sub-spots"></section>
+
+        <!-- 區內交通 -->
+        <h2 id="s-transportation">區內交通</h2>
+        <section id="transportation"></section>
+
+        <!-- 從主要城市前往 -->
+        <h2 id="s-access-from">從主要城市前往</h2>
+        <section id="access-from"></section>
+
+        <!-- 觀景時段 -->
+        <h2 id="s-viewing-tips">觀景時段建議</h2>
+        <section id="viewing-tips"></section>
+
+        <!-- 季節資訊 -->
+        <h2 id="s-seasonal">季節資訊</h2>
+        <section id="seasonal-calendar"></section>
+
+        <!-- 餐飲推薦 -->
+        <h2 id="s-food">餐飲推薦</h2>
+        <section id="food"></section>
+
+        <!-- 住宿選擇 -->
+        <h2 id="s-lodging">住宿選擇</h2>
+        <section id="lodging"></section>
+
+        <!-- 示範動線 -->
+        <h2 id="s-routes">示範動線</h2>
+        <section id="sample-routes"></section>
+
+        <!-- 皮可敏明信片 -->
+        <h2 id="s-pikmin">🟢 這裡可拿到的皮可敏明信片</h2>
+        <section id="pikmin-postcards"></section>
+
+        <!-- 實用注意 -->
+        <h2 id="s-practical">實用注意</h2>
+        <section id="practical-notes"></section>
+
+        <!-- 資料來源 & 待驗證 -->
+        <details class="foldable">
+            <summary>📚 資料來源與待驗證清單</summary>
+            <div class="foldable-body">
+                <section id="sources"></section>
+            </div>
+        </details>
+
+        <!-- 給規劃者的備註 -->
+        <details class="foldable" id="notes-for-planners">
+            <summary>給規劃者的備註</summary>
+            <div class="foldable-body">
+                <p class="muted"></p>
+            </div>
+        </details>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="../../../assets/js/common.js"></script>
+    <script id="spot-info-inline">
+window.SPOT_INFO = {
+  "meta": {
+    "compiled_date": "2026-07",
+    "currency": "JPY",
+    "language_note": "所有金額為日圓(JPY),除非另註。時間為 24 小時制。",
+    "research_source": "_research.md",
+    "sources": [
+      {
+        "name": "小倉城 公式",
+        "url": "https://kokura-castle.jp/"
+      },
+      {
+        "name": "松本清張記念館",
+        "url": "https://www.seicho-mm.jp/"
+      },
+      {
+        "name": "旦過市場",
+        "url": "https://tangaichiba.jp/"
+      },
+      {
+        "name": "北九州市觀光",
+        "url": "https://kitakyushucity.guide/"
+      },
+      {
+        "name": "皿倉山纜車",
+        "url": "https://sarakurayama-cablecar.co.jp/"
+      },
+      {
+        "name": "Wikipedia Kokura Castle",
+        "url": "https://en.wikipedia.org/wiki/Kokura_Castle"
+      },
+      {
+        "name": "Wikipedia Matsumoto Seicho",
+        "url": "https://en.wikipedia.org/wiki/Seich%C5%8D_Matsumoto"
+      }
+    ],
+    "verification_pending": [
+      "旦過市場 2026 年重建進度(2022 年 4/8 月兩次火災)。",
+      "小倉城 2026 年特別展。",
+      "皿倉山夜景 2026 年運行時間。",
+      "Pikmin Bloom 小倉地區明信片實際圖像。",
+      "わっしょい百万夏まつり 2026 具體日程。"
+    ]
+  },
+  "slug": "kokura",
+  "name_zh": "小倉",
+  "name_en": "Kokura",
+  "name_ja": "小倉(こくら)",
+  "country": "japan",
+  "region": "福岡(北九州)",
+  "level": "area",
+  "type": [
+    "landmark",
+    "museum",
+    "food",
+    "shopping",
+    "city"
+  ],
+  "coordinates": {
+    "lat": 33.8867,
+    "lng": 130.8792
+  },
+  "address": "福岡県北九州市小倉北區",
+  "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.8867,130.8792",
+  "official_url": "https://kitakyushucity.guide/",
+  "tags": [
+    "城下町",
+    "小倉城",
+    "松本清張",
+    "旦過市場",
+    "焼うどん",
+    "河豚",
+    "北九州"
+  ],
+  "best_seasons": [
+    "spring",
+    "autumn"
+  ],
+  "recommended_duration_hours": 5,
+  "description_short": "北九州市中心都會區、九州第 2 大城,山陽新幹線樞紐。小倉城(細川忠興 1602 築)、松本清張記念館(推理小說家)、旦過市場(北九州の台所)、焼うどん發源地。",
+  "description_long": "**小倉(Kokura)** 是北九州市 5 區的中心、九州第 2 大都會區(僅次於福岡市)、山陽新幹線 & JR 九州樞紐。從博多新幹線 16 分、¥2,160 即到。歷史上為小倉藩(細川忠興 1602 築城 → 小笠原氏)城下町。\n\n**核心景點**:\n- **小倉城**(1602 細川忠興築、1959 復元、5 層天守閣、內展小倉藩史)\n- **小倉城庭園**(江戶大名庭園復元、書院造)\n- **松本清張記念館**(小倉出身推理小說家《點與線》《砂之器》著者、書齋復元 + 1 萬冊藏書)\n- **旦過市場**(『北九州的廚房』、120+ 家店、100 年歷史;2022 年兩次火災後部分重建)\n- **勝山公園**(21.5 ha 都市公園、磯崎新設計圖書館、櫻花名所)\n\n**名物美食**:**焼うどん**(小倉為發源地、¥600、だるま堂 1945 創業)、**河豚**(小倉為集散地、¥8,000+)、**糠味噌炊き**(老家庭菜)。**3 施設共通券 900 円** 含小倉城+庭園+松本清張為 CP 高。近郊 **皿倉山纜車**為日本新三大夜景之一。",
+  "photos": [
+    {
+      "file": "img/kokura-castle.jpg",
+      "caption": "小倉城 從庭園望",
+      "credit": "Wikimedia Commons CC BY-SA"
+    },
+    {
+      "file": "img/kokura-castle-panoramic.jpg",
+      "caption": "小倉城 全景",
+      "credit": "Wikimedia Commons CC BY-SA"
+    },
+    {
+      "file": "img/tanga-market.jpg",
+      "caption": "旦過市場 入口",
+      "credit": "Wikimedia Commons CC BY-SA"
+    },
+    {
+      "file": "img/tanga-riverside.jpg",
+      "caption": "旦過市場 沿神嶽川",
+      "credit": "Wikimedia Commons CC BY-SA"
+    },
+    {
+      "file": "img/kokura-castle-night.jpg",
+      "caption": "小倉城 夜間點燈",
+      "credit": "Wikimedia Commons CC BY-SA"
+    }
+  ],
+  "overview": {
+    "geography": "北九州市小倉北區、九州第 2 大都會區。JR 小倉駅為樞紐,城下町以小倉城為中心徒步 15 分內串連景點。",
+    "hub": "JR 小倉駅(山陽新幹線 + 在來線 + 北九州モノレール)。博多新幹線 16 分、¥2,160。",
+    "sub_areas": [
+      {
+        "name": "小倉城區",
+        "description": "小倉城、小倉城庭園、松本清張記念館、勝山公園"
+      },
+      {
+        "name": "旦過市場區",
+        "description": "旦過市場、モノレール旦過站、神嶽川沿岸"
+      },
+      {
+        "name": "小倉駅前",
+        "description": "井筒屋本店百貨、AIM、KOKURA CITY 商城"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "level": "warning",
+      "title": "旦過市場 2022 年兩次火災後部分重建",
+      "description": "2022 年 4 月及 8 月旦過市場歷經兩次大火。部分老店遷入新館(旦過 A 街區、新旦過横丁),但整區仍有工事。造訪前先查 https://tangaichiba.jp/ 確認開放區域。",
+      "affects_sub_spots": [
+        "tanga-market"
+      ]
+    },
+    {
+      "level": "info",
+      "title": "小倉城 天守閣為 1959 復元建物",
+      "description": "小倉城 1602 細川忠興築、天守閣為 1959 鋼筋混凝土復元、非江戶原物。內部為現代博物館(小倉藩史、鎧兜、忍者體驗)。若期待江戶原物請注意。",
+      "affects_sub_spots": [
+        "kokura-castle"
+      ]
+    }
+  ],
+  "sub_spots": [
+    {
+      "slug": "kokura-castle",
+      "name_zh": "小倉城",
+      "name_en": "Kokura Castle",
+      "coordinates": {
+        "lat": 33.8867,
+        "lng": 130.8747
+      },
+      "address": "福岡県北九州市小倉北區城内 2-1",
+      "opening_hours": "4-10 月 9:00–20:00;11-3 月 9:00–19:00;無休(除年末年始)",
+      "admission_fee": "大人 500 円、中高生 300 円;**3 施設共通券 900 円**(城+庭園+松本清張)",
+      "duration_minutes": 90,
+      "features": [
+        "1602 細川忠興築城、**1959 年復元 5 層天守閣**",
+        "內展小倉藩史、鎧兜、忍者體驗",
+        "**櫻花名所 300 株**、3 月末見頃"
+      ],
+      "bus_access": "JR 小倉駅徒步 15 分",
+      "parking": "勝山公園 P、300 円/時",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.8867,130.8747",
+      "official_url": "https://kokura-castle.jp/",
+      "tags": [
+        "城",
+        "復元 1959",
+        "細川忠興",
+        "櫻花"
+      ],
+      "pikmin_postcard_hint": true,
+      "thumbnail": "img/kokura-castle.jpg",
+      "gallery": [
+        {
+          "file": "img/kokura-castle.jpg",
+          "caption": "小倉城 從庭園望",
+          "credit": "Wikimedia Commons CC BY-SA"
+        },
+        {
+          "file": "img/kokura-castle-night.jpg",
+          "caption": "夜間點燈",
+          "credit": "Wikimedia Commons CC BY-SA"
+        },
+        {
+          "file": "img/kokura-castle-panoramic.jpg",
+          "caption": "全景",
+          "credit": "Wikimedia Commons CC BY-SA"
+        }
+      ]
+    },
+    {
+      "slug": "kokura-garden",
+      "name_zh": "小倉城庭園",
+      "name_en": "Kokura Castle Garden",
+      "coordinates": {
+        "lat": 33.8858,
+        "lng": 130.875
+      },
+      "address": "福岡県北九州市小倉北區城内 1-2",
+      "opening_hours": "同小倉城",
+      "admission_fee": "大人 350 円、中高生 200 円;3 施設共通券含",
+      "duration_minutes": 45,
+      "features": [
+        "江戶大名庭園復元(2000 年整備)、小笠原氏時代",
+        "池泉迴遊庭園、書院造建築、茶室",
+        "四季花景"
+      ],
+      "bus_access": "小倉城旁徒步 1 分",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.8858,130.8750",
+      "official_url": "https://kokura-castle.jp/garden/",
+      "tags": [
+        "日本庭園",
+        "書院造",
+        "大名庭園"
+      ]
+    },
+    {
+      "slug": "seicho-museum",
+      "name_zh": "松本清張記念館",
+      "name_en": "Matsumoto Seicho Memorial Museum",
+      "coordinates": {
+        "lat": 33.8858,
+        "lng": 130.8756
+      },
+      "address": "福岡県北九州市小倉北區城内 2-3",
+      "opening_hours": "9:30–18:00(入館 –17:30);週一休(祝日則翌日)、12/29–1/3 休",
+      "admission_fee": "大人 600 円、高校生/中學生 360 円、小學生 240 円;3 施設共通券含",
+      "duration_minutes": 60,
+      "features": [
+        "紀念小倉出身推理小說家松本清張(1909–1992、《點與線》《砂之器》著者)",
+        "**書齋復元**:自宅書齋原封不動搬入、1 萬冊藏書",
+        "『點與線』時刻表實物大展示"
+      ],
+      "bus_access": "小倉城旁徒步 3 分",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.8858,130.8756",
+      "official_url": "https://www.seicho-mm.jp/",
+      "tags": [
+        "文學紀念",
+        "推理小說",
+        "松本清張",
+        "書齋復元"
+      ],
+      "pikmin_postcard_hint": true
+    },
+    {
+      "slug": "tanga-market",
+      "name_zh": "旦過市場",
+      "name_en": "Tanga Market",
+      "coordinates": {
+        "lat": 33.8836,
+        "lng": 130.8794
+      },
+      "address": "福岡県北九州市小倉北區魚町 4-2-18 一帶",
+      "opening_hours": "大部分店 10:00–18:00、週日休(部分店)",
+      "admission_fee": "免費入場",
+      "duration_minutes": 60,
+      "features": [
+        "**『北九州的廚房』**(北九州の台所)、120+ 家店、100+ 年歷史",
+        "神嶽川沿岸拱廊、鮮魚 & 惣菜 & 老舖立食",
+        "**2022 年 4/8 月兩次火災後部分重建** — 新館旦過 A 街區 + 新旦過横丁"
+      ],
+      "bus_access": "JR 小倉駅徒步 12 分/北九州モノレール『旦過』站直結",
+      "parking": "附近付費 P",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.8836,130.8794",
+      "official_url": "https://tangaichiba.jp/",
+      "tags": [
+        "市場",
+        "廚房",
+        "老舖",
+        "河豚"
+      ],
+      "pikmin_postcard_hint": true,
+      "thumbnail": "img/tanga-market.jpg",
+      "gallery": [
+        {
+          "file": "img/tanga-market.jpg",
+          "caption": "旦過市場 入口",
+          "credit": "Wikimedia Commons CC BY-SA"
+        },
+        {
+          "file": "img/tanga-riverside.jpg",
+          "caption": "沿神嶽川",
+          "credit": "Wikimedia Commons CC BY-SA"
+        }
+      ]
+    },
+    {
+      "slug": "katsuyama-park",
+      "name_zh": "勝山公園",
+      "name_en": "Katsuyama Park",
+      "coordinates": {
+        "lat": 33.885,
+        "lng": 130.8767
+      },
+      "address": "福岡県北九州市小倉北區城内",
+      "opening_hours": "24 小時",
+      "admission_fee": "免費",
+      "duration_minutes": 30,
+      "features": [
+        "小倉城週邊 21.5 ha 都市公園",
+        "**磯崎新設計圖書館**(1974)、北九州市立美術館分館",
+        "櫻花名所 300+ 株、紫川沿岸散步"
+      ],
+      "bus_access": "JR 小倉駅徒步 10 分",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.8850,130.8767",
+      "tags": [
+        "都市公園",
+        "櫻花",
+        "磯崎新",
+        "圖書館"
+      ]
+    },
+    {
+      "slug": "sarakurayama",
+      "name_zh": "皿倉山展望台",
+      "name_en": "Sarakurayama Observatory",
+      "coordinates": {
+        "lat": 33.8497,
+        "lng": 130.7772
+      },
+      "address": "福岡県北九州市八幡東區大字尾倉",
+      "opening_hours": "纜車 10:00–22:00(夏)、10:00–21:00(冬)、週二部分停運",
+      "admission_fee": "纜車+ slope car 往復 1,230 円",
+      "duration_minutes": 90,
+      "features": [
+        "海拔 622 m、**日本新三大夜景**之一(另兩:函館山、長崎稻佐山)",
+        "北九州工業地帶 + 關門海峽 + 響灘 360° 夜景",
+        "纜車 + 斜行 slope car 兩段"
+      ],
+      "bus_access": "JR 八幡駅巴士 20 分 + 纜車",
+      "parking": "山下 P、免費",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.8497,130.7772",
+      "official_url": "https://sarakurayama-cablecar.co.jp/",
+      "tags": [
+        "夜景",
+        "纜車",
+        "日本新三大夜景",
+        "622m"
+      ],
+      "pikmin_postcard_hint": true
+    }
+  ],
+  "transportation": {
+    "local_bus": {
+      "system_name": "北九州モノレール + 西鉄巴士",
+      "hub": "JR 小倉駅",
+      "fare_single_adult": 210,
+      "ic_card_supported": true,
+      "lines": [
+        {
+          "name": "北九州モノレール",
+          "route": "小倉 → 企救丘、8.8 km",
+          "frequency": "每 10–15 分一班",
+          "usage": "旦過市場直結(『旦過』站)"
+        }
+      ],
+      "notes": "IC 卡通用(nimoca/Suica)"
+    },
+    "walk_estimates": [
+      {
+        "from": "JR 小倉駅",
+        "to": "小倉城",
+        "minutes": 15
+      },
+      {
+        "from": "JR 小倉駅",
+        "to": "旦過市場",
+        "minutes": 12
+      },
+      {
+        "from": "小倉城",
+        "to": "松本清張記念館",
+        "minutes": 3
+      },
+      {
+        "from": "小倉城",
+        "to": "小倉城庭園",
+        "minutes": 1
+      },
+      {
+        "from": "旦過市場",
+        "to": "小倉城",
+        "minutes": 15
+      }
+    ],
+    "taxi": {
+      "starting_fare": 610,
+      "typical_full_loop_fare": "800(小倉駅 → 小倉城)",
+      "notes": "駅前計程車、市內短程便利"
+    }
+  },
+  "access_from_major_cities": [
+    {
+      "origin": "博多站",
+      "options": [
+        {
+          "mode": "山陽新幹線 のぞみ",
+          "route": "博多 → 小倉",
+          "duration": "16 分",
+          "cost_total": 2160,
+          "frequency": "每 15 分一班",
+          "notes": "**最快**、JR PASS 可用(みずほ/のぞみ需追加)"
+        },
+        {
+          "mode": "JR 特急 ソニック",
+          "route": "博多 → 小倉",
+          "duration": "45 分",
+          "cost_total": 2240,
+          "notes": "特急券含"
+        }
+      ]
+    },
+    {
+      "origin": "東京",
+      "options": [
+        {
+          "mode": "山陽新幹線 のぞみ",
+          "route": "東京 → 小倉",
+          "duration": "4h 42m",
+          "cost_total": 21720
+        }
+      ]
+    },
+    {
+      "origin": "福岡機場",
+      "options": [
+        {
+          "mode": "地鐵 + 新幹線",
+          "route": "福岡機場 → 博多 → 小倉",
+          "duration": "30 分",
+          "cost_total": 2420
+        }
+      ]
+    }
+  ],
+  "viewing_tips": [
+    {
+      "title": "拍照重點時段",
+      "icon": "📷",
+      "rows": [
+        {
+          "label": "小倉城",
+          "value": "早上 9:00 開門立即進、無人小倉城"
+        },
+        {
+          "label": "旦過市場",
+          "value": "早上 10:00–12:00 最活絡"
+        },
+        {
+          "label": "皿倉山夜景",
+          "value": "19:30 前抵達、日落 + 燈景切換"
+        },
+        {
+          "type": "spots",
+          "label": "推薦機位",
+          "tags": [
+            "小倉城天守",
+            "小倉城庭園",
+            "旦過市場拱廊",
+            "皿倉山夜景"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "季節主題",
+      "icon": "🌸",
+      "rows": [
+        {
+          "label": "**櫻花 3/末–4/初**",
+          "value": "小倉城 300 株 + 勝山公園"
+        },
+        {
+          "label": "**小倉祇園太鼓 7/中**",
+          "value": "傳統祭典"
+        },
+        {
+          "label": "**わっしょい百万夏まつり 8 上**",
+          "value": "北九州最大夏祭"
+        },
+        {
+          "label": "紅葉 11 月中–下",
+          "value": "小倉城 & 勝山公園"
+        }
+      ]
+    }
+  ],
+  "seasonal_calendar": [
+    {
+      "month": 1,
+      "themes": [
+        "初詣、冬椿"
+      ],
+      "highlights": ""
+    },
+    {
+      "month": 2,
+      "themes": [
+        "節分"
+      ],
+      "highlights": ""
+    },
+    {
+      "month": 3,
+      "themes": [
+        "桜初"
+      ],
+      "highlights": ""
+    },
+    {
+      "month": 4,
+      "themes": [
+        "**桜見頃(小倉城 300 株)**"
+      ],
+      "highlights": "勝山公園野餐"
+    },
+    {
+      "month": 5,
+      "themes": [
+        "GW"
+      ],
+      "highlights": ""
+    },
+    {
+      "month": 6,
+      "themes": [
+        "梅雨"
+      ],
+      "highlights": "旦過市場活絡"
+    },
+    {
+      "month": 7,
+      "themes": [
+        "**小倉祇園太鼓 7/中**"
+      ],
+      "highlights": ""
+    },
+    {
+      "month": 8,
+      "themes": [
+        "**わっしょい百万夏まつり 8/上**"
+      ],
+      "highlights": "北九州最大夏祭"
+    },
+    {
+      "month": 9,
+      "themes": [
+        "秋祭"
+      ],
+      "highlights": ""
+    },
+    {
+      "month": 10,
+      "themes": [
+        "秋深"
+      ],
+      "highlights": ""
+    },
+    {
+      "month": 11,
+      "themes": [
+        "**紅葉、小倉城&勝山公園**"
+      ],
+      "highlights": ""
+    },
+    {
+      "month": 12,
+      "themes": [
+        "耶誕燈飾、河豚"
+      ],
+      "highlights": ""
+    }
+  ],
+  "food": {
+    "specialties": [
+      {
+        "name": "焼うどん",
+        "description": "**小倉為發源地**、¥600–900,鐵板炒醬香烏冬麵"
+      },
+      {
+        "name": "河豚(ふぐ)",
+        "description": "小倉為河豚集散地、旦過市場附近多家名店、¥8,000+"
+      },
+      {
+        "name": "糠味噌炊き(ぬか炊き)",
+        "description": "糠床煮鯖魚,老家庭菜"
+      },
+      {
+        "name": "明太子",
+        "description": "福岡 & 北九州名物"
+      }
+    ],
+    "restaurants": [
+      {
+        "id": "daruma-do",
+        "name": "だるま堂",
+        "type": "焼うどん",
+        "signature": "**焼うどん元祖店** ¥600",
+        "address": "旦過市場旁",
+        "notes": "**1945 創業、日本最古**"
+      },
+      {
+        "id": "kaneyasu",
+        "name": "かねやす食堂",
+        "type": "焼うどん & 大眾食堂",
+        "signature": "焼うどん定食"
+      },
+      {
+        "id": "shunpanro",
+        "name": "河豚料理 春帆樓",
+        "type": "河豚専門",
+        "signature": "河豚會席 ¥8,000+",
+        "notes": ""
+      },
+      {
+        "id": "usami-shoten",
+        "name": "宇佐美商店 ぬか炊き",
+        "type": "老舖總鋪",
+        "signature": "糠味噌炊き鯖",
+        "address": "旦過市場內",
+        "notes": ""
+      },
+      {
+        "id": "daigaku-do",
+        "name": "大學堂",
+        "type": "現點鮮魚&丼",
+        "signature": "海鮮丼 ¥1,200",
+        "address": "旦過市場內"
+      }
+    ],
+    "convenience_note": "旦過市場為當地代表美食;新幹線口地下街有 KITTE、AMU PLAZA 商城。"
+  },
+  "lodging": {
+    "areas": [
+      {
+        "area": "小倉駅前(推薦)",
+        "pros": [
+          "新幹線直結",
+          "餐飲/購物集中",
+          "商務便利"
+        ],
+        "cons": [
+          "夜生活較博多少"
+        ],
+        "recommendations": [
+          {
+            "name": "Rihga Royal Hotel 小倉",
+            "category": "hotel",
+            "notes": "5 星、¥18,000+"
+          },
+          {
+            "name": "JR Kyushu Hotel Small 小倉",
+            "category": "business hotel",
+            "notes": "駅直結、¥10,000+"
+          },
+          {
+            "name": "東橫 Inn 小倉站前",
+            "category": "business hotel",
+            "notes": "¥7,500+"
+          },
+          {
+            "name": "Star Hotel Kokura",
+            "category": "business hotel",
+            "notes": "老舖商務、¥8,000+"
+          }
+        ]
+      }
+    ]
+  },
+  "sample_routes": [
+    {
+      "name": "A. 半日經典(從福岡)",
+      "duration": "half day",
+      "style": "classic",
+      "stops": [
+        {
+          "time": "09:00",
+          "activity": "博多発新幹線"
+        },
+        {
+          "time": "09:20",
+          "activity": "小倉着、徒步至小倉城"
+        },
+        {
+          "time": "09:35",
+          "activity": "小倉城 + 庭園",
+          "note": "1.5 小時",
+          "refs": {
+            "sub_spots": [
+              "kokura-castle",
+              "kokura-garden"
+            ]
+          }
+        },
+        {
+          "time": "11:15",
+          "activity": "松本清張記念館",
+          "note": "1 小時",
+          "refs": {
+            "sub_spots": [
+              "seicho-museum"
+            ]
+          }
+        },
+        {
+          "time": "12:30",
+          "activity": "旦過市場午餐(だるま堂焼うどん)",
+          "refs": {
+            "sub_spots": [
+              "tanga-market"
+            ],
+            "restaurants": [
+              "daruma-do"
+            ]
+          }
+        },
+        {
+          "time": "14:00",
+          "activity": "井筒屋 & 駅前"
+        },
+        {
+          "time": "15:30",
+          "activity": "返程"
+        }
+      ]
+    },
+    {
+      "name": "B. 全日 小倉 + 皿倉山夜景",
+      "duration": "1 day",
+      "style": "explore",
+      "stops": [
+        {
+          "time": "09:00",
+          "activity": "上午 A 行程"
+        },
+        {
+          "time": "18:00",
+          "activity": "JR 至八幡"
+        },
+        {
+          "time": "18:30",
+          "activity": "皿倉山纜車、日落 + 夜景",
+          "refs": {
+            "sub_spots": [
+              "sarakurayama"
+            ]
+          }
+        },
+        {
+          "time": "20:00",
+          "activity": "山下晚餐"
+        },
+        {
+          "time": "21:30",
+          "activity": "返小倉"
+        }
+      ]
+    },
+    {
+      "name": "C. 小倉 + 門司港連遊",
+      "duration": "1 day",
+      "style": "combo",
+      "stops": [
+        {
+          "time": "09:00",
+          "activity": "博多発新幹線"
+        },
+        {
+          "time": "09:20",
+          "activity": "小倉着,先 JR 至門司港"
+        },
+        {
+          "time": "09:50",
+          "activity": "門司港(參考 mojiko 頁 A 行程)"
+        },
+        {
+          "time": "15:00",
+          "activity": "返小倉、逛小倉城",
+          "refs": {
+            "sub_spots": [
+              "kokura-castle"
+            ]
+          }
+        },
+        {
+          "time": "17:00",
+          "activity": "返程"
+        }
+      ]
+    }
+  ],
+  "pikmin_postcards": {
+    "status": "unconfirmed-official",
+    "official_walk": false,
+    "notes": "小倉為北九州中心都會區,小倉城、松本清張記念館、旦過市場、皿倉山為主要地標,玩家造訪時可能取得地標明信片。",
+    "recommended_spots_slugs": [
+      "kokura-castle",
+      "tanga-market",
+      "seicho-museum",
+      "sarakurayama"
+    ],
+    "images": []
+  },
+  "practical_notes": {
+    "peak_seasons": [
+      "櫻花 3/末–4/初 週末",
+      "GW 4/29–5/6",
+      "小倉祇園太鼓 7/中",
+      "わっしょい百万夏まつり 8/上",
+      "紅葉週末 11 月中–下"
+    ],
+    "peak_hour_note": "櫻花期小倉城週末人潮多;旦過市場週日部分店家休。皿倉山纜車冬季 21:00 末班,行程需早出發。",
+    "payment": "百貨/大商店可信用卡;旦過小店多現金。IC 卡通用。",
+    "wifi": "小倉駅、小倉城、松本清張皆有 Wi-Fi;旦過市場訊號一般。",
+    "weather_clothing": "夏季 30°C+ 悶熱;冬季 5–10°C 需外套;皿倉山山上更冷。",
+    "misc": [
+      "**3 施設共通券 900 円**(城+庭園+松本清張)CP 最高",
+      "旦過市場 2022 年火災後部分重建,行前確認開放",
+      "皿倉山纜車冬季 21:00 末班,行程要早",
+      "廁所:小倉駅、小倉城、旦過市場、勝山公園皆有"
+    ]
+  },
+  "nearby_spots": [
+    "mojiko",
+    "kawachi-fujien",
+    "munakata-taisha"
+  ],
+  "notes_for_planners": "小倉為 area 級景點,含 6 個 sub_spots。核心動線為『小倉城 → 庭園 → 松本清張 → 旦過市場』半天完成(**3 施設共通券 900 円** CP 高)。**與 mojiko 適合同日組合**(從小倉 JR 到門司港 15 分),或加皿倉山夜景成一日豐富行程。從博多新幹線 16 分,適合搭配北九州趟次。"
+};
+</script>
+    <script>
+        TripPlanner.hydrateSpot('info.json');
+    </script>
+</body>
+</html>

@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<!--
+    樣板 v2:景點詳頁(area 或 spot 皆用同一份)
+    - 所有內容區塊有資料才顯示,無資料由 JS 自動隱藏。
+    - 需要 Leaflet(給 sub_spots 迷你地圖)。
+    - 使用方式:複製此檔至 <country>/spots/<slug>/index.html,只需修改:
+        - <title> 中的 {{name_zh}}(或讓 JS 動態替換)
+        - <body class="c-{{country}}">
+        - data-country 值
+        - data-title 值
+-->
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>河内藤園 — 旅遊規劃</title>
+    <link rel="stylesheet" href="../../../assets/css/common.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+</head>
+<body class="c-japan">
+    <div id="nav" data-root="../../../" data-country="japan" data-title="河内藤園"></div>
+
+    <div class="container">
+        <!-- 頁首 -->
+        <header class="page-header">
+            <h1 data-field="name_zh">…</h1>
+            <p class="subtitle">
+                <span data-field="name_en"></span>
+                &nbsp;·&nbsp;
+                <span data-field="name_ja" class="muted"></span>
+            </p>
+            <div data-field="tags" style="margin-top:12px;"></div>
+        </header>
+
+        <!-- Area 級照片 hero(v3 新增) -->
+        <section id="photos"></section>
+
+        <!-- 快速導航(JS 自動生成) -->
+        <div id="quick-nav"></div>
+
+        <!-- Alerts(景點提醒 — 置頂顯眼) -->
+        <div id="alerts"></div>
+
+        <!-- 一句話簡介 -->
+        <section class="card">
+            <p data-field="description_short">…</p>
+        </section>
+
+        <!-- 基本資訊 -->
+        <h2 id="s-basic">基本資訊</h2>
+        <table class="info-table">
+            <tr><th>地區</th><td data-field="region"></td></tr>
+            <tr><th>地址</th><td data-field="address"></td></tr>
+            <tr><th>座標</th><td data-field="coordinates"></td></tr>
+            <tr><th>Google Maps</th><td><a data-field="google_maps_link" target="_blank" rel="noopener">在 Google Maps 開啟 ↗</a></td></tr>
+            <tr><th>官方網站</th><td><a data-field="official_url" target="_blank" rel="noopener"></a></td></tr>
+            <tr><th>建議停留</th><td><span data-field="recommended_duration_hours"></span> 小時</td></tr>
+        </table>
+
+        <!-- 區域概觀(area 級) -->
+        <h2 id="s-overview">區域概觀</h2>
+        <section id="overview" class="card"></section>
+
+        <!-- 詳細介紹 -->
+        <h2 id="s-description">詳細介紹</h2>
+        <section class="card">
+            <p data-field="description_long">…</p>
+        </section>
+
+        <!-- 細分景點 + 迷你地圖 -->
+        <h2 id="s-sub-spots">細分景點</h2>
+        <section id="sub-spots"></section>
+
+        <!-- 區內交通 -->
+        <h2 id="s-transportation">區內交通</h2>
+        <section id="transportation"></section>
+
+        <!-- 從主要城市前往 -->
+        <h2 id="s-access-from">從主要城市前往</h2>
+        <section id="access-from"></section>
+
+        <!-- 觀景時段 -->
+        <h2 id="s-viewing-tips">觀景時段建議</h2>
+        <section id="viewing-tips"></section>
+
+        <!-- 季節資訊 -->
+        <h2 id="s-seasonal">季節資訊</h2>
+        <section id="seasonal-calendar"></section>
+
+        <!-- 餐飲推薦 -->
+        <h2 id="s-food">餐飲推薦</h2>
+        <section id="food"></section>
+
+        <!-- 住宿選擇 -->
+        <h2 id="s-lodging">住宿選擇</h2>
+        <section id="lodging"></section>
+
+        <!-- 示範動線 -->
+        <h2 id="s-routes">示範動線</h2>
+        <section id="sample-routes"></section>
+
+        <!-- 皮可敏明信片 -->
+        <h2 id="s-pikmin">🟢 這裡可拿到的皮可敏明信片</h2>
+        <section id="pikmin-postcards"></section>
+
+        <!-- 實用注意 -->
+        <h2 id="s-practical">實用注意</h2>
+        <section id="practical-notes"></section>
+
+        <!-- 資料來源 & 待驗證 -->
+        <details class="foldable">
+            <summary>📚 資料來源與待驗證清單</summary>
+            <div class="foldable-body">
+                <section id="sources"></section>
+            </div>
+        </details>
+
+        <!-- 給規劃者的備註 -->
+        <details class="foldable" id="notes-for-planners">
+            <summary>給規劃者的備註</summary>
+            <div class="foldable-body">
+                <p class="muted"></p>
+            </div>
+        </details>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="../../../assets/js/common.js"></script>
+    <script id="spot-info-inline">
+window.SPOT_INFO = {
+  "meta": {
+    "compiled_date": "2026-07",
+    "currency": "JPY",
+    "language_note": "所有金額為日圓(JPY),除非另註。時間為 24 小時制。",
+    "research_source": "_research.md",
+    "sources": [
+      {
+        "name": "河内藤園 公式",
+        "url": "https://kawachi-fujien.com/"
+      },
+      {
+        "name": "河内藤園 予約情報",
+        "url": "https://kawachi-fujien.com/2025/03/17/post-2381/"
+      },
+      {
+        "name": "北九州市 觀光",
+        "url": "https://www.city.kitakyushu.lg.jp/"
+      },
+      {
+        "name": "Wikipedia Kawachi Fuji Garden",
+        "url": "https://en.wikipedia.org/wiki/Kawachi_Fuji_Garden"
+      }
+    ],
+    "verification_pending": [
+      "2026 年紅葉期具體日程。",
+      "2026 年紫藤實際見頃(依當年氣候可能提前/延後)。",
+      "Pikmin Bloom 河内藤園地區明信片實際圖像。",
+      "JR 八幡駅シャトルバス 2026 年運行日程。"
+    ]
+  },
+  "slug": "kawachi-fujien",
+  "name_zh": "河内藤園",
+  "name_en": "Kawachi Fujien",
+  "name_ja": "河内藤園(かわちふじえん)",
+  "country": "japan",
+  "region": "福岡(北九州)",
+  "level": "spot",
+  "type": [
+    "nature",
+    "photo-spot"
+  ],
+  "coordinates": {
+    "lat": 33.8383,
+    "lng": 130.7947
+  },
+  "address": "福岡県北九州市八幡東區河内 2-2-46",
+  "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.8383,130.7947",
+  "official_url": "https://kawachi-fujien.com/",
+  "tags": [
+    "紫藤",
+    "藤棚",
+    "紅葉",
+    "私人園",
+    "完全預約制",
+    "コンビニ發券"
+  ],
+  "best_seasons": [
+    "spring",
+    "autumn"
+  ],
+  "recommended_duration_hours": 2,
+  "description_short": "北九州市八幡東區的私人紫藤園,**150 m 紫藤隧道 & 圓頂**、22 種 110 株,2015 CNN 選『日本最美 31 景』。**完全預約制、コンビニ發券**,4/18–5/6 紫藤 & 11 月中–下紅葉開園,其他期間閉園。",
+  "description_long": "**河内藤園(Kawachi Fujien)** 位於北九州市八幡東區山間的私人紫藤園,由樋口正男於 1977 年開始種植。**150 m 紫藤隧道 + 半球形紫藤圓頂 + 22 種 110 株紫藤**(野田藤、赤紫花、白紫花、粉紫花),是**日本代表性紫藤名所**——2015 CNN 選『日本最美 31 景』之一。\n\n**極重要**:**完全預約制、コンビニ發券**——不受理當日購票 & 現場買票。開園期僅兩段:\n- **紫藤(藤の花)4/18–5/6**(2026 年):每日 5 時段(8:00–10:00 / 10:00–12:00 / 12:00–14:00 / 14:00–16:00 / 16:00–18:00)\n- **紅葉 11 月中–下**:700+ 楓樹紅葉隧道\n- **其他期間完全閉園**\n\n**票**:WEB チケット 3/25 10:00 起 ¥600/人、コンビニチケット 4/1 00:00 起 ¥600/人 + 入園當日追加 ¥1,000/人 = **總計 1,600 円/中學生+**,週末快售完。**時段指定超時無退款**、天災臨停才可延期。\n\n**交通**:**建議自駕**——大眾交通極不便;九州自動車道『八幡 IC』下、7 km、20 分,免費 100 台停車場;或 JR 八幡駅計程車 20 分、¥3,000。從博多需 1h30m+,建議與小倉/皿倉山組合。",
+  "photos": [
+    {
+      "file": "img/wisteria-tunnel-purple.jpg",
+      "caption": "紫色紫藤隧道",
+      "credit": "Wikimedia Commons CC BY-SA"
+    },
+    {
+      "file": "img/wisteria-tunnel-white.jpg",
+      "caption": "白色紫藤隧道",
+      "credit": "Wikimedia Commons CC BY-SA"
+    }
+  ],
+  "alerts": [
+    {
+      "level": "critical",
+      "title": "完全預約制、コンビニ發券、無當日票",
+      "description": "**河内藤園完全不接受當日購票 & 現場買票**。WEB チケット 3/25 10:00 起販售 ¥600/人;コンビニチケット 4/1 00:00 起販售(セブンイレブン/ファミリーマート/ローソン/ミニストップ)。入園當日追加 ¥1,000/人。**總計 1,600 円**。時段指定超時無退款。行前務必先訂票。"
+    },
+    {
+      "level": "info",
+      "title": "開園期間 2026 年 4/18–5/6 紫藤 & 11 月中–下紅葉",
+      "date_range": {
+        "start": "2026-04-18",
+        "end": "2026-05-06"
+      },
+      "description": "其他期間**完全閉園**、無法入園。5 個時段每日 8:00–18:00,17:15 前入園。紅葉期 11 月中–下 待官方公告。"
+    },
+    {
+      "level": "info",
+      "title": "山路窄、建議自駕",
+      "description": "從 JR 八幡站的路線山路窄,巴士會車困難。**自駕最舒服**——九州自動車道『八幡 IC』下 7 km 20 分,免費停車 100 台。無自駕則計程車 20 分 ¥3,000 或紫藤/紅葉期特別シャトルバス。"
+    }
+  ],
+  "food": {
+    "convenience_note": "**園內無餐飲**;紫藤季有輕食攤販。附近無便利店,建議在小倉市內用餐後前往。禁止飲食於藤棚下。"
+  },
+  "lodging": {
+    "areas": [
+      {
+        "area": "住宿建議",
+        "pros": [
+          "紫藤季 3 個月前訂"
+        ],
+        "cons": [
+          "園旁無旅館",
+          "皿倉山周邊、小倉/博多 hotel 皆早滿"
+        ],
+        "recommendations": [
+          {
+            "name": "推薦住小倉/博多、當日往返",
+            "category": "hotel",
+            "notes": "紫藤季住宿極滿,3 個月前訂"
+          }
+        ]
+      }
+    ]
+  },
+  "sample_routes": [
+    {
+      "name": "A. 紫藤季 半日(自駕)",
+      "duration": "half day",
+      "style": "flower",
+      "stops": [
+        {
+          "time": "08:30",
+          "activity": "從小倉出發自駕"
+        },
+        {
+          "time": "09:00",
+          "activity": "抵藤園、8:00–10:00 時段入園"
+        },
+        {
+          "time": "09:00",
+          "activity": "紫藤隧道拍照 + 散步",
+          "note": "1 小時"
+        },
+        {
+          "time": "10:00",
+          "activity": "出園、返程"
+        },
+        {
+          "time": "11:00",
+          "activity": "皿倉山纜車或小倉市內午餐"
+        }
+      ]
+    },
+    {
+      "name": "B. 紫藤季 + 皿倉山夜景 全日",
+      "duration": "1 day",
+      "style": "explore",
+      "stops": [
+        {
+          "time": "08:30",
+          "activity": "從小倉出發"
+        },
+        {
+          "time": "09:00",
+          "activity": "河内藤園",
+          "note": "1 小時"
+        },
+        {
+          "time": "10:30",
+          "activity": "皿倉山纜車"
+        },
+        {
+          "time": "12:00",
+          "activity": "山下午餐"
+        },
+        {
+          "time": "14:00",
+          "activity": "小倉城 + 松本清張"
+        },
+        {
+          "time": "18:00",
+          "activity": "皿倉山夜景(晚班纜車)"
+        }
+      ]
+    },
+    {
+      "name": "C. 紅葉季 半日(11 月中–下)",
+      "duration": "half day",
+      "style": "autumn",
+      "stops": [
+        {
+          "time": "09:00",
+          "activity": "從小倉出發"
+        },
+        {
+          "time": "09:30",
+          "activity": "藤園紅葉隧道",
+          "note": "1.5 小時"
+        },
+        {
+          "time": "11:00",
+          "activity": "小倉市內午餐"
+        },
+        {
+          "time": "13:00",
+          "activity": "小倉城 + 旦過市場"
+        }
+      ]
+    }
+  ],
+  "access_from_major_cities": [
+    {
+      "origin": "博多站",
+      "options": [
+        {
+          "mode": "新幹線 + JR + 計程車",
+          "route": "博多 → 小倉(新幹線 16 分)→ JR 八幡(20 分)→ 計程車 20 分",
+          "duration": "1h 30m",
+          "cost": "2,160 + 240 + 3,000 = ¥5,400 單程",
+          "notes": "計程車費高、班次不便"
+        },
+        {
+          "mode": "自駕(推薦)",
+          "route": "九州自動車道『八幡 IC』下 → 7 km",
+          "duration": "1h 20m",
+          "cost": "過路費 + 免費停車",
+          "notes": "**最方便**、免費停車 100 台"
+        }
+      ]
+    },
+    {
+      "origin": "小倉",
+      "options": [
+        {
+          "mode": "JR + 計程車",
+          "route": "小倉 → JR 八幡(6 分)→ 計程車 20 分",
+          "duration": "45 分",
+          "cost_total": 3240,
+          "notes": "JR 240 + 計程 3,000"
+        },
+        {
+          "mode": "自駕",
+          "duration": "20 分",
+          "cost": "免費停車",
+          "notes": "**推薦**"
+        }
+      ]
+    },
+    {
+      "origin": "紫藤/紅葉期シャトルバス",
+      "options": [
+        {
+          "mode": "JR 八幡駅シャトルバス",
+          "route": "JR 八幡駅 → 藤園",
+          "duration": "30 分",
+          "cost": "詳見官網",
+          "notes": "特別運行,班次少,建議提早查詢"
+        }
+      ]
+    }
+  ],
+  "viewing_tips": [
+    {
+      "title": "時段選擇建議",
+      "icon": "📷",
+      "rows": [
+        {
+          "label": "**8:00–10:00 早班**",
+          "value": "**光線柔和、遊客少、拍照最佳**"
+        },
+        {
+          "label": "16:00–18:00 傍晚",
+          "value": "黃昏、遊客散、光線暖"
+        },
+        {
+          "label": "10:00–14:00 中午",
+          "value": "遊客最多、光線硬(不推薦)"
+        },
+        {
+          "type": "spots",
+          "label": "推薦機位",
+          "tags": [
+            "150 m 紫藤隧道入口",
+            "半球形圓頂中央",
+            "白紫花隧道",
+            "紅葉隧道(秋)"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "季節",
+      "icon": "🌸",
+      "rows": [
+        {
+          "label": "**紫藤 4/18–5/6**",
+          "value": "**主要開園期**、22 種 110 株"
+        },
+        {
+          "label": "**紅葉 11 月中–下**",
+          "value": "**次要開園期**、700 楓樹"
+        },
+        {
+          "label": "其他期間",
+          "value": "**完全閉園**、無法入園"
+        }
+      ]
+    },
+    {
+      "title": "季節人潮指數",
+      "icon": "👥",
+      "rows": [
+        {
+          "type": "bar-chart",
+          "label": "紫藤週末 GW",
+          "percent": 100
+        },
+        {
+          "type": "bar-chart",
+          "label": "紫藤平日",
+          "percent": 65
+        },
+        {
+          "type": "bar-chart",
+          "label": "紅葉週末",
+          "percent": 50
+        },
+        {
+          "type": "bar-chart",
+          "label": "紅葉平日",
+          "percent": 25
+        }
+      ],
+      "footnote": "WEB チケット 3/25 開賣、コンビニ 4/1 開賣;週末花期快售完,建議 1 個月前訂"
+    }
+  ],
+  "seasonal_calendar": [
+    {
+      "month": 4,
+      "themes": [
+        "**紫藤盛開 4/18 起**"
+      ],
+      "highlights": "見頃 4/末–5/初"
+    },
+    {
+      "month": 5,
+      "themes": [
+        "**紫藤末期 5/6 閉園**"
+      ],
+      "highlights": "GW 週末最擁擠"
+    },
+    {
+      "month": 11,
+      "themes": [
+        "**紅葉開園 11 月中–下**"
+      ],
+      "highlights": "700 楓樹隧道"
+    }
+  ],
+  "pikmin_postcards": {
+    "status": "unconfirmed-official",
+    "official_walk": false,
+    "notes": "河内藤園為北九州著名紫藤名所,4-5 月/11 月開園期間造訪可能取得地標明信片。其他期間閉園,無法造訪。",
+    "recommended_spots_slugs": [],
+    "images": []
+  },
+  "practical_notes": {
+    "peak_seasons": [
+      "**GW 4/29–5/6**(紫藤最高峰、票速售完)",
+      "紫藤見頃週末 4/末–5/初",
+      "紅葉週末 11 月中–下"
+    ],
+    "peak_hour_note": "紫藤/紅葉期週末門票速售,建議 1 個月前訂 WEB/コンビニ票。時段指定超時無退款。8:00 早班光線最佳。",
+    "payment": "**只接受 WEB/コンビニ 事前購票**,現場無售票、無退款",
+    "wifi": "園內訊號一般;下山有 4G/5G",
+    "weather_clothing": "山區風大備防風;紫藤季 15–20°C 舒適;紅葉季 5–15°C 需外套。園內石階,好走的鞋。",
+    "misc": [
+      "**完全預約制、コンビニ發券**,不接受當日票",
+      "**總費用 1,600 円/中學生+**(預約 600 + 追加 1,000)",
+      "**時段指定超時無退款**,天災臨停才可延期",
+      "**山路窄**、巴士會車困難、自駕比較舒服",
+      "**園內無廁所**——入園前上完(公廁在山下)",
+      "**園內無餐飲**——上車前吃或帶輕食(禁止藤棚下飲食)",
+      "**不建議雨天**——紫藤下垂濕重、拍照效果差"
+    ]
+  },
+  "nearby_spots": [
+    "kokura",
+    "mojiko"
+  ],
+  "notes_for_planners": "河内藤園為 spot 級景點(單一景點、無 sub_spots)。**極重要:完全預約制**——WEB チケット 3/25 開賣、コンビニ 4/1 開賣、¥600 + 當日追加 ¥1,000 = 1,600 円/人。開園期僅紫藤 4/18–5/6 & 紅葉 11 月中–下。**建議自駕**、與小倉/皿倉山組合成一日行程。若無自駕請考慮計程車或シャトルバス。若非紫藤/紅葉季來訪,此點無法排入行程。"
+};
+</script>
+    <script>
+        TripPlanner.hydrateSpot('info.json');
+    </script>
+</body>
+</html>

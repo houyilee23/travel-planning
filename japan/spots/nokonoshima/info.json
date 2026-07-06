@@ -1,0 +1,397 @@
+{
+    "meta": {
+        "compiled_date": "2026-07",
+        "currency": "JPY",
+        "language_note": "所有金額為日圓(JPY),除非另註。時間為 24 小時制。",
+        "research_source": "_research.md",
+        "sources": [
+            { "name": "のこのしまアイランドパーク 公式", "url": "https://nokonoshima.com/" },
+            { "name": "福岡市營渡船", "url": "https://www.city.fukuoka.lg.jp/kowan/kyakusen/hakata-port/hyo.html" },
+            { "name": "Wikipedia Nokonoshima Island Park", "url": "https://ja.wikipedia.org/wiki/%E3%81%AE%E3%81%93%E3%81%AE%E3%81%97%E3%81%BE%E3%82%A2%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E3%83%91%E3%83%BC%E3%82%AF" }
+        ],
+        "verification_pending": [
+            "2026 年アイランドパーク コスモス見頃具體日程。",
+            "2026 年菜花見頃具體日程(通常 3/末–4/中)。",
+            "渡輪 2026 年夏季臨時班次。",
+            "Pikmin Bloom 能古島地區明信片實際圖像。",
+            "民宿のこの家 2026 年營業狀況。"
+        ]
+    },
+
+    "slug": "nokonoshima",
+    "name_zh": "能古島",
+    "name_en": "Nokonoshima",
+    "name_ja": "能古島(のこのしま)",
+    "country": "japan",
+    "region": "福岡",
+    "level": "area",
+    "type": ["nature", "park", "photo-spot", "landmark"],
+    "coordinates": { "lat": 33.6236, "lng": 130.2792 },
+    "address": "福岡県福岡市西區能古島",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.6236,130.2792",
+    "official_url": "https://nokonoshima.com/",
+    "tags": ["離島", "花海", "コスモス", "菜花", "櫻花", "渡輪", "福岡奧座敷"],
+    "best_seasons": ["spring", "autumn"],
+    "recommended_duration_hours": 5,
+
+    "description_short": "博多灣西部小島,福岡『奧座敷』——距市中心僅 10 分渡輪即到,擁有 15 ha 花海觀光園『のこのしまアイランドパーク』,10-11 月コスモス 50 萬株、3-4 月櫻花+菜花為兩大高潮。",
+    "description_long": "**能古島(Nokonoshima)** 是博多灣西部的小島,周長約 12 km、面積 3.95 km²、人口約 700 人。以『福岡奧座敷』聞名——距福岡市中心僅 10 分渡輪、卻擁有離島感的花海與海景。\n\n核心景點是**のこのしまアイランドパーク**(15 ha 私營觀光花園,1969 年開園),四季花海主題:3 月末–5 月上 **櫻花隧道 + 菜花田**、5-6 月 皋月躑躅、7 月 向日葵、8-9 月 百日草、**10 月上–11 月上 コスモス 50 萬株**(年度最大亮點,秋日粉紫黃三色海)、11 月中–12 月上 秋櫻延續 + 山茶。滿開期延長至 20:00 燈飾。\n\n島內另有牧の神展望台(195 m 高台、360° 眺望)、白鬚神社(1500+ 年古社)、姉子之濱(白沙海灘、免費海水浴)、能古うどん名店。從福岡市地鐵『姪浜駅』+ 渡輪 10 分,單程 ¥590 內、半天可完成往返。",
+
+    "photos": [
+        { "file": "img/cherry-gate.jpg", "caption": "アイランドパーク 入園口櫻花隧道(3 月末–4 月初)", "credit": "Wikimedia Commons CC BY-SA" },
+        { "file": "img/canola-field.jpg", "caption": "菜花田 + 志賀島眺望", "credit": "Wikimedia Commons CC BY-SA" },
+        { "file": "img/island-aerial.jpg", "caption": "能古島空拍", "credit": "Wikimedia Commons CC BY-SA" },
+        { "file": "img/bay-view.jpg", "caption": "博多灣 & 福岡市街(從島眺望)", "credit": "Wikimedia Commons CC BY-SA" },
+        { "file": "img/beach.jpg", "caption": "能古島 海灘", "credit": "Wikimedia Commons CC BY-SA" }
+    ],
+
+    "overview": {
+        "geography": "博多灣西部小島,周長 12 km、面積 3.95 km²、人口約 700 人。距福岡市中心渡輪 10 分。",
+        "hub": "福岡市營渡船『姪浜港 ⇄ 能古港』10 分、¥230,班次每 30–60 分一班。能古港→アイランドパーク 西鉄バス 15 分。",
+        "sub_areas": [
+            { "name": "能古港周邊", "description": "小碼頭、觀光案内、白鬚神社、能古うどん本店" },
+            { "name": "アイランドパーク(南端)", "description": "15 ha 觀光花園、四季花海、伴手禮、餐廳" },
+            { "name": "牧の神展望台(北端)", "description": "195 m 高台、360° 眺望" },
+            { "name": "姉子之濱(北岸)", "description": "白沙海灘、海水浴 & BBQ" }
+        ]
+    },
+
+    "alerts": [
+        {
+            "level": "info",
+            "title": "アイランドパーク コスモス見頃 10 上–11 上 週末擁擠",
+            "description": "10 月上–11 月上コスモス 50 萬株見頃期,週末渡輪可能滿員需等下班;アイランドパーク建議 9:00 開園立即進場,或改平日參訪。滿開期延長至 20:00 燈飾。",
+            "affects_sub_spots": ["island-park"]
+        },
+        {
+            "level": "info",
+            "title": "渡輪不需預約 但週末花期滿員需等",
+            "description": "福岡市營渡船每 30–60 分一班,不需預約當日買票即上。但週末花期(3-4 月櫻花 / 10-11 月コスモス)可能滿員需等 30 分下班。首班 5:15、末班 23:00(週日祝日 6:15–22:00)。"
+        }
+    ],
+
+    "sub_spots": [
+        {
+            "slug": "island-park",
+            "name_zh": "のこのしまアイランドパーク",
+            "name_en": "Nokonoshima Island Park",
+            "coordinates": { "lat": 33.6236, "lng": 130.2792 },
+            "address": "福岡県福岡市西區能古島 1624",
+            "opening_hours": "平日 9:00–17:30;週日祝日 9:00–18:30;菜花/コスモス滿開時延長至 20:00",
+            "admission_fee": "大人(高中生+)1,500 円、小中生 800 円、幼兒(3+)500 円",
+            "duration_minutes": 180,
+            "features": [
+                "1969 年開園,約 15 ha 私營觀光花園",
+                "**10/上–11/上 コスモス 50 萬株**(年度最大亮點,秋日粉紫黃三色海)、3/末–5/上 櫻花+菜花隧道",
+                "**滿開期延長至 20:00 燈飾**、附昔懐かし遊技場、陶芸館、ワンダーランド動物觸摸、のこの市場餐廳"
+            ],
+            "bus_access": "能古港下船後西鉄バス『能古島アイランドパーク行』15 分、¥250",
+            "parking": "無自駕(需渡輪)",
+            "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.6236,130.2792",
+            "official_url": "https://nokonoshima.com/",
+            "tags": ["花海", "コスモス", "櫻花", "菜花", "1969", "夜間燈飾"],
+            "pikmin_postcard_hint": true,
+            "thumbnail": "img/cherry-gate.jpg",
+            "gallery": [
+                { "file": "img/cherry-gate.jpg", "caption": "入園口櫻花隧道", "credit": "Wikimedia Commons CC BY-SA" },
+                { "file": "img/canola-field.jpg", "caption": "菜花田 + 志賀島眺望", "credit": "Wikimedia Commons CC BY-SA" }
+            ],
+            "detailed_description": "のこのしまアイランドパークは 1969 年開園的私營觀光花園,面積約 15 ha,是能古島最大人氣景點。\n\n**四季花海行事**:\n- **3 月末–4 月初**:入園口前**櫻花隧道**、園內染井吉野盛開\n- **3 月末–5 月上**:**菜花田**(志賀島眺望背景)、櫻花+菜花可同框\n- **5 月中–6 月中**:皋月躑躅\n- **6 月**:紫陽花\n- **7 月**:向日葵\n- **8-9 月**:百日草(zinnia)\n- **10 月上–11 月上**:**コスモス 50 萬株**(年度最大亮點),粉紅、紫、黃三色秋日海\n- **11 月中–12 月上**:秋櫻延續 + 山茶(cherry sasanqua)\n\n**滿開期延長至 20:00 燈飾**(菜花期 3-4 月週末 / コスモス期 10-11 月週末),夜間點燈為福岡秋季景觀。\n\n**附設施(雨天備案)**:\n- **お食事処 のこの市場**:定食 ¥1,000–1,500、島豚肉丼、島うどん\n- **お土産処 島の香**:伴手禮、能古みかんジュース、能古うどん\n- **昔懐かし遊技場**:1960 年代復古遊戲場,一次 ¥100\n- **陶芸館**:陶藝體驗 ¥2,000(需預約)\n- **ワンダーランド**:小型動物觸摸(羊、兔),兒童喜歡"
+        },
+        {
+            "slug": "noko-port",
+            "name_zh": "能古港 周邊",
+            "name_en": "Nokonoshima Port Area",
+            "coordinates": { "lat": 33.6317, "lng": 130.2814 },
+            "address": "福岡県福岡市西區能古(能古渡船場)",
+            "opening_hours": "港 24 小時;商店 8:00–19:00",
+            "admission_fee": "免費",
+            "duration_minutes": 45,
+            "features": [
+                "小碼頭 + 觀光案内所 + 商店 + 能古うどん本店",
+                "白鬚神社(1500+ 年古社,徒步 15 分)",
+                "腳踏車/電動自行車 租借(¥1,000/日)"
+            ],
+            "bus_access": "福岡市營渡船『姪浜港 → 能古港』10 分、¥230",
+            "parking": "姪浜港附近付費 P",
+            "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.6317,130.2814",
+            "tags": ["渡船場", "商店", "白鬚神社", "腳踏車"],
+            "pikmin_postcard_hint": true
+        },
+        {
+            "slug": "makinoami-observatory",
+            "name_zh": "牧の神展望台",
+            "name_en": "Makinoami Observatory",
+            "coordinates": { "lat": 33.6167, "lng": 130.2803 },
+            "address": "福岡県福岡市西區能古(島南端)",
+            "opening_hours": "24 小時開放",
+            "admission_fee": "免費",
+            "duration_minutes": 30,
+            "features": [
+                "能古島最高峰 195 m 高台",
+                "360° 眺望博多灣、玄界灘、福岡市街、志賀島",
+                "傍晚夕陽景色佳"
+            ],
+            "bus_access": "能古渡船場徒步 45 分/西鉄バス『能古島アイランドパーク行』20 分下車",
+            "parking": "免費、小型",
+            "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.6167,130.2803",
+            "tags": ["展望台", "夕陽", "免費", "360°"],
+            "pikmin_postcard_hint": true
+        },
+        {
+            "slug": "aneko-beach",
+            "name_zh": "姉子之濱",
+            "name_en": "Aneko Beach",
+            "coordinates": { "lat": 33.6383, "lng": 130.2764 },
+            "address": "福岡県福岡市西區能古(島北岸)",
+            "opening_hours": "24 小時;海水浴場 7-8 月",
+            "admission_fee": "免費",
+            "duration_minutes": 60,
+            "features": [
+                "能古島北岸白沙海灘",
+                "免費海水浴 & BBQ",
+                "夏日 7-8 月為海水浴季,其他季節可散步"
+            ],
+            "bus_access": "能古港徒步 20 分或島營巴士",
+            "parking": "小型 P",
+            "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.6383,130.2764",
+            "tags": ["海灘", "海水浴", "BBQ", "免費"]
+        }
+    ],
+
+    "transportation": {
+        "local_bus": {
+            "system_name": "西鉄バス 能古島島內線",
+            "hub": "能古港",
+            "fare_single_adult": 250,
+            "ic_card_supported": true,
+            "lines": [
+                {
+                    "name": "能古島アイランドパーク行",
+                    "route": "能古港 – 島營巴士站 – アイランドパーク",
+                    "frequency": "每 30–60 分一班,配合渡輪時刻",
+                    "usage": "島內主要交通"
+                }
+            ],
+            "notes": "支援 nimoca/Suica IC 卡"
+        },
+        "walk_estimates": [
+            { "from": "姪浜駅", "to": "姪浜港", "minutes": 15 },
+            { "from": "能古港", "to": "アイランドパーク(徒步)", "minutes": 40 },
+            { "from": "能古港", "to": "白鬚神社", "minutes": 15 },
+            { "from": "能古港", "to": "牧の神展望台", "minutes": 45 }
+        ],
+        "taxi": {
+            "starting_fare": 690,
+            "typical_full_loop_fare": "1,200(能古港 → アイランドパーク)",
+            "notes": "島內計程車少,建議預約或搭巴士"
+        }
+    },
+
+    "access_from_major_cities": [
+        {
+            "origin": "博多站",
+            "options": [
+                {
+                    "mode": "地鐵 + 巴士 + 渡輪",
+                    "route": "博多 → 地鐵空港線 → 姪浜 → 巴士 → 姪浜港 → 渡輪 → 能古港",
+                    "duration": "約 50 分",
+                    "cost_total": 590,
+                    "cost_breakdown": "地鐵 260 + 巴士 100 + 渡輪 230",
+                    "notes": "**推薦、直達方式**;渡輪不需預約"
+                }
+            ]
+        },
+        {
+            "origin": "天神",
+            "options": [
+                {
+                    "mode": "地鐵 + 巴士 + 渡輪",
+                    "route": "天神 → 地鐵空港線 → 姪浜 → 巴士 → 姪浜港 → 渡輪 → 能古港",
+                    "duration": "約 45 分",
+                    "cost_total": 540,
+                    "cost_breakdown": "地鐵 210 + 巴士 100 + 渡輪 230"
+                }
+            ]
+        },
+        {
+            "origin": "福岡機場",
+            "options": [
+                {
+                    "mode": "地鐵 + 巴士 + 渡輪",
+                    "route": "福岡機場 → 地鐵空港線(直達)→ 姪浜 → 姪浜港 → 渡輪 → 能古港",
+                    "duration": "約 55 分",
+                    "cost_total": 670,
+                    "cost_breakdown": "地鐵 340 + 巴士 100 + 渡輪 230"
+                }
+            ]
+        }
+    ],
+
+    "viewing_tips": [
+        {
+            "title": "拍照重點時段與位置",
+            "icon": "📷",
+            "rows": [
+                { "label": "アイランドパーク コスモス見頃(10 上–11 上)", "value": "早上 9:00 開園立即進、光線最柔" },
+                { "label": "櫻花期(3 月末–4 月初)", "value": "入園口前櫻花隧道 + 菜花田同框" },
+                { "label": "牧の神展望台", "value": "白天全景/傍晚夕陽" },
+                { "label": "黃昏渡輪", "value": "17:00–18:00 能古港往姪浜港、配福岡塔剪影" },
+                { "type": "spots", "label": "推薦機位", "tags": ["櫻花隧道", "菜花田+志賀島", "コスモス粉紫海", "牧の神展望台", "黃昏渡輪"] }
+            ]
+        },
+        {
+            "title": "季節花海行事",
+            "icon": "🌸",
+            "rows": [
+                { "label": "**櫻花+菜花 3/末–5/上**", "value": "**春季雙主角**、入園口隧道 + 志賀島眺望背景" },
+                { "label": "皋月躑躅 5-6 月", "value": "" },
+                { "label": "向日葵 7 月", "value": "" },
+                { "label": "百日草 8-9 月", "value": "" },
+                { "label": "**コスモス 10/上–11/上**", "value": "**50 萬株、年度最大亮點**、粉紫黃三色海" },
+                { "label": "山茶 11 月中–12 月上", "value": "冬花" }
+            ]
+        },
+        {
+            "title": "季節人潮指數",
+            "icon": "👥",
+            "rows": [
+                { "type": "bar-chart", "label": "コスモス見頃週末", "percent": 100 },
+                { "type": "bar-chart", "label": "櫻花見頃週末", "percent": 90 },
+                { "type": "bar-chart", "label": "GW 4/29–5/6", "percent": 75 },
+                { "type": "bar-chart", "label": "夏休 7-8 月", "percent": 55 },
+                { "type": "bar-chart", "label": "平常週末", "percent": 35 },
+                { "type": "bar-chart", "label": "平常平日", "percent": 15 }
+            ],
+            "footnote": "花期週末渡輪可能滿員需等下班(每 30-60 分一班)"
+        }
+    ],
+
+    "seasonal_calendar": [
+        { "month": 1, "themes": ["寒櫻、水仙"], "highlights": "遊客少" },
+        { "month": 2, "themes": ["早咲櫻"], "highlights": "" },
+        { "month": 3, "themes": ["櫻花初 + 菜花"], "highlights": "3 月末開始" },
+        { "month": 4, "themes": ["**櫻花見頃 + 菜花**"], "highlights": "入園口隧道" },
+        { "month": 5, "themes": ["皋月躑躅"], "highlights": "" },
+        { "month": 6, "themes": ["紫陽花"], "highlights": "" },
+        { "month": 7, "themes": ["向日葵、姉子之濱海水浴"], "highlights": "" },
+        { "month": 8, "themes": ["百日草、海水浴"], "highlights": "" },
+        { "month": 9, "themes": ["秋櫻初(部分早開)、赤蕎麦"], "highlights": "" },
+        { "month": 10, "themes": ["**コスモス見頃 10 上–11 上**"], "highlights": "50 萬株、年度亮點" },
+        { "month": 11, "themes": ["コスモス末期 + 秋櫻 + 山茶"], "highlights": "" },
+        { "month": 12, "themes": ["冬季山茶"], "highlights": "遊客少" }
+    ],
+
+    "food": {
+        "specialties": [
+            { "name": "能古うどん", "description": "平打太麵、島豚肉配料,能古島名物,¥800" },
+            { "name": "能古みかん", "description": "秋冬柑橘、伴手禮首選" },
+            { "name": "島豚肉丼", "description": "アイランドパーク內限定" }
+        ],
+        "restaurants": [
+            { "id": "noko-ichiba", "name": "お食事処 のこの市場", "type": "定食", "signature": "島豚肉丼 ¥1,300、島うどん ¥900", "address": "アイランドパーク內", "notes": "含入園需另購票" },
+            { "id": "noko-udon-honten", "name": "能古うどん 本店", "type": "うどん", "signature": "能古うどん ¥800", "address": "能古港附近", "notes": "港町名店" },
+            { "id": "noko-cafe", "name": "能古カフェ", "type": "咖啡", "notes": "能古港前" },
+            { "id": "shima-no-ka", "name": "お土産処 島の香", "type": "伴手禮", "signature": "能古みかんジュース、能古うどん乾麵", "address": "アイランドパーク內", "notes": "" }
+        ],
+        "convenience_note": "**能古島島內無便利店**——飲食水建議在姪浜港/姪浜駅購入。港前小賣店有基本零食飲料。"
+    },
+
+    "lodging": {
+        "areas": [
+            {
+                "area": "能古島島內(選擇極少)",
+                "pros": ["清晨/傍晚享受無人海島", "海景 & 花海近"],
+                "cons": ["餐飲極少、無便利店", "夜生活無"],
+                "recommendations": [
+                    { "name": "能古シーサイドカントリークラブ", "category": "hotel", "notes": "高爾夫附住宿、15,000+ 円" },
+                    { "name": "民宿 のこの家", "category": "guesthouse", "notes": "6,000/晚(和室)" }
+                ]
+            },
+            {
+                "area": "福岡市內(當日往返推薦)",
+                "pros": ["渡輪 10 分即到", "選擇豐富"],
+                "cons": ["需早班 or 末班渡輪"],
+                "recommendations": [
+                    { "name": "見博多/天神景點頁", "category": "hotel", "notes": "推薦以福岡市內為住宿據點,能古島半日往返" }
+                ]
+            }
+        ]
+    },
+
+    "sample_routes": [
+        {
+            "name": "A. 花海半日(推薦)",
+            "duration": "half day",
+            "style": "flower",
+            "stops": [
+                { "time": "09:00", "activity": "姪浜港發渡輪(9:15 到能古港)" },
+                { "time": "09:30", "activity": "西鉄バス至アイランドパーク" },
+                { "time": "09:45", "activity": "アイランドパーク花海遊覽", "note": "3 小時", "refs": { "sub_spots": ["island-park"] } },
+                { "time": "12:45", "activity": "のこの市場午餐", "refs": { "restaurants": ["noko-ichiba"] } },
+                { "time": "13:45", "activity": "徒步/巴士下山" },
+                { "time": "14:15", "activity": "能古港附近散步、白鬚神社", "refs": { "sub_spots": ["noko-port"] } },
+                { "time": "15:15", "activity": "渡輪返程" }
+            ]
+        },
+        {
+            "name": "B. 全日 島探險",
+            "duration": "1 day",
+            "style": "explore",
+            "stops": [
+                { "time": "09:00", "activity": "姪浜港發渡輪" },
+                { "time": "09:30", "activity": "アイランドパーク", "note": "2.5 小時", "refs": { "sub_spots": ["island-park"] } },
+                { "time": "12:00", "activity": "午餐 のこの市場", "refs": { "restaurants": ["noko-ichiba"] } },
+                { "time": "13:00", "activity": "徒步至白鬚神社 + 能古港週邊", "refs": { "sub_spots": ["noko-port"] } },
+                { "time": "14:00", "activity": "姉子之濱海灘散步", "refs": { "sub_spots": ["aneko-beach"] } },
+                { "time": "15:00", "activity": "牧の神展望台", "refs": { "sub_spots": ["makinoami-observatory"] } },
+                { "time": "16:30", "activity": "能古うどん本店晚早餐", "refs": { "restaurants": ["noko-udon-honten"] } },
+                { "time": "17:30", "activity": "傍晚渡輪返程" }
+            ]
+        },
+        {
+            "name": "C. 家庭親子半日",
+            "duration": "half day",
+            "style": "family",
+            "stops": [
+                { "time": "09:30", "activity": "渡輪" },
+                { "time": "10:00", "activity": "アイランドパーク:昔懐かし遊技場 + ワンダーランド 動物觸摸", "refs": { "sub_spots": ["island-park"] } },
+                { "time": "12:00", "activity": "午餐 + 陶芸體驗", "refs": { "restaurants": ["noko-ichiba"] } },
+                { "time": "14:00", "activity": "姉子之濱海灘玩水/BBQ", "refs": { "sub_spots": ["aneko-beach"] } },
+                { "time": "16:00", "activity": "渡輪返程" }
+            ]
+        }
+    ],
+
+    "pikmin_postcards": {
+        "status": "unconfirmed-official",
+        "official_walk": false,
+        "notes": "能古島為福岡代表花海離島,アイランドパーク、能古港、牧の神展望台為主要地標,玩家造訪時可能取得地標明信片。目前未發現官方 Postcard Walk 活動。",
+        "recommended_spots_slugs": ["island-park", "noko-port", "makinoami-observatory"],
+        "images": []
+    },
+
+    "practical_notes": {
+        "peak_seasons": [
+            "**コスモス見頃 10/上–11/上 週末**(年度最擁擠)",
+            "**櫻花+菜花 3/末–4/初 週末**",
+            "GW 4/29–5/6",
+            "夏休 7-8 月週末(姉子之濱海水浴)"
+        ],
+        "peak_hour_note": "花期週末渡輪可能滿員需等 30 分下班;アイランドパーク建議 9:00 開園立即進場。渡輪首班 5:15、末班 23:00(週日祝日 6:15–22:00),回程注意時刻表。",
+        "payment": "アイランドパーク可信用卡;島內小店多現金;IC 卡(nimoca/Suica)僅用於渡輪 & 巴士。",
+        "wifi": "アイランドパーク內有 Free Wi-Fi;港前 4G/5G 訊號 OK;島中央訊號弱。",
+        "weather_clothing": "海島風大、備防風外套;夏日防曬帽必備;秋日 15–20°C 舒適。",
+        "misc": [
+            "**能古島島內無便利店** — 飲食水建議在姪浜港/姪浜駅購入",
+            "渡輪不需預約當日買票即上,但花期週末可能滿員需等下班",
+            "廁所:渡船場、アイランドパーク皆免費乾淨;島內公廁少",
+            "雨天備案:陶芸館為室內、可代替戶外行程",
+            "アイランドパーク コスモス滿開期夜間點燈至 20:00 為隱藏景色"
+        ]
+    },
+
+    "nearby_spots": ["uminonakamichi", "momochi", "itoshima"],
+
+    "notes_for_planners": "能古島為 area 級景點,含 4 個 sub_spots。核心動線為『渡輪 → アイランドパーク → 能古港散步 → 返程』半天(4–5 小時,含渡輪來回)。**10 月上–11 月上 コスモス**與 **3 月末–4 月上 櫻花+菜花**為兩大高潮。與 uminonakamichi、momochi 均在福岡海岸方向,但因渡輪時刻限制,建議獨立成一日行程。若時間充裕可與 itoshima 半日結合(需自駕)。"
+}

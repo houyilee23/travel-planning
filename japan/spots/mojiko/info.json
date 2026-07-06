@@ -1,0 +1,433 @@
+{
+    "meta": {
+        "compiled_date": "2026-07",
+        "currency": "JPY",
+        "language_note": "所有金額為日圓(JPY),除非另註。時間為 24 小時制。",
+        "research_source": "_research.md",
+        "sources": [
+            { "name": "門司港レトロ 公式", "url": "https://mojiko-retoro9.jp/" },
+            { "name": "舊門司三井俱樂部", "url": "https://www.mitsui-club.com/" },
+            { "name": "潮風号", "url": "https://retro-line.net/" },
+            { "name": "JR 九州 門司港駅", "url": "https://www.jr-mojiko.jp/" },
+            { "name": "北九州市觀光公式", "url": "https://kitakyushucity.guide/" },
+            { "name": "Wikipedia Mojiko Station", "url": "https://en.wikipedia.org/wiki/Mojik%C5%8D_Station" },
+            { "name": "Wikipedia Kanmon Straits", "url": "https://en.wikipedia.org/wiki/Kanmon_Straits" }
+        ],
+        "verification_pending": [
+            "潮風号 2026 年運行日程。",
+            "Blue Wing 橋 2026 年開合時刻確認。",
+            "舊三井俱樂部 2026 年特別展。",
+            "關門海峽博物館 2026 年新展示。",
+            "Pikmin Bloom 門司港地區明信片實際圖像。",
+            "燒咖哩ラリー 2026 年參加店家清單。"
+        ]
+    },
+
+    "slug": "mojiko",
+    "name_zh": "門司港復古街",
+    "name_en": "Mojiko Retro",
+    "name_ja": "門司港レトロ(もじこうレトロ)",
+    "country": "japan",
+    "region": "福岡(北九州)",
+    "level": "area",
+    "type": ["landmark", "photo-spot", "museum", "food"],
+    "coordinates": { "lat": 33.9442, "lng": 130.9633 },
+    "address": "福岡県北九州市門司區",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.9442,130.9633",
+    "official_url": "https://mojiko-retoro9.jp/",
+    "tags": ["復古", "港町", "重要文化財", "關門海峽", "燒咖哩", "北九州"],
+    "best_seasons": ["spring", "autumn"],
+    "recommended_duration_hours": 5,
+
+    "description_short": "北九州市關門海峽南岸港町,1889 年開港後作明治大正三大貿易港之一,保留大量洋風建築,1988 年整備為『門司港レトロ』觀光區。門司港駅、舊三井俱樂部為重要文化財;招牌美食『燒咖哩』。",
+    "description_long": "**門司港(Mojiko)** 位於北九州市門司區,關門海峽南岸,面對山口縣下關(僅隔 700 m)。1889 年開港後,作為明治大正時代日本三大貿易港之一興盛,國際輸出九州石炭 & 米,與英國/清朝直航。港區保留大量明治~昭和初期洋風建築,1988 年北九州市與 JR 九州整備為『**門司港レトロ**』觀光區。\n\n**核心景點**:\n- **門司港駅**(1914 年落成、新文藝復興樣式、**日本現存最古的木造車站建物、國家重要文化財**、2019 年大整修恢復大正原貌)\n- **舊門司三井俱樂部**(1921 年三井物產迎賓館、**國家重要文化財**、愛因斯坦 1922 年下榻房)\n- **門司港レトロ展望室**(黒川紀章設計 103 m 高塔、31F 展望室)\n- **關門海峽**(僅 700 m 寬,九州與本州分界、Blue Wing 全國首行人跳橋每日 6 回開合、關門連絡船 5 分至下關、關門海底人行隧道免費 780 m)\n- **潮風号**(觀光小火車、假日 4-11 月運行、¥300 單程)\n\n**名物美食**:**燒咖哩**(咖哩飯覆蛋+起司烤成焦香,20+ 家店、¥1,000–1,500)。從博多 JR 特急『ソニック』約 1h40m、¥2,900 直達;與小倉 & 下關組合為關門海峽一日遊。",
+
+    "photos": [
+        { "file": "img/mojiko-station.jpg", "caption": "門司港駅(1914 大正建築、重要文化財)", "credit": "Wikimedia Commons CC BY-SA" },
+        { "file": "img/moji-port-hotel.jpg", "caption": "門司港ホテル & 港區", "credit": "Wikimedia Commons CC BY-SA" },
+        { "file": "img/blue-wing-bridge.jpg", "caption": "Blue Wing 門司 行人跳橋", "credit": "Wikimedia Commons CC BY-SA" },
+        { "file": "img/panoramic.jpg", "caption": "門司港レトロ 全景", "credit": "Wikimedia Commons CC BY-SA" },
+        { "file": "img/highmart.jpg", "caption": "Highmart 展望塔 & Blue Wing 橋", "credit": "Wikimedia Commons CC BY-SA" }
+    ],
+
+    "overview": {
+        "geography": "北九州市門司區關門海峽南岸,對岸為山口縣下關(僅 700 m 隔)。港區約 500 m × 500 m,徒步串連。",
+        "hub": "JR 鹿児島本線『門司港駅』——**日本現存最古木造車站、國家重要文化財**、大正 1914 年落成。從博多 JR 特急ソニック 1h40m、¥2,900。",
+        "sub_areas": [
+            { "name": "港區中心", "description": "門司港駅、舊三井俱樂部、レトロ展望室、餐飲街(徒步 5 分內)" },
+            { "name": "關門海峽側", "description": "Blue Wing 橋、關門連絡船、關門海峽博物館" },
+            { "name": "和布刈方向", "description": "和布刈神社、潮風号終點、關門海底人行隧道口(往下關)" }
+        ]
+    },
+
+    "alerts": [
+        {
+            "level": "info",
+            "title": "Blue Wing 門司 每日 6 回開合",
+            "description": "全國第一座行人跳橋、每日 10:00 / 11:00 / 13:00 / 14:00 / 15:00 / 16:00 開合、20 分,行程需配合時刻。20 分內橋分開,行人在開合時觀賞,結束後過橋。",
+            "affects_sub_spots": ["kanmon-straits"]
+        },
+        {
+            "level": "info",
+            "title": "潮風号 4-11 月假日運行",
+            "description": "門司港駅→和布刈神社的觀光小火車,4-11 月假日 + 春/夏/秋休 + GW 運行,冬季無運行。單程 ¥300、一日券 ¥600。",
+            "affects_sub_spots": ["shiokaze"]
+        }
+    ],
+
+    "sub_spots": [
+        {
+            "slug": "mojiko-station",
+            "name_zh": "門司港駅",
+            "name_en": "Mojiko Station",
+            "coordinates": { "lat": 33.9450, "lng": 130.9636 },
+            "address": "福岡県北九州市門司區西海岸 1-5-31",
+            "opening_hours": "全日開放(車站);2F 展示 10:00–17:00",
+            "admission_fee": "免費",
+            "duration_minutes": 30,
+            "features": [
+                "1914 年落成、大正時代西洋新文藝復興樣式(Neo-Renaissance)",
+                "**日本現存最古的木造車站建物、國家重要文化財**",
+                "2019 年完成大整修恢復大正原貌,1F 大廳 + 舊駅長室 + 舊三等待合室(現星巴克)"
+            ],
+            "bus_access": "JR 鹿児島本線終點站",
+            "parking": "站前付費 P",
+            "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.9450,130.9636",
+            "official_url": "https://www.jr-mojiko.jp/",
+            "tags": ["JR", "重要文化財", "1914", "新文藝復興"],
+            "pikmin_postcard_hint": true,
+            "thumbnail": "img/mojiko-station.jpg",
+            "gallery": [
+                { "file": "img/mojiko-station.jpg", "caption": "門司港駅(1914 落成、重要文化財)", "credit": "Wikimedia Commons CC BY-SA" }
+            ],
+            "detailed_description": "門司港駅是 1914 年(大正 3 年)落成的木造車站建物,建築樣式為西洋新文藝復興(Neo-Renaissance),對稱設計、灰白瓷磚外牆、屋頂鑄鐵飾。**日本現存最古的木造車站建物**,1988 年指定為**國家重要文化財**。\n\n**歷史**:門司港開港(1889)後,九州鐵道公司於 1891 年設立門司站(現址向南 350 m 的舊門司驛),1914 年遷至現址並改建為西洋建築,成為九州鐵路的門面。1942 年關門海底鐵路隧道開通後改稱『門司港駅』。\n\n**2019 年大整修**:歷經 6 年 40 億円工程,恢復大正時代原貌——外牆瓷磚全部替換、大廳吊燈修復、舊售票窗口重現、鑄鐵屋頂裝飾恢復。\n\n**見所**:\n- 1F **中央大廳**:大正時代吊燈、瓷磚地板、舊售票窗口\n- 1F **舊駅長室**:大正家具、舊電話\n- 1F **舊三等待合室**:現改為 Starbucks Reserve,大正洋風空間內喝咖啡\n- 2F **展示室**:門司港開港歷史"
+        },
+        {
+            "slug": "mitsui-club",
+            "name_zh": "舊門司三井俱樂部",
+            "name_en": "Former Moji Mitsui Club",
+            "coordinates": { "lat": 33.9442, "lng": 130.9633 },
+            "address": "福岡県北九州市門司區港町 7-1",
+            "opening_hours": "建物公開 9:00–17:00(無休);餐廳午餐 11:00–14:00;咖啡 14:00–17:00",
+            "admission_fee": "1F 免費;2F 記念室 大人 150 円、中小生 70 円",
+            "duration_minutes": 45,
+            "features": [
+                "1921 年三井物產迎賓館建築、**國家重要文化財**、和洋折衷風格",
+                "**愛因斯坦記念室**(1922 年愛因斯坦訪日時下榻房)、**林芙美子記念室**(門司出身女作家《放浪記》)",
+                "1F 餐廳『三井倶樂部』(焼きカレー、明太子)、大正吊燈 & 天井花紋"
+            ],
+            "bus_access": "門司港駅徒步 3 分",
+            "parking": "共用附近 P",
+            "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.9442,130.9633",
+            "official_url": "https://www.mitsui-club.com/",
+            "tags": ["重要文化財", "1921", "愛因斯坦", "林芙美子", "洋館"],
+            "pikmin_postcard_hint": true
+        },
+        {
+            "slug": "retro-observation",
+            "name_zh": "門司港レトロ展望室",
+            "name_en": "Mojiko Retro Observation",
+            "coordinates": { "lat": 33.9425, "lng": 130.9642 },
+            "address": "福岡県北九州市門司區東港町 1-32",
+            "opening_hours": "10:00–22:00(最終入場 21:30);第 4 週一休(祝日則翌日)",
+            "admission_fee": "大人 300 円、小中生 150 円",
+            "duration_minutes": 45,
+            "features": [
+                "**黒川紀章設計、31F、103 m 高**",
+                "360° 眺望門司港 + 關門海峽 + 下關側",
+                "咖啡吧;傍晚黃昏+夜景切換最佳"
+            ],
+            "bus_access": "門司港駅徒步 5 分",
+            "parking": "共用",
+            "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.9425,130.9642",
+            "tags": ["展望", "黒川紀章", "103m", "夜景"],
+            "pikmin_postcard_hint": true,
+            "thumbnail": "img/highmart.jpg",
+            "gallery": [
+                { "file": "img/highmart.jpg", "caption": "Highmart 展望塔 & Blue Wing 橋", "credit": "Wikimedia Commons CC BY-SA" }
+            ]
+        },
+        {
+            "slug": "kanmon-straits",
+            "name_zh": "關門海峽 & Blue Wing 橋",
+            "name_en": "Kanmon Straits & Blue Wing Bridge",
+            "coordinates": { "lat": 33.9500, "lng": 130.9500 },
+            "address": "福岡県北九州市門司區與山口縣下關",
+            "opening_hours": "海峽24 小時;連絡船 6:20 起每 20 分一班;人行隧道 6:00–22:00 免費",
+            "admission_fee": "海峽免費;連絡船 ¥400;人行隧道免費",
+            "duration_minutes": 90,
+            "features": [
+                "**福岡與山口分界**、寬僅 700 m",
+                "**Blue Wing 門司**:全國第一座行人跳橋、每日 10:00 / 11:00 / 13:00 / 14:00 / 15:00 / 16:00 開合 20 分",
+                "**關門海底人行隧道**(免費 780 m 徒步 15 分至山口)、關門連絡船 5 分至下關"
+            ],
+            "bus_access": "門司港駅徒步 3 分(橋 & 連絡船);和布刈徒步 5 分(隧道口)",
+            "parking": "門司港レトロ P 共用",
+            "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.9500,130.9500",
+            "tags": ["海峽", "跳橋", "行人隧道", "連絡船", "關門"],
+            "pikmin_postcard_hint": true,
+            "thumbnail": "img/blue-wing-bridge.jpg",
+            "gallery": [
+                { "file": "img/blue-wing-bridge.jpg", "caption": "Blue Wing 門司 行人跳橋", "credit": "Wikimedia Commons CC BY-SA" },
+                { "file": "img/moji-port-hotel.jpg", "caption": "門司港ホテル & 港區", "credit": "Wikimedia Commons CC BY-SA" }
+            ]
+        },
+        {
+            "slug": "kanmon-kaikyo-museum",
+            "name_zh": "關門海峽博物館",
+            "name_en": "Kanmon Kaikyo Museum",
+            "coordinates": { "lat": 33.9450, "lng": 130.9622 },
+            "address": "福岡県北九州市門司區西海岸 1-3-3",
+            "opening_hours": "9:00–17:00;5 星期 4 休、年末年始休",
+            "admission_fee": "大人 500 円、中小生 200 円",
+            "duration_minutes": 60,
+            "features": [
+                "關門海峽歷史(源平合戰、下関戰爭、宮本武蔵VS佐々木小次郎)",
+                "大型立體海峽模型、船舶模型",
+                "4F 展望甲板(免費)"
+            ],
+            "bus_access": "門司港駅徒步 3 分",
+            "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.9450,130.9622",
+            "official_url": "https://mojiko-retoro9.jp/spot/kanmon_kaikyo_museum/",
+            "tags": ["博物館", "海峽歷史", "源平合戰", "宮本武蔵"]
+        },
+        {
+            "slug": "shiokaze",
+            "name_zh": "潮風号(觀光列車)",
+            "name_en": "Shiokaze Retro Line",
+            "coordinates": { "lat": 33.9442, "lng": 130.9640 },
+            "address": "福岡県北九州市門司區(門司港駅→和布刈神社)",
+            "opening_hours": "假日 & 春/夏/秋休 + GW,4 月~11 月運行;冬季停運",
+            "admission_fee": "單程 大人 300 円、小人 150 円;一日券 600 円",
+            "duration_minutes": 20,
+            "features": [
+                "2009 年開通觀光小火車",
+                "門司港駅→關門海峽博物館→和布刈神社,單程 10 分",
+                "冬季停運;4-11 月假日運行為主"
+            ],
+            "bus_access": "門司港駅",
+            "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.9442,130.9640",
+            "official_url": "https://retro-line.net/",
+            "tags": ["觀光列車", "小火車", "假日限定", "10 分"]
+        }
+    ],
+
+    "transportation": {
+        "walk_estimates": [
+            { "from": "門司港駅", "to": "舊三井俱樂部", "minutes": 3 },
+            { "from": "門司港駅", "to": "レトロ展望室", "minutes": 5 },
+            { "from": "門司港駅", "to": "關門海峽博物館", "minutes": 3 },
+            { "from": "展望室", "to": "Blue Wing 橋", "minutes": 3 },
+            { "from": "門司港駅", "to": "關門海底人行隧道入口", "minutes": 15 }
+        ],
+        "taxi": {
+            "starting_fare": 610,
+            "typical_full_loop_fare": "1,000(門司港駅 → 和布刈神社)",
+            "notes": "港區徒步為主;和布刈神社搭潮風号 or 計程車"
+        }
+    },
+
+    "access_from_major_cities": [
+        {
+            "origin": "博多站",
+            "options": [
+                {
+                    "mode": "JR 特急 ソニック",
+                    "route": "博多 → 小倉 → JR 鹿児島本線 → 門司港",
+                    "duration": "約 1h 40m",
+                    "cost_total": 2900,
+                    "notes": "特急券含,推薦",
+                    "booking_url": "https://www.jrkyushu.co.jp/"
+                },
+                {
+                    "mode": "JR 快速",
+                    "route": "博多 → 小倉 → 門司港",
+                    "duration": "約 2 小時",
+                    "cost_total": 1800,
+                    "notes": "省錢方案"
+                }
+            ]
+        },
+        {
+            "origin": "小倉",
+            "options": [
+                {
+                    "mode": "JR 鹿児島本線",
+                    "route": "小倉 → 門司港",
+                    "duration": "15 分",
+                    "cost_total": 300,
+                    "frequency": "每 10–20 分一班",
+                    "notes": "北九州樞紐,直達"
+                }
+            ]
+        },
+        {
+            "origin": "下關(山口縣)",
+            "options": [
+                {
+                    "mode": "關門連絡船",
+                    "route": "唐戶 → 門司港",
+                    "duration": "5 分",
+                    "cost_total": 400,
+                    "frequency": "6:20 起每 20 分一班"
+                },
+                {
+                    "mode": "關門海底人行隧道",
+                    "route": "徒步 780 m",
+                    "duration": "15 分",
+                    "cost_total": 0,
+                    "notes": "全國唯一海底行人隧道、免費"
+                }
+            ]
+        }
+    ],
+
+    "viewing_tips": [
+        {
+            "title": "拍照重點時段與位置",
+            "icon": "📷",
+            "rows": [
+                { "label": "門司港駅", "value": "早上 9:00–10:00 遊客少、大廳陽光柔和" },
+                { "label": "展望室", "value": "傍晚 17:00–19:00 黃昏+夜景切換" },
+                { "label": "Blue Wing 橋開合", "value": "10:00 / 11:00 / 13:00 / 14:00 / 15:00 / 16:00 每日 6 回" },
+                { "type": "spots", "label": "推薦機位", "tags": ["門司港駅大廳", "舊三井俱樂部", "展望室夜景", "Blue Wing 橋", "潮風号列車"] }
+            ]
+        },
+        {
+            "title": "季節主題",
+            "icon": "🌸",
+            "rows": [
+                { "label": "**潮風号 4-11 月**", "value": "**假日限定觀光列車**、冬季停運" },
+                { "label": "**櫻花 4 月上**", "value": "港區櫻+和布刈神社" },
+                { "label": "紅葉 11 月中–下", "value": "" },
+                { "label": "耶誕燈飾 12 月", "value": "港區點燈" }
+            ]
+        }
+    ],
+
+    "seasonal_calendar": [
+        { "month": 1, "themes": ["和布刈神事(舊曆元旦)"], "highlights": "" },
+        { "month": 2, "themes": ["冬椿"], "highlights": "" },
+        { "month": 3, "themes": ["桜初、潮風号 4 月起"], "highlights": "" },
+        { "month": 4, "themes": ["桜見頃"], "highlights": "潮風号開始" },
+        { "month": 5, "themes": ["GW"], "highlights": "" },
+        { "month": 6, "themes": ["梅雨"], "highlights": "" },
+        { "month": 7, "themes": ["夏休、燒咖哩ラリー"], "highlights": "夏季祭典" },
+        { "month": 8, "themes": ["お盆、夏"], "highlights": "" },
+        { "month": 9, "themes": ["秋深"], "highlights": "" },
+        { "month": 10, "themes": ["潮風号最盛、Halloween"], "highlights": "" },
+        { "month": 11, "themes": ["紅葉、レトロ + 秋景"], "highlights": "" },
+        { "month": 12, "themes": ["**耶誕燈飾、冬燈**"], "highlights": "港區點燈" }
+    ],
+
+    "food": {
+        "specialties": [
+            { "name": "燒咖哩(焼きカレー)", "description": "**門司港代表料理**——咖哩飯上覆蛋+起司烤成焦香,¥1,000–1,500,店家 20+" },
+            { "name": "バナナジャム", "description": "門司港開港時進口香蕉的紀念品" },
+            { "name": "關門海鮮", "description": "河豚(ふぐ)、鯛、烏賊(對岸下關為河豚之都)" }
+        ],
+        "restaurants": [
+            { "id": "bear-fruits", "name": "BEAR FRUITS 本店", "type": "燒咖哩", "signature": "**燒咖哩發源店** ¥1,200", "address": "門司港駅前", "notes": "" },
+            { "id": "princess-pipi", "name": "プリンセスピピ", "type": "燒咖哩", "signature": "改裝洋房、燒咖哩 ¥1,500", "notes": "" },
+            { "id": "mitsui-club-restaurant", "name": "三井倶樂部 レストラン", "type": "洋食", "signature": "重文建物內 ¥2,500", "address": "舊三井俱樂部 1F", "notes": "重要文化財內用餐" },
+            { "id": "hi-no-ataru", "name": "陽のあたる場所", "type": "咖啡", "signature": "海景 ¥900 甜品", "notes": "" },
+            { "id": "puratto-yaki-curry", "name": "ぷらっと 焼きカレー", "type": "燒咖哩(平價)", "signature": "小店 ¥900", "notes": "" }
+        ],
+        "convenience_note": "門司港駅前 Family Mart、餐廳集中港區。"
+    },
+
+    "lodging": {
+        "areas": [
+            {
+                "area": "門司港/北九州",
+                "pros": ["港景 & 復古氛圍", "早/晚遊客少"],
+                "cons": ["距博多 1h40m", "選擇有限"],
+                "recommendations": [
+                    { "name": "Premier Hotel Mojiko(門司港ホテル)", "category": "hotel", "notes": "海景 hotel、¥15,000+" },
+                    { "name": "Star Hotel Kokura", "category": "hotel", "notes": "小倉方向、¥7,000+" },
+                    { "name": "東橫 Inn 小倉站前", "category": "business hotel", "notes": "¥7,500+" }
+                ]
+            }
+        ]
+    },
+
+    "sample_routes": [
+        {
+            "name": "A. 半日經典(福岡出發)",
+            "duration": "half day",
+            "style": "history",
+            "stops": [
+                { "time": "09:00", "activity": "博多發 JR 特急" },
+                { "time": "10:40", "activity": "抵門司港駅", "refs": { "sub_spots": ["mojiko-station"] } },
+                { "time": "10:45", "activity": "門司港駅 + 舊三井俱樂部", "note": "1 小時", "refs": { "sub_spots": ["mojiko-station", "mitsui-club"] } },
+                { "time": "12:15", "activity": "燒咖哩午餐(BEAR FRUITS)", "refs": { "restaurants": ["bear-fruits"] } },
+                { "time": "13:30", "activity": "レトロ展望室", "refs": { "sub_spots": ["retro-observation"] } },
+                { "time": "14:15", "activity": "Blue Wing 橋(14:00 開合)", "refs": { "sub_spots": ["kanmon-straits"] } },
+                { "time": "14:45", "activity": "關門海峽博物館", "refs": { "sub_spots": ["kanmon-kaikyo-museum"] } },
+                { "time": "16:00", "activity": "潮風号至和布刈神社", "refs": { "sub_spots": ["shiokaze"] } },
+                { "time": "17:00", "activity": "返程" }
+            ]
+        },
+        {
+            "name": "B. 全日門司港 + 下關(關門聯遊)",
+            "duration": "1 day",
+            "style": "explore",
+            "stops": [
+                { "time": "09:00", "activity": "抵門司港" },
+                { "time": "09:15", "activity": "門司港駅 + 舊三井俱樂部", "refs": { "sub_spots": ["mojiko-station", "mitsui-club"] } },
+                { "time": "11:00", "activity": "燒咖哩午餐", "refs": { "restaurants": ["bear-fruits"] } },
+                { "time": "12:00", "activity": "關門連絡船至下關唐戶市場", "refs": { "sub_spots": ["kanmon-straits"] } },
+                { "time": "12:30", "activity": "唐戶市場海鮮午餐(河豚)" },
+                { "time": "14:00", "activity": "下關赤間神宮 + 火の山展望" },
+                { "time": "16:30", "activity": "關門連絡船回門司港" },
+                { "time": "17:00", "activity": "展望室夕陽", "refs": { "sub_spots": ["retro-observation"] } },
+                { "time": "18:00", "activity": "返程" }
+            ]
+        },
+        {
+            "name": "C. 攝影特化",
+            "duration": "half day",
+            "style": "photo-tour",
+            "stops": [
+                { "time": "15:00", "activity": "門司港駅到達", "refs": { "sub_spots": ["mojiko-station"] } },
+                { "time": "15:30", "activity": "舊三井俱樂部", "refs": { "sub_spots": ["mitsui-club"] } },
+                { "time": "16:00", "activity": "Blue Wing 橋開合(16:00)", "refs": { "sub_spots": ["kanmon-straits"] } },
+                { "time": "16:30", "activity": "展望室黃昏", "refs": { "sub_spots": ["retro-observation"] } },
+                { "time": "18:00", "activity": "夜景 + 燈飾" },
+                { "time": "19:30", "activity": "晚餐 + 返程" }
+            ]
+        }
+    ],
+
+    "pikmin_postcards": {
+        "status": "unconfirmed-official",
+        "official_walk": false,
+        "notes": "門司港為北九州代表歷史港町,門司港駅、舊三井俱樂部、關門海峽、展望室為主要地標,玩家造訪時可能取得地標明信片。",
+        "recommended_spots_slugs": ["mojiko-station", "mitsui-club", "kanmon-straits", "retro-observation"],
+        "images": []
+    },
+
+    "practical_notes": {
+        "peak_seasons": [
+            "GW 4/29–5/6",
+            "夏休 7-8 月",
+            "紅葉週末 11 月中–下",
+            "耶誕燈飾 12 月末"
+        ],
+        "peak_hour_note": "從博多需 1.5–2 小時,建議與小倉 & 唐戶(下關)組合成一日。Blue Wing 橋開合每日 6 回定時,行程需配合時刻。潮風号冬季停運。",
+        "payment": "大部分商店可信用卡 & PayPay;小咖啡多現金。",
+        "wifi": "門司港駅、展望室、主要景點有 Free Wi-Fi。",
+        "weather_clothing": "海邊風大、備防風;冬季寒風強;夏季悶熱備水。",
+        "misc": [
+            "從博多需 1.5–2 小時,建議與小倉 & 唐戶組合",
+            "Blue Wing 橋開合定時,行程需配合",
+            "潮風号 4-11 月假日限定,冬季停運",
+            "關門海底人行隧道免費、780 m,雨天備案",
+            "廁所:門司港駅、展望室、關門海峽博物館皆有"
+        ]
+    },
+
+    "nearby_spots": ["kokura", "kawachi-fujien", "munakata-taisha"],
+
+    "notes_for_planners": "門司港為 area 級景點,含 6 個 sub_spots。核心動線為『門司港駅 → 舊三井俱樂部 → 展望室 → Blue Wing 橋 → 潮風号』半天完成。**與小倉 & 下關可組成關門海峽一日遊**(關門連絡船 5 分至下關唐戶)。從博多 JR 特急 1h40m、¥2,900,建議與 kokura 同日安排。潮風号 4-11 月假日限定;冬季 12 月末港區耶誕燈飾為特色。"
+}

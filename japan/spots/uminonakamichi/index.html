@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<!--
+    樣板 v2:景點詳頁(area 或 spot 皆用同一份)
+    - 所有內容區塊有資料才顯示,無資料由 JS 自動隱藏。
+    - 需要 Leaflet(給 sub_spots 迷你地圖)。
+    - 使用方式:複製此檔至 <country>/spots/<slug>/index.html,只需修改:
+        - <title> 中的 {{name_zh}}(或讓 JS 動態替換)
+        - <body class="c-{{country}}">
+        - data-country 值
+        - data-title 值
+-->
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>海之中道 — 旅遊規劃</title>
+    <link rel="stylesheet" href="../../../assets/css/common.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+</head>
+<body class="c-japan">
+    <div id="nav" data-root="../../../" data-country="japan" data-title="海之中道"></div>
+
+    <div class="container">
+        <!-- 頁首 -->
+        <header class="page-header">
+            <h1 data-field="name_zh">…</h1>
+            <p class="subtitle">
+                <span data-field="name_en"></span>
+                &nbsp;·&nbsp;
+                <span data-field="name_ja" class="muted"></span>
+            </p>
+            <div data-field="tags" style="margin-top:12px;"></div>
+        </header>
+
+        <!-- Area 級照片 hero(v3 新增) -->
+        <section id="photos"></section>
+
+        <!-- 快速導航(JS 自動生成) -->
+        <div id="quick-nav"></div>
+
+        <!-- Alerts(景點提醒 — 置頂顯眼) -->
+        <div id="alerts"></div>
+
+        <!-- 一句話簡介 -->
+        <section class="card">
+            <p data-field="description_short">…</p>
+        </section>
+
+        <!-- 基本資訊 -->
+        <h2 id="s-basic">基本資訊</h2>
+        <table class="info-table">
+            <tr><th>地區</th><td data-field="region"></td></tr>
+            <tr><th>地址</th><td data-field="address"></td></tr>
+            <tr><th>座標</th><td data-field="coordinates"></td></tr>
+            <tr><th>Google Maps</th><td><a data-field="google_maps_link" target="_blank" rel="noopener">在 Google Maps 開啟 ↗</a></td></tr>
+            <tr><th>官方網站</th><td><a data-field="official_url" target="_blank" rel="noopener"></a></td></tr>
+            <tr><th>建議停留</th><td><span data-field="recommended_duration_hours"></span> 小時</td></tr>
+        </table>
+
+        <!-- 區域概觀(area 級) -->
+        <h2 id="s-overview">區域概觀</h2>
+        <section id="overview" class="card"></section>
+
+        <!-- 詳細介紹 -->
+        <h2 id="s-description">詳細介紹</h2>
+        <section class="card">
+            <p data-field="description_long">…</p>
+        </section>
+
+        <!-- 細分景點 + 迷你地圖 -->
+        <h2 id="s-sub-spots">細分景點</h2>
+        <section id="sub-spots"></section>
+
+        <!-- 區內交通 -->
+        <h2 id="s-transportation">區內交通</h2>
+        <section id="transportation"></section>
+
+        <!-- 從主要城市前往 -->
+        <h2 id="s-access-from">從主要城市前往</h2>
+        <section id="access-from"></section>
+
+        <!-- 觀景時段 -->
+        <h2 id="s-viewing-tips">觀景時段建議</h2>
+        <section id="viewing-tips"></section>
+
+        <!-- 季節資訊 -->
+        <h2 id="s-seasonal">季節資訊</h2>
+        <section id="seasonal-calendar"></section>
+
+        <!-- 餐飲推薦 -->
+        <h2 id="s-food">餐飲推薦</h2>
+        <section id="food"></section>
+
+        <!-- 住宿選擇 -->
+        <h2 id="s-lodging">住宿選擇</h2>
+        <section id="lodging"></section>
+
+        <!-- 示範動線 -->
+        <h2 id="s-routes">示範動線</h2>
+        <section id="sample-routes"></section>
+
+        <!-- 皮可敏明信片 -->
+        <h2 id="s-pikmin">🟢 這裡可拿到的皮可敏明信片</h2>
+        <section id="pikmin-postcards"></section>
+
+        <!-- 實用注意 -->
+        <h2 id="s-practical">實用注意</h2>
+        <section id="practical-notes"></section>
+
+        <!-- 資料來源 & 待驗證 -->
+        <details class="foldable">
+            <summary>📚 資料來源與待驗證清單</summary>
+            <div class="foldable-body">
+                <section id="sources"></section>
+            </div>
+        </details>
+
+        <!-- 給規劃者的備註 -->
+        <details class="foldable" id="notes-for-planners">
+            <summary>給規劃者的備註</summary>
+            <div class="foldable-body">
+                <p class="muted"></p>
+            </div>
+        </details>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="../../../assets/js/common.js"></script>
+    <script id="spot-info-inline">
+window.SPOT_INFO = {
+  "meta": {
+    "compiled_date": "2026-07",
+    "currency": "JPY",
+    "language_note": "所有金額為日圓(JPY),除非另註。時間為 24 小時制。",
+    "research_source": "_research.md",
+    "sources": [
+      {
+        "name": "海の中道海浜公園 公式",
+        "url": "https://uminaka-park.jp/"
+      },
+      {
+        "name": "Marine World 海の中道",
+        "url": "https://marine-world.jp/"
+      },
+      {
+        "name": "福岡市觀光公式 志賀島",
+        "url": "https://yokanavi.com/spot/26826/"
+      },
+      {
+        "name": "Wikipedia Uminonakamichi",
+        "url": "https://en.wikipedia.org/wiki/Umi_no_Nakamichi"
+      },
+      {
+        "name": "Wikipedia King of Na gold seal",
+        "url": "https://en.wikipedia.org/wiki/King_of_Na_gold_seal"
+      }
+    ],
+    "verification_pending": [
+      "Flower Picnic 2027 年具體日程。",
+      "Marine World 2026 特別展 & 夜のすいぞくかん實際時段。",
+      "志賀島循環巴士 2026 年時刻表。",
+      "博多埠頭高速船 2026 年冬季班次。",
+      "Pikmin Bloom 海の中道地區明信片實際圖像。"
+    ]
+  },
+  "slug": "uminonakamichi",
+  "name_zh": "海之中道",
+  "name_en": "Umi no Nakamichi",
+  "name_ja": "海の中道(うみのなかみち)",
+  "country": "japan",
+  "region": "福岡",
+  "level": "area",
+  "type": [
+    "park",
+    "nature",
+    "photo-spot",
+    "landmark"
+  ],
+  "coordinates": {
+    "lat": 33.6636,
+    "lng": 130.3572
+  },
+  "address": "福岡県福岡市東區西戸崎/志賀島",
+  "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.6636,130.3572",
+  "official_url": "https://uminaka-park.jp/",
+  "tags": [
+    "國營公園",
+    "ネモフィラ",
+    "水族館",
+    "志賀島",
+    "金印",
+    "花海",
+    "海濱"
+  ],
+  "best_seasons": [
+    "spring",
+    "summer",
+    "autumn"
+  ],
+  "recommended_duration_hours": 7,
+  "description_short": "福岡市東北方 8 km 長的沙州半島,含 300 ha 日本最大國營海濱公園(花海名所)、Marine World 水族館(九州最大)、志賀島(國寶金印 1784 出土地)。",
+  "description_long": "**海の中道(Umi no Nakamichi)** 是福岡市東北向的長條形沙州半島,約 8 km 長、200–1,000 m 寬,連結福岡市本島與志賀島。半島上有 3 大景點:**海の中道海浜公園**(國營、300 ha,ネモフィラ/鬱金香/玫瑰花海、動物之森、Water Park)、**Marine World 海の中道**(2017 全館翻新的九州最大水族館,350 種、30,000 隻海洋生物,主題『九州の海』)、**志賀島**(西元 57 年後漢光武帝賜倭奴國王『漢委奴國王』金印的 1784 年出土地,金印公園有紀念碑,國寶本尊藏於福岡市博物館)。\n\nJR 香椎線『海ノ中道站』直達公園東門,博多埠頭高速船 20 分可到,適合半天到 1 天,4/中–5/上 ネモフィラ季節為年度亮點。",
+  "photos": [
+    {
+      "file": "img/nemophila-field.jpg",
+      "caption": "Symphony Garden ネモフィラ 100 萬株(4/中–5/上)",
+      "credit": "Wikimedia Commons CC BY-SA"
+    },
+    {
+      "file": "img/ferris-nemophila.jpg",
+      "caption": "摩天輪與 ネモフィラ",
+      "credit": "Wikimedia Commons CC BY-SA"
+    },
+    {
+      "file": "img/marine-world.jpg",
+      "caption": "Marine World 海の中道",
+      "credit": "Wikimedia Commons CC BY-SA"
+    },
+    {
+      "file": "img/park-lawn.jpg",
+      "caption": "海の中道海浜公園 大草原",
+      "credit": "Wikimedia Commons CC BY-SA"
+    },
+    {
+      "file": "img/kin-in-park.jpg",
+      "caption": "志賀島 金印公園",
+      "credit": "Wikimedia Commons CC BY-SA"
+    }
+  ],
+  "overview": {
+    "geography": "福岡市東北 8 km 長沙州半島,西起雁の巣、東抵志賀島,寬 200–1,000 m。半島南面博多灣、北面玄界灘。",
+    "hub": "JR 香椎線『海ノ中道站』(公園東門 3 分)、『西戸崎站』(志賀島方向終點)。博多埠頭高速船 20 分直達。",
+    "sub_areas": [
+      {
+        "name": "海濱公園中央區",
+        "description": "300 ha 花海、動物之森、摩天輪、Water Park"
+      },
+      {
+        "name": "Marine World 一帶",
+        "description": "水族館、海豚表演、Ocean Café、公園東口"
+      },
+      {
+        "name": "志賀島",
+        "description": "金印公園、潮見公園、休暇村志賀島溫泉、志賀海神社"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "level": "info",
+      "title": "ネモフィラ見頃 4/中–5/上 週末極擁擠",
+      "description": "Symphony Garden 100 萬株粉蝶花見頃期,週末 9:00–15:00 極擁擠。建議 9:30 開園立即進場,或改平日參訪。網路預售票可減少排隊。",
+      "affects_sub_spots": [
+        "umi-park"
+      ]
+    },
+    {
+      "level": "info",
+      "title": "公園每週二休(祝日則翌日)",
+      "description": "海の中道海浜公園每週二休園(祝日則翌日)、12/31–1/1 休。安排行程請避開。"
+    }
+  ],
+  "sub_spots": [
+    {
+      "slug": "umi-park",
+      "name_zh": "海の中道海浜公園",
+      "name_en": "Umi no Nakamichi Seaside Park",
+      "coordinates": {
+        "lat": 33.6653,
+        "lng": 130.3572
+      },
+      "address": "福岡県福岡市東區西戸崎 18-25",
+      "opening_hours": "3–10 月 9:30–17:30;11–2 月 9:30–17:00;Flower Picnic 期間延長;週二休(祝日則翌日)",
+      "admission_fee": "大人(15+) 450 円、65 歲以上 210 円、中學生以下免費、團體 290 円",
+      "duration_minutes": 180,
+      "features": [
+        "**日本最大國營公園之一**(約 300 ha),四季花海名所",
+        "**ネモフィラ 100 萬株**(4/中–5/上,Symphony Garden)、鬱金香 50 萬株(3 月末–4 月中)、玫瑰 20,000 株(5-6 月+10-11 月)",
+        "**摩天輪 & 動物之森**(小型動物園)、Water Park(7/1–8/31)、腳踏車 4 km 步道"
+      ],
+      "bus_access": "JR 香椎線『海ノ中道站』西口徒步 3 分",
+      "parking": "西口/東口駐車場、520 円/日",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.6653,130.3572",
+      "official_url": "https://uminaka-park.jp/",
+      "tags": [
+        "國營公園",
+        "ネモフィラ",
+        "花海",
+        "摩天輪",
+        "週二休"
+      ],
+      "pikmin_postcard_hint": true,
+      "thumbnail": "img/nemophila-field.jpg",
+      "gallery": [
+        {
+          "file": "img/nemophila-field.jpg",
+          "caption": "Symphony Garden ネモフィラ(4/中–5/上)",
+          "credit": "Wikimedia Commons CC BY-SA"
+        },
+        {
+          "file": "img/ferris-nemophila.jpg",
+          "caption": "摩天輪 + ネモフィラ",
+          "credit": "Wikimedia Commons CC BY-SA"
+        },
+        {
+          "file": "img/park-lawn.jpg",
+          "caption": "大草原廣場",
+          "credit": "Wikimedia Commons CC BY-SA"
+        }
+      ],
+      "detailed_description": "海の中道海浜公園是**日本最大國營公園之一**,面積約 300 ha(相當於 60 個東京巨蛋),1981 年開園。位在博多灣與玄界灘之間的沙州半島上,南望福岡市街、北望玄界灘,是福岡代表性花海名所。\n\n**四季花海行事**:\n- 3 月末–4 月中 **鬱金香 50 萬株**\n- **4/中–5/上 ネモフィラ 100 萬株**(Symphony Garden 為主場,粉蝶花之丘的福岡代表)\n- 5-6 月/10-11 月 **玫瑰 800 種、20,000 株**(玫瑰園)\n- 6 月 紫陽花\n- 9-10 月 コスモス\n- 11 月中–下 **紅葉**\n\n**Flower Picnic**(3/20–5/17)為年度最大花季,延長開園至 17:30(入園 –16:30)。\n\n**娛樂設施**:\n- **摩天輪**(4/中–5/上與 ネモフィラ 組合拍照必備)\n- **動物之森**:小型動物園、羊/兔互動\n- **Water Park**(7/1–8/31 開放):池、滑水道\n- **腳踏車 4 km 步道**:租借 ¥400/3h\n- **兒童遊樂場**、**大草原廣場**"
+    },
+    {
+      "slug": "marine-world",
+      "name_zh": "Marine World 海の中道",
+      "name_en": "Marine World Uminonakamichi",
+      "coordinates": {
+        "lat": 33.6636,
+        "lng": 130.3592
+      },
+      "address": "福岡県福岡市東區西戸崎 18-28",
+      "opening_hours": "一般 9:30–17:30(入館 –16:30);GW/夏休/Christmas 延長至 21:00;12–2 月 10:00–17:00",
+      "admission_fee": "大人 2,500 円、高中生 2,000 円、小中生 1,200 円、幼兒(4 歲+) 700 円",
+      "duration_minutes": 150,
+      "features": [
+        "2017 全館翻新,**主題『九州の海』**,約 350 種、30,000 隻海洋生物",
+        "**巨大パノラマ大水槽**:對馬暖流水槽 7,000 m³",
+        "**海豚 & 海獅表演**(每日 3–4 場)、かいじゅうアイランド(海獸互動)、夜のすいぞくかん(2026/7/18 起週末夜間)"
+      ],
+      "bus_access": "JR 香椎線『海ノ中道站』北口徒步 5 分,與海濱公園東門連通",
+      "parking": "與海濱公園駐車場共用",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.6636,130.3592",
+      "official_url": "https://marine-world.jp/",
+      "tags": [
+        "水族館",
+        "350 種",
+        "海豚表演",
+        "夜のすいぞくかん"
+      ],
+      "pikmin_postcard_hint": true,
+      "thumbnail": "img/marine-world.jpg",
+      "gallery": [
+        {
+          "file": "img/marine-world.jpg",
+          "caption": "Marine World 海の中道 外觀",
+          "credit": "Wikimedia Commons CC BY-SA"
+        }
+      ]
+    },
+    {
+      "slug": "kin-in-park",
+      "name_zh": "金印公園",
+      "name_en": "Kin-in Park (Shikanoshima)",
+      "coordinates": {
+        "lat": 33.6597,
+        "lng": 130.3011
+      },
+      "address": "福岡県福岡市東區志賀島",
+      "opening_hours": "24 小時開放",
+      "admission_fee": "免費",
+      "duration_minutes": 30,
+      "features": [
+        "西元 57 年後漢光武帝賜倭奴國王『漢委奴國王』金印的**1784 年出土地點**",
+        "**紀念碑 & 志賀島眺望展望台**(國寶本尊藏於福岡市博物館)",
+        "傍晚夕陽景色佳,近潮見公園、休暇村志賀島溫泉"
+      ],
+      "bus_access": "JR 西戸崎站 → 西鉄バス『金印塚』下車即到,15 分、¥350",
+      "parking": "免費、小型",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.6597,130.3011",
+      "tags": [
+        "史跡",
+        "國寶金印",
+        "1784 出土",
+        "免費"
+      ],
+      "pikmin_postcard_hint": true,
+      "thumbnail": "img/kin-in-park.jpg",
+      "gallery": [
+        {
+          "file": "img/kin-in-park.jpg",
+          "caption": "金印公園 紀念碑",
+          "credit": "Wikimedia Commons CC BY-SA"
+        },
+        {
+          "file": "img/shikanoshima.jpg",
+          "caption": "志賀島 從博多灣望",
+          "credit": "Wikimedia Commons CC BY-SA"
+        }
+      ],
+      "detailed_description": "金印公園是**西元 57 年後漢光武帝賜倭奴國王『漢委奴國王』金印的 1784 年出土地點**。天明 4 年(1784 年)2 月,志賀島的農民甚兵衛在整理田地時,於石堆下發現此金印,是日本古代與中國關係的重要證據——證明西元 1 世紀日本已與漢朝有正式外交往來。\n\n**現況**:公園內有金印出土紀念碑、解說牌、簡易展望台可眺望博多灣。**國寶金印本尊藏於福岡市博物館**(百道濱),此處只是出土地標,不是收藏地。\n\n**周邊**:\n- **潮見公園展望台**:高台俯瞰玄界灘、夕陽名點\n- **休暇村志賀島**:溫泉旅館,日歸溫泉 ¥620、露天風呂\n- **志賀海神社**:海の神様、綿津見三神信仰中心\n- **蒙古塚**:元寇歴史遺跡(1281 年蒙古襲來)\n\n**交通**:JR 香椎線『西戸崎站』下車後,西鉄バス『金印塚』下車即到(15 分、¥350),或博多埠頭渡輪直達志賀島(30 分、¥690)。"
+    },
+    {
+      "slug": "shiokami-park",
+      "name_zh": "潮見公園展望台",
+      "name_en": "Shiokami Park Observatory",
+      "coordinates": {
+        "lat": 33.6669,
+        "lng": 130.2911
+      },
+      "address": "福岡県福岡市東區志賀島",
+      "opening_hours": "24 小時",
+      "admission_fee": "免費",
+      "duration_minutes": 30,
+      "features": [
+        "志賀島最高峰的高台展望公園(海拔約 170 m)",
+        "眺望玄界灘 & 博多灣 360° 景觀",
+        "傍晚夕陽最美"
+      ],
+      "bus_access": "從金印塚徒步 30 分(上坡),或搭計程車 10 分",
+      "parking": "免費、小型",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.6669,130.2911",
+      "tags": [
+        "展望台",
+        "夕陽",
+        "免費",
+        "志賀島"
+      ]
+    }
+  ],
+  "transportation": {
+    "local_bus": {
+      "system_name": "西鉄バス 志賀島循環",
+      "hub": "JR 西戸崎站",
+      "fare_single_adult": 350,
+      "ic_card_supported": true,
+      "lines": [
+        {
+          "name": "志賀島循環",
+          "route": "西戸崎站 – 金印塚 – 休暇村 – 志賀海神社",
+          "frequency": "每 30–60 分一班",
+          "usage": "志賀島島內移動唯一路線"
+        }
+      ],
+      "notes": "支援 nimoca/Suica IC。也可租電動腳踏車(¥1,000/日)島內環繞"
+    },
+    "walk_estimates": [
+      {
+        "from": "海ノ中道駅",
+        "to": "公園西口",
+        "minutes": 3
+      },
+      {
+        "from": "海ノ中道駅",
+        "to": "Marine World",
+        "minutes": 5
+      },
+      {
+        "from": "西戸崎駅",
+        "to": "金印公園",
+        "minutes": 20
+      },
+      {
+        "from": "金印公園",
+        "to": "潮見公園展望台",
+        "minutes": 30
+      }
+    ],
+    "taxi": {
+      "starting_fare": 690,
+      "typical_full_loop_fare": "1,500(西戸崎站 → 金印公園)",
+      "notes": "西戸崎站前有計程車,志賀島內班次少建議預約"
+    }
+  },
+  "access_from_major_cities": [
+    {
+      "origin": "博多站",
+      "options": [
+        {
+          "mode": "JR 香椎線",
+          "route": "博多 → 吉塚 → JR 香椎線 → 海ノ中道",
+          "duration": "約 40 分",
+          "cost_total": 470,
+          "frequency": "每 30 分–1 小時一班",
+          "notes": "推薦、直達、風景好"
+        },
+        {
+          "mode": "高速船",
+          "route": "博多埠頭 → 海の中道",
+          "duration": "20 分",
+          "cost_total": 1100,
+          "frequency": "一日 8–10 班",
+          "notes": "海景+船底透明玻璃"
+        },
+        {
+          "mode": "志賀島渡輪",
+          "route": "博多埠頭 → 志賀島",
+          "duration": "30 分",
+          "cost_total": 690,
+          "frequency": "一日 5–7 班"
+        }
+      ]
+    },
+    {
+      "origin": "天神",
+      "options": [
+        {
+          "mode": "巴士 + 高速船",
+          "route": "天神 → 博多埠頭 → 海の中道",
+          "duration": "約 40 分",
+          "cost_total": "1,100 + 巴士 100–200"
+        }
+      ]
+    },
+    {
+      "origin": "福岡機場",
+      "options": [
+        {
+          "mode": "地鐵 + JR",
+          "route": "福岡機場 → 博多 → JR 香椎線 → 海ノ中道",
+          "duration": "約 1 小時",
+          "cost_total": 730
+        }
+      ]
+    }
+  ],
+  "viewing_tips": [
+    {
+      "title": "拍照重點時段與位置",
+      "icon": "📷",
+      "rows": [
+        {
+          "label": "ネモフィラ最佳時段",
+          "value": "4/中–5/上、9:30 開園立即進場、光線最柔"
+        },
+        {
+          "label": "Marine World 海豚表演",
+          "value": "每日 11:00 / 13:00 / 15:00,週末加 16:30"
+        },
+        {
+          "label": "志賀島夕陽",
+          "value": "潮見公園展望台 17:00–18:00"
+        },
+        {
+          "type": "spots",
+          "label": "推薦機位",
+          "tags": [
+            "Symphony Garden 粉蝶花",
+            "摩天輪+花田",
+            "Marine World 大水槽",
+            "金印公園紀念碑",
+            "潮見公園展望"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "季節花海行事",
+      "icon": "🌸",
+      "rows": [
+        {
+          "label": "鬱金香 3/末–4/中",
+          "value": "50 萬株"
+        },
+        {
+          "label": "**ネモフィラ 4/中–5/上**",
+          "value": "**100 萬株、年度亮點**"
+        },
+        {
+          "label": "玫瑰 5/中–6/上",
+          "value": "800 種、20,000 株"
+        },
+        {
+          "label": "紫陽花 6 月",
+          "value": ""
+        },
+        {
+          "label": "コスモス 9-10 月",
+          "value": ""
+        },
+        {
+          "label": "紅葉 11 月中–下",
+          "value": "楓、銀杏"
+        }
+      ]
+    },
+    {
+      "title": "季節人潮指數",
+      "icon": "👥",
+      "rows": [
+        {
+          "type": "bar-chart",
+          "label": "ネモフィラ見頃週末",
+          "percent": 100
+        },
+        {
+          "type": "bar-chart",
+          "label": "GW 4/29–5/6",
+          "percent": 90
+        },
+        {
+          "type": "bar-chart",
+          "label": "Water Park 期(7-8 月)",
+          "percent": 75
+        },
+        {
+          "type": "bar-chart",
+          "label": "紅葉週末",
+          "percent": 55
+        },
+        {
+          "type": "bar-chart",
+          "label": "平常週末",
+          "percent": 40
+        },
+        {
+          "type": "bar-chart",
+          "label": "平常平日",
+          "percent": 15
+        }
+      ],
+      "footnote": "ネモフィラ 週末 9:00–15:00 極擁擠,建議 9:30 開園立即進場"
+    }
+  ],
+  "seasonal_calendar": [
+    {
+      "month": 1,
+      "themes": [
+        "冬季寒椿、水仙"
+      ],
+      "highlights": "遊客少"
+    },
+    {
+      "month": 2,
+      "themes": [
+        "早春、寒櫻初開"
+      ],
+      "highlights": ""
+    },
+    {
+      "month": 3,
+      "themes": [
+        "鬱金香 3 月末–4 月中"
+      ],
+      "highlights": "50 萬株"
+    },
+    {
+      "month": 4,
+      "themes": [
+        "**ネモフィラ 4/中–5/上**"
+      ],
+      "highlights": "Symphony Garden 100 萬株"
+    },
+    {
+      "month": 5,
+      "themes": [
+        "薔薇 5 月中–6 月上"
+      ],
+      "highlights": "玫瑰見頃、GW 週末"
+    },
+    {
+      "month": 6,
+      "themes": [
+        "紫陽花"
+      ],
+      "highlights": ""
+    },
+    {
+      "month": 7,
+      "themes": [
+        "Water Park 開放 7/1–8/31、夜のすいぞくかん 7/18 起"
+      ],
+      "highlights": "海水浴 & 泳池"
+    },
+    {
+      "month": 8,
+      "themes": [
+        "夏の水族館ナイト"
+      ],
+      "highlights": "Marine World 夜間開館"
+    },
+    {
+      "month": 9,
+      "themes": [
+        "コスモス"
+      ],
+      "highlights": "秋日花海"
+    },
+    {
+      "month": 10,
+      "themes": [
+        "秋薔薇 10–11 月"
+      ],
+      "highlights": ""
+    },
+    {
+      "month": 11,
+      "themes": [
+        "紅葉 11 月中–下"
+      ],
+      "highlights": "楓、銀杏"
+    },
+    {
+      "month": 12,
+      "themes": [
+        "冬燈飾、聖誕水族館"
+      ],
+      "highlights": ""
+    }
+  ],
+  "food": {
+    "specialties": [
+      {
+        "name": "海鮮定食",
+        "description": "志賀島為漁港,海鮮定食豐富、¥1,500 起"
+      },
+      {
+        "name": "海鮮丼",
+        "description": "西戸崎周邊漁場直送"
+      }
+    ],
+    "restaurants": [
+      {
+        "id": "minato-no-mori",
+        "name": "みなとの森 レストラン",
+        "type": "公園餐廳",
+        "signature": "午餐 ¥1,200",
+        "address": "海の中道海浜公園中心",
+        "notes": "季節花海主題料理"
+      },
+      {
+        "id": "ocean-cafe",
+        "name": "Ocean Café",
+        "type": "水族館餐廳",
+        "signature": "海洋主題料理",
+        "address": "Marine World 內",
+        "notes": "與水槽相鄰"
+      },
+      {
+        "id": "nakanishi",
+        "name": "中西食堂",
+        "type": "海鮮定食",
+        "signature": "海鮮定食 ¥1,500",
+        "address": "志賀島金印公園附近",
+        "notes": "地元漁師直營"
+      },
+      {
+        "id": "kyukamura",
+        "name": "休暇村志賀島 レストラン",
+        "type": "海景料理",
+        "signature": "會席料理 ¥3,500",
+        "address": "志賀島末端",
+        "notes": "海景+豪華、日歸温泉套餐"
+      }
+    ],
+    "convenience_note": "公園內小賣店、Marine World 內咖啡吧、志賀島西戸崎站附近 Lawson。"
+  },
+  "lodging": {
+    "areas": [
+      {
+        "area": "海の中道/志賀島(度假村型)",
+        "pros": [
+          "海景 & 溫泉",
+          "早/晚遊客少"
+        ],
+        "cons": [
+          "交通要 JR/巴士 30–40 分",
+          "價位偏高"
+        ],
+        "recommendations": [
+          {
+            "name": "The Luigans Spa & Resort",
+            "category": "hotel",
+            "notes": "海濱 5 星度假村、25,000+ 円"
+          },
+          {
+            "name": "休暇村志賀島",
+            "category": "onsen ryokan",
+            "notes": "溫泉旅館、13,000+ 円/2 食含"
+          },
+          {
+            "name": "Uminonakamichi Beach Hotel",
+            "category": "hotel",
+            "notes": "公園旁小型酒店、8,000+ 円"
+          }
+        ]
+      },
+      {
+        "area": "福岡市內(日歸推薦)",
+        "pros": [
+          "交通便利, JR 40 分直達",
+          "選擇多"
+        ],
+        "cons": [
+          "需早班 JR"
+        ],
+        "recommendations": [
+          {
+            "name": "見博多/天神景點頁",
+            "category": "hotel",
+            "notes": "推薦以博多站為住宿據點"
+          }
+        ]
+      }
+    ]
+  },
+  "sample_routes": [
+    {
+      "name": "A. 花海 + 水族館半日",
+      "duration": "half day",
+      "style": "family",
+      "stops": [
+        {
+          "time": "09:30",
+          "activity": "JR 海ノ中道站到"
+        },
+        {
+          "time": "09:35",
+          "activity": "進入海の中道海浜公園西口",
+          "refs": {
+            "sub_spots": [
+              "umi-park"
+            ]
+          }
+        },
+        {
+          "time": "10:00",
+          "activity": "Symphony Garden 賞ネモフィラ",
+          "note": "1 小時、5 月上",
+          "refs": {
+            "sub_spots": [
+              "umi-park"
+            ]
+          }
+        },
+        {
+          "time": "11:00",
+          "activity": "摩天輪 + 動物之森",
+          "refs": {
+            "sub_spots": [
+              "umi-park"
+            ]
+          }
+        },
+        {
+          "time": "12:00",
+          "activity": "公園午餐 みなとの森",
+          "refs": {
+            "restaurants": [
+              "minato-no-mori"
+            ]
+          }
+        },
+        {
+          "time": "13:30",
+          "activity": "步行至 Marine World(徒步 20 分)"
+        },
+        {
+          "time": "14:00",
+          "activity": "Marine World 常設展 + 海豚表演",
+          "note": "2.5 小時",
+          "refs": {
+            "sub_spots": [
+              "marine-world"
+            ]
+          }
+        },
+        {
+          "time": "16:30",
+          "activity": "返程"
+        }
+      ]
+    },
+    {
+      "name": "B. 志賀島 & 金印公園半日",
+      "duration": "half day",
+      "style": "history",
+      "stops": [
+        {
+          "time": "09:00",
+          "activity": "博多站發 JR"
+        },
+        {
+          "time": "09:40",
+          "activity": "西戸崎站到"
+        },
+        {
+          "time": "10:00",
+          "activity": "西鉄バス至金印塚,金印公園",
+          "refs": {
+            "sub_spots": [
+              "kin-in-park"
+            ]
+          }
+        },
+        {
+          "time": "11:30",
+          "activity": "潮見公園展望台",
+          "refs": {
+            "sub_spots": [
+              "shiokami-park"
+            ]
+          }
+        },
+        {
+          "time": "12:30",
+          "activity": "中西食堂海鮮午餐",
+          "refs": {
+            "restaurants": [
+              "nakanishi"
+            ]
+          }
+        },
+        {
+          "time": "14:00",
+          "activity": "休暇村志賀島日歸溫泉",
+          "refs": {
+            "restaurants": [
+              "kyukamura"
+            ]
+          }
+        },
+        {
+          "time": "16:00",
+          "activity": "返程"
+        }
+      ]
+    },
+    {
+      "name": "C. 全日海濱+水族館+志賀島",
+      "duration": "1 day",
+      "style": "full",
+      "stops": [
+        {
+          "time": "09:00",
+          "activity": "博多站發"
+        },
+        {
+          "time": "09:40",
+          "activity": "海ノ中道站到、公園西口",
+          "note": "2 小時",
+          "refs": {
+            "sub_spots": [
+              "umi-park"
+            ]
+          }
+        },
+        {
+          "time": "12:00",
+          "activity": "Marine World 常設展 + 表演",
+          "note": "3 小時",
+          "refs": {
+            "sub_spots": [
+              "marine-world"
+            ]
+          }
+        },
+        {
+          "time": "15:00",
+          "activity": "續 JR 至西戸崎站"
+        },
+        {
+          "time": "15:30",
+          "activity": "巴士金印公園 + 潮見公園",
+          "note": "2 小時",
+          "refs": {
+            "sub_spots": [
+              "kin-in-park",
+              "shiokami-park"
+            ]
+          }
+        },
+        {
+          "time": "17:30",
+          "activity": "返程"
+        }
+      ]
+    }
+  ],
+  "pikmin_postcards": {
+    "status": "unconfirmed-official",
+    "official_walk": false,
+    "notes": "海の中道為福岡代表花海與水族館景點,海濱公園、Marine World、金印公園為主要地標,玩家造訪時可能取得地標明信片。目前未發現官方 Postcard Walk 活動。",
+    "recommended_spots_slugs": [
+      "umi-park",
+      "marine-world",
+      "kin-in-park"
+    ],
+    "images": []
+  },
+  "practical_notes": {
+    "peak_seasons": [
+      "**ネモフィラ見頃 4/中–5/上 週末**(年度最擁擠)",
+      "GW 4/29–5/6",
+      "Water Park 期 7-8 月週末",
+      "紅葉週末 11 月中–下"
+    ],
+    "peak_hour_note": "ネモフィラ週末 9:00–15:00 極擁擠,建議 9:30 開園立即進場,或改平日參訪。JR 香椎線班次少(30 分–1 小時一班),回程需注意時刻表。",
+    "payment": "公園/Marine World 皆可信用卡;志賀島小店多現金;IC 卡(nimoca/Suica)通用。",
+    "wifi": "公園內主要區域有 Free Wi-Fi;Marine World 全區覆蓋。",
+    "weather_clothing": "公園面積大、風大,備防風外套;夏日需防曬帽。志賀島冬季海邊寒風強。",
+    "misc": [
+      "公園週二休(祝日則翌日)",
+      "入園票網路預售有折扣;Marine World Klook 有優惠",
+      "金印公園是紀念碑,國寶本尊藏於福岡市博物館",
+      "JR 香椎線班次少,回程時刻表重要",
+      "廁所:公園內多、Marine World、車站皆免費乾淨"
+    ]
+  },
+  "nearby_spots": [
+    "momochi",
+    "hakata",
+    "nokonoshima"
+  ],
+  "notes_for_planners": "海の中道為 area 級景點,含 4 個 sub_spots。核心動線為『海の中道海浜公園 → Marine World』半天(3–5 小時),或加志賀島金印公園(2 小時)。**ネモフィラ 4/中–5/上為年度亮點**,若逢此期必訪。與 momochi、hakata 均在福岡東方向,可設計 1 日雙點,但注意 JR 香椎線班次少。"
+};
+</script>
+    <script>
+        TripPlanner.hydrateSpot('info.json');
+    </script>
+</body>
+</html>

@@ -1,0 +1,420 @@
+{
+    "meta": {
+        "compiled_date": "2026-07",
+        "currency": "JPY",
+        "language_note": "所有金額為日圓(JPY),除非另註。時間為 24 小時制。",
+        "research_source": "_research.md",
+        "sources": [
+            { "name": "大濠公園 公式", "url": "https://www.ohorikouen.jp/" },
+            { "name": "大濠公園日本庭園", "url": "https://www.ohoriteien.jp/" },
+            { "name": "福岡市美術館", "url": "https://www.fukuoka-art-museum.jp/" },
+            { "name": "舞鶴公園(福岡城跡)", "url": "https://www.midorimachi.jp/maiduru/" },
+            { "name": "福岡城さくらまつり 2026", "url": "https://saku-hana.jp/" },
+            { "name": "鴻臚館跡展示館", "url": "https://www.city.fukuoka.lg.jp/kourokan/" },
+            { "name": "Wikipedia Fukuoka Castle", "url": "https://en.wikipedia.org/wiki/Fukuoka_Castle" },
+            { "name": "Wikipedia Ōhori Park", "url": "https://en.wikipedia.org/wiki/%C5%8Chori_Park" }
+        ],
+        "verification_pending": [
+            "福岡城さくらまつり 2027 年度日程。",
+            "大濠公園花火大會 2026 年具體日期(通常 8 月上第 1 週六)。",
+            "福岡市美術館 2026 年特別展檔期。",
+            "能楽堂 2026 月次公演日程。",
+            "Pikmin Bloom 大濠公園地區明信片實際圖像。"
+        ]
+    },
+
+    "slug": "ohori-fukuoka-castle",
+    "name_zh": "大濠公園 / 福岡城跡",
+    "name_en": "Ōhori Park & Fukuoka Castle",
+    "name_ja": "大濠公園 / 福岡城跡(おおほりこうえん / ふくおかじょうあと)",
+    "country": "japan",
+    "region": "福岡",
+    "level": "area",
+    "type": ["park", "landmark", "museum", "photo-spot", "nature"],
+    "coordinates": { "lat": 33.5859, "lng": 130.3800 },
+    "address": "福岡県福岡市中央區大濠公園 / 城内",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.5859,130.3800",
+    "official_url": "https://www.ohorikouen.jp/",
+    "tags": ["都市公園", "湖景", "福岡城跡", "櫻花", "美術館", "日本庭園", "野餐"],
+    "best_seasons": ["spring", "autumn"],
+    "recommended_duration_hours": 6,
+
+    "description_short": "福岡市中央區的兩座相鄰綠地——大濠公園(江戶時代福岡城外濠改建的湖景公園)與舞鶴公園(福岡城跡、1,000 株櫻花名所),含日本庭園、美術館、天守台、鴻臚館跡。",
+    "description_long": "**大濠公園**與**舞鶴公園(福岡城跡)**是福岡市中央區的一組相鄰綠地,徒步 5 分互通。大濠公園原為江戶時代福岡城的外濠(護城河),昭和 2 年(1927 年)完成整備成公園,面積 39.8 ha(池 22.6 ha、週長 2 km),為福岡市民最喜愛的散步/慢跑地。中央 3 座島以 4 座橋串連,浮見堂(六角亭)為地標,另設能楽堂、日本庭園、貸ボート、福岡市美術館(磯崎新設計、達利/Warhol/草間彌生館藏)。\n\n**舞鶴公園**是 1601 年黒田長政開始築城的福岡城遺跡,明治初期廢城後天守閣被拆,現存天守台石垣、多聞櫓(重要文化財)、石垣。海拔 40 m 的天守台可 360° 俯瞰福岡市街(免費登頂)。境內約 1,000 株、19 種櫻花是**福岡最著名花見地**,3/25–4/5『福岡城さくらまつり』夜間點燈至 22:00、90+ 屋台。另有『鴻臚館跡展示館』展示古代對外交流史。",
+
+    "photos": [
+        { "file": "img/ohori-sunset.jpg", "caption": "大濠公園 池畔黃昏", "credit": "Wikimedia Commons CC BY-SA" },
+        { "file": "img/castle-cherry.jpg", "caption": "福岡城跡 本丸櫻花", "credit": "Wikimedia Commons CC BY-SA" },
+        { "file": "img/castle-tamon.jpg", "caption": "多聞櫓(重要文化財)", "credit": "Wikimedia Commons CC BY-SA" },
+        { "file": "img/ohori-bridge.jpg", "caption": "觀月橋 & 貸ボート小屋", "credit": "Wikimedia Commons CC BY-SA" },
+        { "file": "img/castle-aerial.jpg", "caption": "福岡城 空拍(舞鶴公園)", "credit": "Wikimedia Commons CC BY-SA" }
+    ],
+
+    "overview": {
+        "geography": "福岡市中央區城內/大濠公園町。大濠公園(池 22.6 ha)與舞鶴公園(福岡城跡)西東相鄰,徒步 5 分互通,合計約 80 ha 綠地。",
+        "hub": "地鐵空港線『大濠公園站』(公園西南角、日本庭園近)、『赤坂站』(舞鶴公園東北角)。兩站相隔一站、地鐵 2 分互通。",
+        "sub_areas": [
+            { "name": "大濠公園", "description": "水景公園、日本庭園、福岡市美術館、能楽堂、貸ボート、繞湖跑步 2 km" },
+            { "name": "舞鶴公園", "description": "福岡城跡、天守台、多聞櫓、石垣、櫻花名所" },
+            { "name": "鴻臚館跡", "description": "古代對外交流遺跡展示館(城跡內)" }
+        ]
+    },
+
+    "alerts": [
+        {
+            "level": "info",
+            "title": "福岡城さくらまつり 2026/3/25–4/5",
+            "date_range": { "start": "2026-03-25", "end": "2026-04-05" },
+            "description": "年度最大花見祭典。11:00–22:00 開放,天守台/御鷹屋敷跡/多聞櫓夜間點燈 18:00–22:00,90+ 家屋台。部分區域收費 200–500 円。週末停車場滿載,建議搭地鐵。",
+            "affects_sub_spots": ["fukuoka-castle"]
+        },
+        {
+            "level": "info",
+            "title": "福岡城已無天守閣(僅存天守台)",
+            "description": "明治初期廢城後天守閣被拆,現在只有天守台石垣。海拔 40 m 可 360° 俯瞰福岡市街、免費登頂。造訪前請不要期待完整天守。"
+        }
+    ],
+
+    "sub_spots": [
+        {
+            "slug": "ohori-park",
+            "name_zh": "大濠公園",
+            "name_en": "Ōhori Park",
+            "coordinates": { "lat": 33.5859, "lng": 130.3777 },
+            "address": "福岡県福岡市中央區大濠公園 1",
+            "opening_hours": "24 小時開放(公園);貸ボート 9:00–17:00",
+            "admission_fee": "免費;貸ボート 白鳥船 ¥1,000/30 分、腳踏船 ¥600/30 分",
+            "duration_minutes": 90,
+            "features": [
+                "1927 年完成的都市水景公園,原為江戶時代福岡城外濠。面積 39.8 ha、池 22.6 ha、週長 2 km",
+                "**中之島 & 4 座橋**(松見橋、觀月橋、菖蒲橋、五月橋)串連,浮見堂為地標",
+                "跑步/散步 2 km 環湖道、能楽堂、鳥獸展望園、兒童遊樂場、貸ボート"
+            ],
+            "bus_access": "地鐵空港線『大濠公園駅』3 分",
+            "parking": "南園駐車場、260 台、30 分 150 円",
+            "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.5859,130.3777",
+            "official_url": "https://www.ohorikouen.jp/",
+            "tags": ["都市公園", "湖景", "跑步", "野餐", "浮見堂"],
+            "pikmin_postcard_hint": true,
+            "thumbnail": "img/ohori-sunset.jpg",
+            "gallery": [
+                { "file": "img/ohori-sunset.jpg", "caption": "大濠公園 池畔黃昏", "credit": "Wikimedia Commons CC BY-SA" },
+                { "file": "img/ohori-bridge.jpg", "caption": "觀月橋 & 貸ボート小屋", "credit": "Wikimedia Commons CC BY-SA" }
+            ],
+            "detailed_description": "大濠公園是福岡市民最喜愛的都市綠地,原為江戶時代福岡城的外濠(護城河),昭和 2 年(1927 年)整備完成。面積 39.8 ha,其中池占 22.6 ha、週長 2 km,是日本代表性水景公園之一。\n\n**中央 3 座島 & 4 座橋**:菖蒲島、松島、竹島以 4 座橋(松見橋、觀月橋、菖蒲橋、五月橋)相連,可徒步穿越池中。**浮見堂**是池中央的仿中國風六角亭,為公園地標。\n\n**周邊設施**:\n- **能楽堂**:月次公演,票價 3,000–8,000 円\n- **鳥獸展望園**(免費):水鳥觀察\n- **兒童遊樂場 & 沙坑**(南園、免費)\n- **跑步/散步環湖道 2 km**:週末早上跑步族眾多,大濠公園マラソン每年 12 月舉辦\n- **貸ボート**:白鳥船 ¥1,000/30 分、腳踏船 ¥600/30 分,雨天/風大停開\n\n**季節活動**:\n- 3 月末–4 月初 櫻花(池畔)\n- 6 月 菖蒲田(西岸)\n- 8 月上 **大濠公園花火大會**(約 40 萬人)\n- 11 月 紅葉\n\n**推薦造訪時間**:清晨 6:00–8:00 慢跑族多、水面倒影美;傍晚 17:00–18:30 黃昏點燈。"
+        },
+        {
+            "slug": "ohori-teien",
+            "name_zh": "大濠公園 日本庭園",
+            "name_en": "Ōhori Park Japanese Garden",
+            "coordinates": { "lat": 33.5847, "lng": 130.3789 },
+            "address": "福岡県福岡市中央區大濠公園 1(公園南園)",
+            "opening_hours": "1–5 月/9–12 月 9:00–17:00;6–8 月 9:00–18:00;週一休(祝日則翌日)、12/29–1/3 休",
+            "admission_fee": "大人 250 円、中小生 120 円、6 歲以下+65 歲以上+殘障者及陪同者 免費",
+            "duration_minutes": 30,
+            "features": [
+                "1979 年築造的昭和名庭園,面積 12,000 m²",
+                "含大池、枯山水、茶室、假山、四阿",
+                "四季景色皆美,春櫻、夏綠、秋楓、冬雪皆有可看"
+            ],
+            "bus_access": "大濠公園駅 10 分,公園南園入口",
+            "parking": "公園南園駐車場",
+            "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.5847,130.3789",
+            "official_url": "https://www.ohoriteien.jp/",
+            "tags": ["日本庭園", "有料", "四季", "1979"]
+        },
+        {
+            "slug": "fukuoka-art-museum",
+            "name_zh": "福岡市美術館",
+            "name_en": "Fukuoka Art Museum",
+            "coordinates": { "lat": 33.5849, "lng": 130.3819 },
+            "address": "福岡県福岡市中央區大濠公園 1-6",
+            "opening_hours": "9:30–17:30(入館 –17:00);7–10 月週五六 9:30–20:00;週一休(祝日則翌日)、12/28–1/4 休",
+            "admission_fee": "常設展 大人 200 円、大高生 150 円、中學生以下+65 歲以上 免費;特別展另計",
+            "duration_minutes": 90,
+            "features": [
+                "1979 年開館、2019 年翻新,磯崎新設計",
+                "近代美術收藏:達利、Andy Warhol、Miro、Chagall、草間彌生",
+                "位在大濠公園東南角,徒步串連公園散步"
+            ],
+            "bus_access": "地鐵空港線『大濠公園駅』10 分",
+            "parking": "館內駐車場",
+            "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.5849,130.3819",
+            "official_url": "https://www.fukuoka-art-museum.jp/",
+            "tags": ["美術館", "磯崎新", "達利", "Warhol", "草間彌生"],
+            "pikmin_postcard_hint": true
+        },
+        {
+            "slug": "fukuoka-castle",
+            "name_zh": "福岡城跡(舞鶴公園)",
+            "name_en": "Fukuoka Castle Ruins (Maizuru Park)",
+            "coordinates": { "lat": 33.5859, "lng": 130.3833 },
+            "address": "福岡県福岡市中央區城内 1",
+            "opening_hours": "24 小時開放(公園自由);櫻花祭期間 11:00–22:00",
+            "admission_fee": "免費;櫻花祭部分區域 200–500 円",
+            "duration_minutes": 90,
+            "features": [
+                "1601 年黒田長政開始築城、1607 年完成;明治初期廢城,**現在僅存天守台石垣 + 多聞櫓(重文)**",
+                "**天守台海拔 40 m,可 360° 俯瞰福岡市街(免費登頂)**;鴻臚館跡展示館在城跡內",
+                "**19 種、約 1,000 株櫻花**,福岡最著名花見地,3/25–4/5『福岡城さくらまつり』夜間點燈"
+            ],
+            "bus_access": "地鐵空港線『赤坂駅』10 分,『大濠公園駅』15 分",
+            "parking": "舞鶴公園駐車場、200 台、櫻花祭滿載",
+            "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.5859,130.3833",
+            "official_url": "https://www.midorimachi.jp/maiduru/",
+            "tags": ["福岡城跡", "櫻花", "免費登頂", "重要文化財", "天守台"],
+            "pikmin_postcard_hint": true,
+            "thumbnail": "img/castle-cherry.jpg",
+            "gallery": [
+                { "file": "img/castle-cherry.jpg", "caption": "本丸櫻花(3 月末–4 月初)", "credit": "Wikimedia Commons CC BY-SA" },
+                { "file": "img/castle-tamon.jpg", "caption": "多聞櫓(重要文化財)", "credit": "Wikimedia Commons CC BY-SA" },
+                { "file": "img/castle-hommaru.jpg", "caption": "本丸跡 石垣", "credit": "Wikimedia Commons CC BY-SA" },
+                { "file": "img/castle-aerial.jpg", "caption": "空拍全景", "credit": "Wikimedia Commons CC BY-SA" }
+            ],
+            "detailed_description": "福岡城由福岡藩初代藩主黒田長政於慶長 6 年(1601 年)開始築城、慶長 12 年(1607 年)完成,曾是九州最大平山城,天守閣傳為 6 層 7 階(未證實)。明治初期廢城,天守閣被拆,現存天守台石垣、多聞櫓(重要文化財)、南丸多聞櫓、少數礎石。1957 年指定為國家史跡。\n\n**天守台**海拔 40 m,可 360° 俯瞰福岡市街——北望玄界灘、東望天神商圈、南望大濠公園、西望愛宕山。**免費登頂**、階梯不算陡,老年人有扶手可用。\n\n**多聞櫓**是江戶時代的長屋型櫓,現存為國家重要文化財,不常開放內部(特別公開日除外)。\n\n**石垣**保存良好——野面積(自然石)、打込接(半加工)、切込接(完全加工)三種工法皆可見,是石垣愛好者的名勝。\n\n**櫻花名所**:19 種、約 1,000 株櫻花,包含染井吉野、枝垂櫻、山櫻。**福岡最著名花見地**,見頃 3 月末–4 月上旬。**福岡城さくらまつり 2026/3/25–4/5**,11:00–22:00,天守台/御鷹屋敷跡/多聞櫓夜間點燈 18:00–22:00,90+ 家屋台 & 廚房車、大道芸表演。\n\n**其他見所**:母里太兵衛屋敷跡(『黒田節』歌詞背景人物)、觀月橋、七之下石垣、二の丸茶室。"
+        },
+        {
+            "slug": "kourokan",
+            "name_zh": "鴻臚館跡展示館",
+            "name_en": "Kōrokan Ruins Museum",
+            "coordinates": { "lat": 33.5860, "lng": 130.3820 },
+            "address": "福岡県福岡市中央區城内(福岡城跡內)",
+            "opening_hours": "9:00–17:00;週一休(祝日則翌日)、12/29–1/3 休",
+            "admission_fee": "大人 200 円、中學生以下+65 歲以上 免費",
+            "duration_minutes": 30,
+            "features": [
+                "古代日本迎接中國、朝鮮使節的外交/貿易設施(奈良–平安時代 7–11 世紀)",
+                "展示古代外交遺跡、陶瓷、大唐商品出土文物",
+                "位在福岡城跡內,與城跡順路可訪"
+            ],
+            "bus_access": "地鐵空港線『赤坂駅』10 分",
+            "parking": "舞鶴公園駐車場",
+            "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.5860,130.3820",
+            "official_url": "https://www.city.fukuoka.lg.jp/kourokan/",
+            "tags": ["史跡博物館", "古代外交", "奈良-平安", "出土文物"]
+        }
+    ],
+
+    "transportation": {
+        "walk_estimates": [
+            { "from": "大濠公園駅", "to": "公園池邊", "minutes": 3 },
+            { "from": "大濠公園駅", "to": "日本庭園", "minutes": 10 },
+            { "from": "大濠公園駅", "to": "福岡市美術館", "minutes": 10 },
+            { "from": "大濠公園駅", "to": "天守台", "minutes": 15 },
+            { "from": "赤坂駅", "to": "天守台", "minutes": 10 },
+            { "from": "大濠公園池畔", "to": "天守台", "minutes": 12 },
+            { "from": "天守台", "to": "鴻臚館跡", "minutes": 5 }
+        ],
+        "taxi": {
+            "starting_fare": 690,
+            "typical_full_loop_fare": "800–1,200(市內短程)",
+            "notes": "地鐵便利,計程車少用;櫻花祭週末塞車嚴重"
+        }
+    },
+
+    "access_from_major_cities": [
+        {
+            "origin": "博多站(福岡)",
+            "options": [
+                {
+                    "mode": "地鐵空港線",
+                    "route": "博多 → 大濠公園駅",
+                    "duration": "6 分",
+                    "cost_total": 260,
+                    "frequency": "5–10 分一班"
+                }
+            ]
+        },
+        {
+            "origin": "天神",
+            "options": [
+                {
+                    "mode": "地鐵空港線",
+                    "route": "天神 → 大濠公園駅",
+                    "duration": "4 分",
+                    "cost_total": 210,
+                    "frequency": "5 分一班"
+                }
+            ]
+        },
+        {
+            "origin": "福岡機場",
+            "options": [
+                {
+                    "mode": "地鐵空港線",
+                    "route": "福岡機場 → 博多 → 天神 → 大濠公園",
+                    "duration": "13 分",
+                    "cost_total": 260,
+                    "notes": "直達,不需換車"
+                }
+            ]
+        }
+    ],
+
+    "viewing_tips": [
+        {
+            "title": "拍照重點時段與位置",
+            "icon": "📷",
+            "rows": [
+                { "label": "大濠公園池畔", "value": "清晨 6:00–8:00 水面倒影、傍晚 17:30–18:30 黃昏" },
+                { "label": "浮見堂", "value": "南岸拍最能對稱構圖" },
+                { "label": "天守台俯瞰", "value": "上午 9:00–11:00 晴天可望玄界灘" },
+                { "label": "多聞櫓", "value": "櫻花期夜間點燈 18:00–22:00" },
+                { "type": "spots", "label": "推薦機位", "tags": ["浮見堂", "觀月橋", "天守台", "多聞櫓", "本丸櫻園"] }
+            ]
+        },
+        {
+            "title": "季節見頃",
+            "icon": "🌸",
+            "rows": [
+                { "label": "櫻花 3 月末–4 月上", "value": "**福岡最著名花見地**,1,000 株、19 種" },
+                { "label": "藤 5 月上", "value": "大濠公園" },
+                { "label": "菖蒲 6 月", "value": "大濠公園菖蒲田" },
+                { "label": "花火 8 月上", "value": "**大濠公園花火大會**(約 40 萬人)" },
+                { "label": "紅葉 11 月中–下", "value": "舞鶴公園楓紅" }
+            ]
+        },
+        {
+            "title": "季節人潮指數",
+            "icon": "👥",
+            "rows": [
+                { "type": "bar-chart", "label": "櫻花見頃週末(4 月初)", "percent": 100 },
+                { "type": "bar-chart", "label": "花火大會(8 月上)", "percent": 90 },
+                { "type": "bar-chart", "label": "GW", "percent": 60 },
+                { "type": "bar-chart", "label": "紅葉(11 月中–下)", "percent": 50 },
+                { "type": "bar-chart", "label": "平常週末", "percent": 40 },
+                { "type": "bar-chart", "label": "平常平日", "percent": 15 }
+            ],
+            "footnote": "櫻花祭夜間 20:00 後較舒緩;花火大會需 3 小時前佔位"
+        }
+    ],
+
+    "seasonal_calendar": [
+        { "month": 1, "themes": ["初雪(偶爾)", "寒椿"], "highlights": "冬季安靜、少人" },
+        { "month": 2, "themes": ["梅、椿"], "highlights": "舞鶴公園梅園見頃" },
+        { "month": 3, "themes": ["櫻花初期"], "highlights": "3 月末開始;さくらまつり 3/25 起" },
+        { "month": 4, "themes": ["櫻花見頃 + さくらまつり"], "highlights": "年度最大祭典 3/25–4/5" },
+        { "month": 5, "themes": ["藤、皋月躑躅"], "highlights": "大濠公園杜鵑" },
+        { "month": 6, "themes": ["菖蒲、紫陽花"], "highlights": "大濠公園菖蒲田" },
+        { "month": 7, "themes": ["蓮花見頃"], "highlights": "大濠公園池" },
+        { "month": 8, "themes": ["**大濠公園花火大會**"], "highlights": "約 40 萬人來訪、8 月上" },
+        { "month": 9, "themes": ["中秋、彼岸花"], "highlights": "秋涼開始" },
+        { "month": 10, "themes": ["秋涼、菊花展"], "highlights": "舞鶴公園菊花展" },
+        { "month": 11, "themes": ["紅葉見頃"], "highlights": "舞鶴公園楓紅、大濠公園銀杏" },
+        { "month": 12, "themes": ["冬櫻、椿"], "highlights": "12 月大濠マラソン" }
+    ],
+
+    "food": {
+        "specialties": [
+            { "name": "スターバックス 大濠公園限定杯", "description": "池畔 Starbucks 限定周邊" },
+            { "name": "屋台料理(櫻花祭)", "description": "たこ焼き、焼きそば、から揚げ、日本酒" }
+        ],
+        "restaurants": [
+            { "id": "ohori-starbucks", "name": "大濠パーク茶寮 スターバックス", "type": "咖啡", "signature": "限定杯、湖景座位", "address": "大濠公園池畔", "notes": "7:00–22:00" },
+            { "id": "boathouse-cafe", "name": "カフェ ボートハウス", "type": "咖啡", "signature": "湖景法式咖啡", "notes": "池畔北岸" },
+            { "id": "nohgakudou-restaurant", "name": "能楽堂 レストラン", "type": "日本料理", "notes": "公演日開放" }
+        ],
+        "convenience_note": "公園內以 Starbucks 為主餐飲選擇;外圍大名/赤坂/薬院方向餐廳多。"
+    },
+
+    "lodging": {
+        "areas": [
+            {
+                "area": "大濠公園/赤坂周邊",
+                "pros": ["安靜、綠地近", "地鐵便利"],
+                "cons": ["夜生活選擇少", "餐廳集中天神方向"],
+                "recommendations": [
+                    { "name": "Hotel Ascent Fukuoka", "category": "business hotel", "notes": "大濠公園站 3 分、8,000 円起" },
+                    { "name": "The Basics Fukuoka", "category": "hotel", "notes": "大濠公園旁、10,000 円起" }
+                ]
+            },
+            {
+                "area": "天神(15 分內)",
+                "pros": ["餐飲豐富、機場地鐵直達", "與大濠公園同一空港線"],
+                "cons": ["需地鐵移動 4 分"],
+                "recommendations": [
+                    { "name": "見『天神/中洲』景點頁", "category": "hotel", "notes": "推薦以天神為住宿據點,順路走大濠公園" }
+                ]
+            }
+        ]
+    },
+
+    "sample_routes": [
+        {
+            "name": "A. 大濠+城跡半日",
+            "duration": "half day",
+            "style": "classic",
+            "stops": [
+                { "time": "09:00", "activity": "大濠公園駅出發" },
+                { "time": "09:15", "activity": "大濠公園繞湖散步(60 分)", "refs": { "sub_spots": ["ohori-park"] } },
+                { "time": "10:15", "activity": "日本庭園(40 分)", "refs": { "sub_spots": ["ohori-teien"] } },
+                { "time": "11:00", "activity": "福岡市美術館常設展(90 分)", "refs": { "sub_spots": ["fukuoka-art-museum"] } },
+                { "time": "12:30", "activity": "池畔スタバ午餐", "refs": { "restaurants": ["ohori-starbucks"] } },
+                { "time": "13:30", "activity": "徒步至舞鶴公園" },
+                { "time": "14:00", "activity": "天守台登頂 + 多聞櫓 + 石垣", "note": "60 分", "refs": { "sub_spots": ["fukuoka-castle"] } },
+                { "time": "15:00", "activity": "鴻臚館跡", "note": "20 分", "refs": { "sub_spots": ["kourokan"] } },
+                { "time": "15:30", "activity": "返赤坂駅" }
+            ]
+        },
+        {
+            "name": "B. 櫻花季全日(3 月末–4 月上)",
+            "duration": "1 day",
+            "style": "hanami",
+            "stops": [
+                { "time": "10:00", "activity": "早上人少時大濠公園櫻花外圍", "refs": { "sub_spots": ["ohori-park"] } },
+                { "time": "11:30", "activity": "池畔スタバ午餐", "refs": { "restaurants": ["ohori-starbucks"] } },
+                { "time": "12:30", "activity": "徒步至舞鶴公園" },
+                { "time": "13:00", "activity": "舞鶴公園賞櫻 + 屋台", "note": "2 小時", "refs": { "sub_spots": ["fukuoka-castle"] } },
+                { "time": "15:00", "activity": "城跡歷史巡禮", "refs": { "sub_spots": ["fukuoka-castle", "kourokan"] } },
+                { "time": "17:00", "activity": "傍晚回大濠公園賞黃昏", "refs": { "sub_spots": ["ohori-park"] } },
+                { "time": "18:30", "activity": "舞鶴公園夜間點燈(至 22:00)", "refs": { "sub_spots": ["fukuoka-castle"] } }
+            ]
+        },
+        {
+            "name": "C. 家庭親子半日",
+            "duration": "half day",
+            "style": "family",
+            "stops": [
+                { "time": "10:00", "activity": "大濠公園兒童遊樂場", "refs": { "sub_spots": ["ohori-park"] } },
+                { "time": "11:00", "activity": "貸ボート(白鳥船)", "refs": { "sub_spots": ["ohori-park"] } },
+                { "time": "12:00", "activity": "池畔野餐" },
+                { "time": "13:00", "activity": "日本庭園安靜散步", "refs": { "sub_spots": ["ohori-teien"] } },
+                { "time": "14:00", "activity": "福岡市美術館(兒童工作坊)", "refs": { "sub_spots": ["fukuoka-art-museum"] } },
+                { "time": "15:30", "activity": "返程" }
+            ]
+        }
+    ],
+
+    "pikmin_postcards": {
+        "status": "unconfirmed-official",
+        "official_walk": false,
+        "notes": "大濠公園、福岡城跡為福岡代表綠地景點,玩家造訪時可能取得地標明信片。目前未發現官方 Postcard Walk 活動。",
+        "recommended_spots_slugs": ["ohori-park", "fukuoka-castle", "fukuoka-art-museum"],
+        "images": []
+    },
+
+    "practical_notes": {
+        "peak_seasons": [
+            "櫻花見頃 3 月末–4 月初(尤其週末)",
+            "花火大會 8 月上第 1 週六",
+            "GW 4/29–5/6",
+            "紅葉季 11 月中–下"
+        ],
+        "peak_hour_note": "櫻花祭週末停車場滿載、建議搭地鐵;花火大會需 3 小時前佔位。平日大濠公園週末上午跑者/散步族多。",
+        "payment": "公園設施現金 & IC 卡;貸ボート現金 only;美術館可信用卡。",
+        "wifi": "大濠公園主要區域有 Free Wi-Fi;美術館內有 Wi-Fi。",
+        "weather_clothing": "夏季 30°C+ 需防曬,冬季 5–10°C 需外套。天守台階梯下雨時石垣易滑。",
+        "misc": [
+            "大濠公園繞湖 2 km,建議走完一整圈",
+            "貸ボート:白鳥船 ¥1,000/30 分,雨天/風大停開",
+            "天守台老年人有扶手,雨天石垣濕滑注意",
+            "美術館週一休、日本庭園週一休(祝日則翌日)",
+            "廁所:大濠公園多、乾淨;能楽堂旁最新",
+            "櫻花祭夜間點燈至 22:00 為福岡最美花見夜景"
+        ]
+    },
+
+    "nearby_spots": ["tenjin-nakasu", "hakata", "momochi"],
+
+    "notes_for_planners": "大濠公園/福岡城跡為 area 級景點,含 5 個 sub_spots。核心動線為『大濠公園繞湖 → 日本庭園 → 福岡市美術館 → 天守台 → 鴻臚館跡』3–4 小時完成。**福岡最著名花見地**,若 3 月末–4 月上有安排福岡趟次,必訪。相鄰景點:天神(徒步 20 分或地鐵 4 分),可設計『上午大濠公園 + 下午天神商圈』動線。"
+}
